@@ -43,6 +43,11 @@
 
       <!-- Right Header Actions -->
       <div class="flex items-center gap-2 relative">
+        <button onclick="sendDailyWhatsAppReportToAdmin()" title="एडमिन दैनिक रिपोर्ट WhatsApp पर" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border-2 border-emerald-400 flex items-center gap-1.5 transition active:scale-95">
+          <i class="fa-brands fa-whatsapp text-amber-300 text-sm"></i>
+          <span class="hidden md:inline">दैनिक रिपोर्ट</span>
+        </button>
+
         <button onclick="openSetupCostModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border-2 border-amber-300 flex items-center gap-1.5 transition active:scale-95">
           <i class="fa-solid fa-calculator"></i>
           <span class="hidden sm:inline">लागत हिसाब</span>
@@ -76,6 +81,10 @@
             <button onclick="toggleAdminLogin()" id="menuAdminBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 transition">
               <i class="fa-solid fa-user-shield text-sm"></i>
               <span id="menuAdminBtnText">Admin Mode On</span>
+            </button>
+            <button onclick="sendDailyWhatsAppReportToAdmin()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-emerald-300 transition border-t border-slate-800">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+              <span>आज की रिपोर्ट WhatsApp करें</span>
             </button>
             <button onclick="exportAllDataToCSV()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-emerald-300 transition border-t border-slate-800">
               <i class="fa-solid fa-file-excel text-emerald-400 text-sm"></i>
@@ -825,6 +834,75 @@
     </section>
   </main>
 
+  <!-- PROMOTE CALF TO ADULT COW/BUFFALO MODAL -->
+  <div id="promoteCalfModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border-4 border-amber-500">
+      <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b">
+        <div>
+          <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-dots"></i> बछड़े को मुख्य दुधारू पशु बनाएं
+          </h3>
+          <p class="text-[10px] text-slate-400" id="promoteCalfSubtitle">Calf to Adult Cow/Buffalo Promotion</p>
+        </div>
+        <button onclick="closePromoteCalfModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+      </div>
+      <form onsubmit="handlePromoteCalfSubmit(event)" class="p-4 space-y-3">
+        <input type="hidden" id="promoteCalfId" value="" />
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मुख्य पशु वर्ग (Category)</label>
+          <select id="promoteNewCategoryType" onchange="adjustPromoteBreedOptions()" class="w-full text-xs font-bold border-2 border-amber-300 bg-amber-50 rounded-xl p-2.5">
+            <option value="भैंस (Buffalo)">भैंस (Buffalo)</option>
+            <option value="गाय (Cow)">गाय (Cow)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">पशु टैग संख्या</label>
+            <input type="text" id="promoteNewTag" required class="w-full text-xs font-black border-2 rounded-xl p-2.5" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">नस्ल (Breed)</label>
+            <select id="promoteNewBreed" class="w-full text-xs font-semibold border-2 rounded-xl p-2.5 bg-white"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">दूध स्थिति</label>
+            <select id="promoteNewStatus" class="w-full text-xs font-bold border-2 rounded-xl p-2.5 bg-white">
+              <option value="दूध दे रही है">दूध दे रही है (Milking)</option>
+              <option value="ड्राई">ड्राई (Dry - खाली)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-800 uppercase mb-1">दैनिक दूध (L)</label>
+            <input type="number" step="0.5" id="promoteNewMilk" value="12" class="w-full text-xs font-black border-2 border-emerald-300 bg-emerald-50 rounded-xl p-2.5 text-emerald-950" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">गर्भ स्थिति</label>
+            <select id="promoteNewPregStatus" class="w-full text-xs font-bold border-2 rounded-xl p-2.5 bg-white">
+              <option value="गाभिन">गाभिन (Pregnant)</option>
+              <option value="खाली">खाली (Non-Pregnant)</option>
+              <option value="सीमन हुआ है">सीमन हुआ है</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">AI / सीमन तारीख</label>
+            <input type="date" id="promoteNewAiDate" class="w-full text-xs border-2 rounded-xl p-2.5" />
+          </div>
+        </div>
+        <div class="p-2.5 bg-slate-50 border rounded-xl text-[10px] text-slate-600">
+          💡 <span class="font-bold">नोट:</span> इस बछड़े की जन्म तारीख, फोटो और माता का टैग इस नए पशु के लाइफटाइम इतिहास में हमेशा के लिए सुरक्षित रहेगा।
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closePromoteCalfModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
+          <button type="submit" class="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-slate-950 font-black rounded-xl text-xs shadow">मुख्य पशु में अपग्रेड करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- CHUKTA / SETTLED ARCHIVE MODAL -->
   <div id="settledKhataModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
     <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[90vh]">
@@ -1063,7 +1141,7 @@
     document.getElementById('saleAnimalDate').value = today;
 
     // 3-Hour Smart Snooze Mechanism for Alerts
-    const SNOOZE_MS = 3 * 60 * 60 * 1000; // 3 Hours in Milliseconds
+    const SNOOZE_MS = 3 * 60 * 60 * 1000;
 
     function isAlertSnoozed(alertKey) {
       const snoozeTime = localStorage.getItem(`prajapati_snooze_${alertKey}`);
@@ -1137,6 +1215,92 @@
         `--------------------------------\n` +
         `कृपया समयानुसार बकाया राशि का भुगतान करने का कष्ट करें।${bankDetails}\n\nधन्यवाद!`;
       sendWhatsAppText(phone, msg);
+    }
+
+    // FEATURE 6: Admin WhatsApp Daily Summary Report
+    function sendDailyWhatsAppReportToAdmin() {
+      const targetDate = document.getElementById('milkDate')?.value || today;
+
+      let todayProd = 0;
+      cattleData.forEach(c => {
+        if (!c.status || c.status.includes('दूध दे रही')) todayProd += parseFloat(c.milk || 0);
+      });
+
+      let todaySoldMilk = 0;
+      let todaySalesRevenue = 0;
+      let todayCashCollected = 0;
+      let todayNewDue = 0;
+
+      milkData.forEach(m => {
+        if (m.date === targetDate) {
+          if (!m.itemName || m.itemName.includes('दूध')) todaySoldMilk += parseFloat(m.qty || 0);
+          todaySalesRevenue += parseFloat(m.total || 0);
+          todayCashCollected += parseFloat(m.paidAmount || 0);
+          todayNewDue += parseFloat(m.dueAmount || 0);
+        }
+      });
+
+      let todayExpenses = 0;
+      expenseData.forEach(e => {
+        if (e.date === targetDate) todayExpenses += parseFloat(e.amount || 0);
+      });
+
+      let custPaymentsToday = 0;
+      customerPayments.forEach(p => {
+        if (p.date === targetDate) custPaymentsToday += parseFloat(p.amount || 0);
+      });
+
+      const todayNetBalance = todayProd - todaySoldMilk;
+      const todayTotalCashIn = todayCashCollected + custPaymentsToday;
+      const todayNetMargin = todaySalesRevenue - todayExpenses;
+
+      let totalMarketDue = 0;
+      const custMap = {};
+      milkData.forEach(m => {
+        const c = (m.customer || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        custMap[k] = (custMap[k] || 0) + (parseFloat(m.dueAmount != null ? m.dueAmount : m.total) || 0);
+      });
+      customerPayments.forEach(p => {
+        const c = (p.name || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        custMap[k] = (custMap[k] || 0) - (parseFloat(p.amount) || 0);
+      });
+      Object.keys(custMap).forEach(k => { if (custMap[k] > 0) totalMarketDue += custMap[k]; });
+
+      let totalShopDue = 0;
+      const vendMap = {};
+      expenseData.forEach(e => {
+        const v = (e.vendorName || '').trim() || 'अन्य दुकानदार';
+        const k = cleanKey(v);
+        const isDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
+        const isPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
+        if (isDue) vendMap[k] = (vendMap[k] || 0) + (parseFloat(e.amount) || 0);
+        if (isPaid) vendMap[k] = (vendMap[k] || 0) - (parseFloat(e.amount) || 0);
+      });
+      Object.keys(vendMap).forEach(k => { if (vendMap[k] > 0) totalShopDue += vendMap[k]; });
+
+      const msg = `*📊 प्रजापति डेयरी फॉर्म - दैनिक रिपोर्ट (${targetDate}) 📋*\n` +
+        `--------------------------------\n` +
+        `🥛 *दूध उत्पादन:* ${todayProd.toFixed(1)} L\n` +
+        `📦 *दूध बिक्री:* ${todaySoldMilk.toFixed(1)} L\n` +
+        `🍶 *शेष/घर उपयोग:* ${(todayNetBalance >= 0 ? todayNetBalance : 0).toFixed(1)} L\n` +
+        `--------------------------------\n` +
+        `💵 *आज की कुल बिक्री आमदनी:* ₹${todaySalesRevenue.toFixed(0)}\n` +
+        `📥 *आज कुल नकद/UPI प्राप्त:* ₹${todayTotalCashIn.toFixed(0)}\n` +
+        `📤 *आज का कुल फार्म खर्च:* ₹${todayExpenses.toFixed(0)}\n` +
+        `✨ *आज का शुद्ध मुनाफा:* ${todayNetMargin >= 0 ? '+₹' : '-₹'}${Math.abs(todayNetMargin).toFixed(0)}\n` +
+        `--------------------------------\n` +
+        `🔴 *मार्केट से कुल लेना शेष:* ₹${totalMarketDue.toFixed(0)}\n` +
+        `🏪 *दुकानदार को कुल देना शेष:* ₹${totalShopDue.toFixed(0)}\n` +
+        `🐄 *सक्रिय बड़े पशु:* ${cattleData.length} | 👶 *बच्चे:* ${calfData.length}\n` +
+        `--------------------------------\n` +
+        `_लाइव क्लाउड ऑटोमेशन से ऑटो-जनरेटेड_`;
+
+      const adminPhone = paymentSettings.upiPhone || '';
+      sendWhatsAppText(adminPhone, msg);
     }
 
     // Photo Compression and Dual Proof Upload Helper
@@ -1497,6 +1661,78 @@
     function openChangePasswordModal() { document.getElementById('changePassModal').classList.remove('hidden'); }
     function closeChangePasswordModal() { document.getElementById('changePassModal').classList.add('hidden'); }
 
+    // CALF TO COW / BUFFALO PROMOTION SYSTEM
+    function openPromoteCalfModal(calfId) {
+      if (!isAdmin) { alert("केवल एडमिन ही बछड़ा अपग्रेड कर सकते हैं!"); return; }
+      const calf = calfData.find(c => c.id === calfId);
+      if (!calf) return;
+
+      document.getElementById('promoteCalfId').value = calfId;
+      document.getElementById('promoteNewTag').value = calf.tag || '';
+      const isBuffalo = (calf.categoryType || '').includes('भैंस');
+      document.getElementById('promoteNewCategoryType').value = isBuffalo ? 'भैंस (Buffalo)' : 'गाय (Cow)';
+      document.getElementById('promoteCalfSubtitle').innerText = `मूल माता: #${calf.motherTag || '-'} • जन्म तारीख: ${calf.birthDate || '-'}`;
+
+      adjustPromoteBreedOptions();
+      document.getElementById('promoteCalfModal').classList.remove('hidden');
+    }
+    function closePromoteCalfModal() { document.getElementById('promoteCalfModal').classList.add('hidden'); }
+
+    function adjustPromoteBreedOptions() {
+      const type = document.getElementById('promoteNewCategoryType').value;
+      const sel = document.getElementById('promoteNewBreed');
+      if (!sel) return;
+      sel.innerHTML = type.includes('भैंस')
+        ? '<option value="मुर्राह भैंस (310 दिन)">मुर्राह भैंस</option><option value="नीली रावी भैंस">नीली रावी</option><option value="देसी भैंस">देसी भैंस</option>'
+        : '<option value="साहीवाल गाय (280 दिन)">साहीवाल गाय</option><option value="HF/जर्सी क्रॉस">HF/जर्सी क्रॉस</option><option value="गीर गाय">गीर गाय</option>';
+    }
+
+    function handlePromoteCalfSubmit(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+
+      const calfId = document.getElementById('promoteCalfId').value;
+      const calf = calfData.find(c => c.id === calfId);
+      if (!calf) return;
+
+      const newCategoryType = document.getElementById('promoteNewCategoryType').value;
+      const newTag = document.getElementById('promoteNewTag').value.trim();
+      const newBreed = document.getElementById('promoteNewBreed').value;
+      const newStatus = document.getElementById('promoteNewStatus').value;
+      const newMilk = parseFloat(document.getElementById('promoteNewMilk').value) || 0;
+      const newPregStatus = document.getElementById('promoteNewPregStatus').value;
+      const newAiDate = document.getElementById('promoteNewAiDate').value || '';
+
+      if (!newTag) { alert("कृपया टैग संख्या लिखें!"); return; }
+
+      const duplicate = cattleData.find(c => c.tag === newTag && c.categoryType === newCategoryType);
+      if (duplicate) { alert(`त्रुटि: टैग '${newTag}' मुख्य पशुओं में पहले से मौजूद है!`); return; }
+
+      const cattlePayload = {
+        categoryType: newCategoryType,
+        tag: newTag,
+        breed: newBreed,
+        status: newStatus,
+        pregStatus: newPregStatus,
+        milk: newStatus.includes('दूध दे रही') ? newMilk : 0,
+        buyCost: 0,
+        aiDate: newAiDate,
+        photo: calf.photo || null,
+        motherTag: calf.motherTag || '',
+        originalBirthDate: calf.birthDate || '',
+        promotedFromCalfTag: calf.tag || '',
+        promotedDate: today,
+        timestamp: Date.now()
+      };
+
+      db.ref('cattle_records').push(cattlePayload).then(() => {
+        db.ref('calf_records/' + calfId).remove().then(() => {
+          closePromoteCalfModal();
+          alert(`🎉 बधाई हो! बछड़ा #${calf.tag} अब मुख्य ${newCategoryType} में अपग्रेड हो चुका है।`);
+        });
+      });
+    }
+
     // Settled Khata (Archive of Clear Balance Customers & Vendors)
     function openSettledKhataModal() {
       document.getElementById('sideMenuDropdown').classList.add('hidden');
@@ -1608,13 +1844,8 @@
       const tag = animal.tag;
       const type = animal.categoryType || (isCalf ? 'बच्चा' : 'पशु');
 
-      // Calves of this animal (if female mother)
       const children = calfData.filter(c => c.motherTag === tag);
-
-      // Medical and treatment expense records linked to this animal
       const medHistory = expenseData.filter(e => (e.animalTag && e.animalTag.includes(`#${tag}`)) || (e.detail && e.detail.includes(`#${tag}`)));
-
-      // Sold history if present in archive
       const soldRecord = soldArchiveData.find(s => s.tag === tag);
 
       const photoHtml = animal.photo 
@@ -1636,6 +1867,12 @@
             <div class="p-2.5 bg-slate-50 rounded-xl border"><b>खरीद मूल्य:</b> ₹${animal.buyCost || 0}</div>
             <div class="p-2.5 bg-slate-50 rounded-xl border"><b>माता का टैग:</b> ${animal.motherTag || 'मूल खरीद'}</div>
           </div>
+
+          ${animal.promotedFromCalfTag ? `
+            <div class="p-2.5 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 text-[11px]">
+              🚀 <b>अपग्रेड इतिहास:</b> यह पशु पहले बछड़ा/कटिया था (मूल टैग #${animal.promotedFromCalfTag}), जन्म दिनांक: ${animal.originalBirthDate || '-'}, प्रमोट दिनांक: ${animal.promotedDate || '-'}
+            </div>
+          ` : ''}
 
           <div class="pt-2 border-t">
             <h5 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-baby text-blue-600"></i> जन्म दिए गए बच्चे (${children.length})</h5>
@@ -2295,7 +2532,7 @@
       } else b.classList.add('hidden');
     }
 
-    // Render Cattle Lists with 1-Click Life History Popup
+    // Render Cattle Lists with 1-Click Life History Popup & Promote Button for Calves
     function renderCattleLists() {
       const bList = document.getElementById('buffaloHeadingList');
       const cList = document.getElementById('cowHeadingList');
@@ -2307,7 +2544,11 @@
         target.innerHTML += `
           <div onclick="openAnimalLifeHistory('${c.id}', false)" class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs cursor-pointer hover:border-amber-600 transition shadow-sm">
             <div>
-              <div class="flex items-center gap-1.5"><h4 class="font-black text-slate-900">टैग: ${c.tag}</h4>${c.photo ? '<span class="text-[9px] bg-amber-100 text-amber-900 font-bold px-1 rounded">📸</span>' : ''}</div>
+              <div class="flex items-center gap-1.5">
+                <h4 class="font-black text-slate-900">टैग: ${c.tag}</h4>
+                ${c.photo ? '<span class="text-[9px] bg-amber-100 text-amber-900 font-bold px-1 rounded">📸</span>' : ''}
+                ${c.promotedFromCalfTag ? '<span class="text-[8px] bg-emerald-100 text-emerald-800 font-extrabold px-1 py-0.5 rounded">घर की बछिया</span>' : ''}
+              </div>
               <p class="text-[10px] text-slate-500 mt-0.5">${c.breed} • ${c.milk}L दूध</p>
             </div>
             <div class="text-right">
@@ -2322,12 +2563,19 @@
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
         target.innerHTML += `
-          <div onclick="openAnimalLifeHistory('${c.id}', true)" class="bg-blue-50/50 p-3 rounded-2xl border-2 border-blue-200 flex justify-between items-center text-xs cursor-pointer hover:border-blue-600 transition shadow-sm">
-            <div>
+          <div class="bg-blue-50/50 p-3 rounded-2xl border-2 border-blue-200 flex justify-between items-center text-xs hover:border-blue-600 transition shadow-sm">
+            <div onclick="openAnimalLifeHistory('${c.id}', true)" class="cursor-pointer flex-1">
               <div class="flex items-center gap-1.5"><h4 class="font-black text-blue-950">👶 टैग: ${c.tag}</h4>${c.photo ? '<span class="text-[9px] bg-blue-100 text-blue-900 font-bold px-1 rounded">📸</span>' : ''}</div>
               <p class="text-[10px] text-blue-800 mt-0.5">माता: #${c.motherTag} • जन्म: ${c.birthDate || '-'}</p>
             </div>
-            <span class="text-[10px] font-bold text-blue-900 bg-blue-100 px-2 py-0.5 rounded">${c.gender}</span>
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+              <span class="text-[10px] font-bold text-blue-900 bg-blue-100 px-2 py-0.5 rounded">${c.gender}</span>
+              ${isAdmin ? `
+                <button onclick="openPromoteCalfModal('${c.id}')" title="मुख्य पशु (गाय/भैंस) में बदलें" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-[10px] px-2 py-1 rounded-xl shadow border border-amber-500 flex items-center gap-1 transition">
+                  <i class="fa-solid fa-arrow-up-right-dots"></i> प्रमोट
+                </button>
+              ` : ''}
+            </div>
           </div>
         `;
       });
