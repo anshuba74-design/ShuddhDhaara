@@ -93,6 +93,10 @@
               <i class="fa-solid fa-folder-closed text-amber-400 text-sm"></i>
               <span>बेचे गए पशुओं का फोल्डर</span>
             </button>
+            <button onclick="openSettledKhataModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-emerald-300 transition border-t border-slate-800">
+              <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+              <span>चुकता खाते (Settled Archive)</span>
+            </button>
             <button onclick="openVetDoctorModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-rose-300 transition border-t border-slate-800">
               <i class="fa-solid fa-user-doctor text-rose-400 text-sm"></i>
               <span>पशु डॉक्टर संपर्क</span>
@@ -111,7 +115,7 @@
     </div>
   </header>
 
-  <!-- Notification Banners -->
+  <!-- Notification Banners with 3-Hour Snooze Functionality -->
   <div id="breedingNotificationBanner" class="max-w-6xl mx-auto px-3 sm:px-4 mt-3 hidden">
     <div class="bg-amber-900 text-white p-3 rounded-2xl shadow border-2 border-amber-400 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -121,7 +125,7 @@
           <div id="breedingNotificationList" class="text-xs text-amber-100 font-semibold space-y-1"></div>
         </div>
       </div>
-      <button onclick="dismissBreedingAlert()" class="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-xl text-xs shrink-0">हटाएं</button>
+      <button onclick="dismissBreedingAlert()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1 rounded-xl text-xs shrink-0 shadow">OK (3 घंटे बंद)</button>
     </div>
   </div>
 
@@ -134,7 +138,7 @@
           <div id="salaryNotificationList" class="text-xs text-indigo-100 font-semibold space-y-1.5"></div>
         </div>
       </div>
-      <button onclick="dismissSalaryAlert()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs shadow shrink-0">OK (हटाएं)</button>
+      <button onclick="dismissSalaryAlert()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs shadow shrink-0">OK (3 घंटे बंद)</button>
     </div>
   </div>
 
@@ -147,7 +151,7 @@
           <div id="stockNotificationList" class="text-xs text-rose-100 font-semibold"></div>
         </div>
       </div>
-      <button onclick="dismissStockAlert()" class="bg-white hover:bg-slate-100 text-rose-900 font-black px-3 py-1.5 rounded-xl text-xs shadow shrink-0">OK (हटाएं)</button>
+      <button onclick="dismissStockAlert()" class="bg-white hover:bg-slate-100 text-rose-900 font-black px-3 py-1.5 rounded-xl text-xs shadow shrink-0">OK (3 घंटे बंद)</button>
     </div>
   </div>
 
@@ -675,6 +679,13 @@
         </div>
       </div>
 
+      <div class="flex justify-between items-center bg-white p-2.5 rounded-2xl border-2 border-slate-300">
+        <span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-filter text-indigo-600 mr-1"></i> केवल सक्रिय बकाया खाते प्रदर्शित</span>
+        <button onclick="openSettledKhataModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl shadow flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-circle-check text-amber-300"></i> चुकता खाते देखें (Settled Archive)
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Customer Payment with Photo Proof -->
         <div id="custAdminForm" class="hidden bg-white p-4 rounded-2xl shadow border-2 border-indigo-600 space-y-3">
@@ -797,7 +808,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
           <div class="p-3 bg-emerald-50 border-b flex justify-between items-center">
-            <span class="font-extrabold text-emerald-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-down-left text-emerald-700"></i> ग्राहक खाता (मुझसे लेना बाकी है)</span>
+            <span class="font-extrabold text-emerald-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-down-left text-emerald-700"></i> ग्राहक बकाया (मार्केट से लेना है)</span>
             <span class="text-xs bg-emerald-200 text-emerald-900 font-bold px-2 py-0.5 rounded-full" id="khataCustomerCount">0</span>
           </div>
           <div id="khataCustomerList" class="p-3 space-y-2 max-h-[500px] overflow-y-auto"></div>
@@ -805,7 +816,7 @@
 
         <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
           <div class="p-3 bg-rose-50 border-b flex justify-between items-center">
-            <span class="font-extrabold text-rose-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right text-rose-700"></i> दुकानदार खाता (मुझे देना बाकी है)</span>
+            <span class="font-extrabold text-rose-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right text-rose-700"></i> दुकानदार उधारी (मुझे देना बाकी है)</span>
             <span class="text-xs bg-rose-200 text-rose-900 font-bold px-2 py-0.5 rounded-full" id="khataVendorCount">0</span>
           </div>
           <div id="khataVendorList" class="p-3 space-y-2 max-h-[500px] overflow-y-auto"></div>
@@ -813,6 +824,22 @@
       </div>
     </section>
   </main>
+
+  <!-- CHUKTA / SETTLED ARCHIVE MODAL -->
+  <div id="settledKhataModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[90vh]">
+      <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b shrink-0">
+        <div>
+          <h3 class="font-black text-emerald-400 text-sm sm:text-base flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i> चुकता खाते का फोल्डर (Settled Records)
+          </h3>
+          <p class="text-[11px] text-slate-400">जिनका हिसाब पूर्ण रूप से शून्य (Clear) हो चुका है</p>
+        </div>
+        <button onclick="closeSettledKhataModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3" id="settledKhataListContainer"></div>
+    </div>
+  </div>
 
   <!-- PROOF IMAGE PREVIEW MODAL -->
   <div id="proofImageModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4 no-print">
@@ -1035,14 +1062,41 @@
     document.getElementById('calfBirthDate').value = today;
     document.getElementById('saleAnimalDate').value = today;
 
-    function dismissSalaryAlert() { document.getElementById('salaryNotificationBanner').classList.add('hidden'); }
-    function dismissStockAlert() { document.getElementById('stockNotificationBanner').classList.add('hidden'); }
-    function dismissBreedingAlert() { document.getElementById('breedingNotificationBanner').classList.add('hidden'); }
+    // 3-Hour Smart Snooze Mechanism for Alerts
+    const SNOOZE_MS = 3 * 60 * 60 * 1000; // 3 Hours in Milliseconds
+
+    function isAlertSnoozed(alertKey) {
+      const snoozeTime = localStorage.getItem(`prajapati_snooze_${alertKey}`);
+      if (!snoozeTime) return false;
+      if (Date.now() - parseInt(snoozeTime, 10) < SNOOZE_MS) return true;
+      localStorage.removeItem(`prajapati_snooze_${alertKey}`);
+      return false;
+    }
+
+    function snoozeAlert(alertKey) {
+      localStorage.setItem(`prajapati_snooze_${alertKey}`, Date.now().toString());
+    }
+
+    function dismissSalaryAlert() {
+      snoozeAlert('salary');
+      document.getElementById('salaryNotificationBanner').classList.add('hidden');
+    }
+
+    function dismissStockAlert() {
+      snoozeAlert('stock');
+      document.getElementById('stockNotificationBanner').classList.add('hidden');
+    }
+
+    function dismissBreedingAlert() {
+      snoozeAlert('breeding');
+      document.getElementById('breedingNotificationBanner').classList.add('hidden');
+    }
 
     function sendWhatsAppText(phone, textMsg) {
       const cleanPhone = phone ? phone.replace(/\D/g, '') : '';
-      if (cleanPhone) window.open(`https://wa.me/91${cleanPhone}?text=${textMsg}`, '_blank');
-      else window.open(`https://wa.me/?text=${textMsg}`, '_blank');
+      const encoded = encodeURIComponent(textMsg);
+      if (cleanPhone) window.open(`https://wa.me/91${cleanPhone}?text=${encoded}`, '_blank');
+      else window.open(`https://wa.me/?text=${encoded}`, '_blank');
     }
 
     function formatDateTime(ts, fallbackDate) {
@@ -1051,6 +1105,38 @@
       const d = new Date(ts);
       if (isNaN(d.getTime())) return fallbackDate || ts;
       return `${d.toLocaleDateString('en-GB')}, ${d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}`;
+    }
+
+    // 1-Click WhatsApp Receipt Dispatcher for Milk/Product Sale
+    function sendSaleReceiptWhatsApp(entry) {
+      const bankDetails = paymentSettings.upiId ? `\n💳 UPI: ${paymentSettings.upiId}\n📱 PhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
+      const msg = `*🥛 प्रजापति डेयरी फॉर्म - बिल रसीद 🧾*\n` +
+        `--------------------------------\n` +
+        `👤 *ग्राहक:* ${entry.customer}\n` +
+        `📅 *तारीख:* ${entry.date} (${entry.shift || 'सामान्य'})\n` +
+        `📦 *उत्पाद:* ${entry.itemName || 'दूध'}\n` +
+        `⚖️ *मात्रा:* ${entry.qty}\n` +
+        `🏷️ *रेट:* ₹${entry.rate}\n` +
+        `💰 *कुल बिल:* ₹${entry.total}\n` +
+        `✅ *जमा रकम:* ₹${entry.paidAmount || 0}\n` +
+        `⚠️ *बकाया (Due):* ₹${entry.dueAmount || 0}\n` +
+        `--------------------------------\n` +
+        `धन्यवाद! शुद्धता ही हमारी पहचान है।${bankDetails}`;
+      sendWhatsAppText(entry.customerPhone, msg);
+    }
+
+    // 1-Click WhatsApp Receipt for Khata Customer
+    function sendKhataBalanceReceipt(custName, balance, phone, lastDate) {
+      const bankDetails = paymentSettings.upiId ? `\n\n💳 *ऑनलाइन भुगतान हेतु:*\nUPI: ${paymentSettings.upiId}\nPhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
+      const msg = `*🥛 प्रजापति डेयरी फॉर्म - उधारी खाता विवरण 📜*\n` +
+        `--------------------------------\n` +
+        `नमस्ते *${custName} जी*,\n` +
+        `आपके डेयरी खाते की वर्तमान स्थिति इस प्रकार है:\n` +
+        `📅 *दिनांक:* ${lastDate || today}\n` +
+        `🔴 *कुल शेष बकाया राशि:* ₹${balance.toFixed(0)}\n` +
+        `--------------------------------\n` +
+        `कृपया समयानुसार बकाया राशि का भुगतान करने का कष्ट करें।${bankDetails}\n\nधन्यवाद!`;
+      sendWhatsAppText(phone, msg);
     }
 
     // Photo Compression and Dual Proof Upload Helper
@@ -1411,6 +1497,293 @@
     function openChangePasswordModal() { document.getElementById('changePassModal').classList.remove('hidden'); }
     function closeChangePasswordModal() { document.getElementById('changePassModal').classList.add('hidden'); }
 
+    // Settled Khata (Archive of Clear Balance Customers & Vendors)
+    function openSettledKhataModal() {
+      document.getElementById('sideMenuDropdown').classList.add('hidden');
+      renderSettledKhata();
+      document.getElementById('settledKhataModal').classList.remove('hidden');
+    }
+    function closeSettledKhataModal() { document.getElementById('settledKhataModal').classList.add('hidden'); }
+
+    function renderSettledKhata() {
+      const container = document.getElementById('settledKhataListContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const custMap = {};
+      const origCustName = {};
+      const custLastRecord = {};
+      milkData.forEach(m => {
+        const c = (m.customer || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        origCustName[k] = c;
+        if (!custMap[k]) custMap[k] = { totalBill: 0, totalPaid: 0, phone: m.customerPhone || '' };
+        custMap[k].totalBill += (parseFloat(m.dueAmount != null ? m.dueAmount : m.total) || 0);
+        custLastRecord[k] = { date: m.date, timestamp: m.timestamp, photo: m.proofPic || null, type: 'दूध/उत्पाद बिल' };
+      });
+      customerPayments.forEach(p => {
+        const c = (p.name || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        if (!custMap[k]) custMap[k] = { totalBill: 0, totalPaid: 0, phone: '' };
+        custMap[k].totalPaid += (parseFloat(p.amount) || 0);
+        if (p.timestamp) custLastRecord[k] = { date: p.date, timestamp: p.timestamp, photo: p.proofPic || null, type: 'जमा भुगतान' };
+      });
+
+      const settledCustKeys = Object.keys(custMap).filter(k => (custMap[k].totalBill - custMap[k].totalPaid) <= 0);
+
+      const vendorMap = {};
+      const origVendName = {};
+      const vendLastRecord = {};
+      expenseData.forEach(e => {
+        let v = (e.vendorName || '').trim();
+        const isVendorDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
+        const isVendorPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
+        if (!v && (isVendorDue || isVendorPaid)) v = 'अन्य दुकानदार';
+        if (!v) return;
+        const k = cleanKey(v);
+        origVendName[k] = v;
+        if (!vendorMap[k]) vendorMap[k] = { totalDue: 0, totalPaid: 0 };
+        if (isVendorPaid) vendorMap[k].totalPaid += (parseFloat(e.amount) || 0);
+        else if (isVendorDue) vendorMap[k].totalDue += (parseFloat(e.amount) || 0);
+        vendLastRecord[k] = { date: e.date, timestamp: e.timestamp, photo: e.proofPic || null, detail: e.detail };
+      });
+
+      const settledVendKeys = Object.keys(vendorMap).filter(k => (vendorMap[k].totalDue - vendorMap[k].totalPaid) <= 0);
+
+      if (settledCustKeys.length === 0 && settledVendKeys.length === 0) {
+        container.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">वर्तमान में कोई भी चुकता खाता रिकॉर्ड नहीं है।</div>';
+        return;
+      }
+
+      if (settledCustKeys.length > 0) {
+        container.innerHTML += `<h4 class="text-xs font-black text-emerald-900 uppercase bg-emerald-100 p-2 rounded-xl mb-2">👤 चुकता ग्राहक खाते (${settledCustKeys.length})</h4>`;
+        settledCustKeys.forEach(k => {
+          const rec = custLastRecord[k] || {};
+          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origCustName[k]} - अंतिम चुकता प्रमाण')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[10px] font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम रसीद फोटो</button>` : '';
+          container.innerHTML += `
+            <div class="p-3 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs">
+              <div>
+                <h5 class="font-extrabold text-slate-900">${origCustName[k]}</h5>
+                <p class="text-[10px] text-slate-500 font-semibold">अंतिम लेन-देन: ${formatDateTime(rec.timestamp, rec.date)}</p>
+                ${photoBtn}
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> हिसाब चुकता</span>
+                <p class="text-[9px] text-slate-400 mt-1">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} | जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (settledVendKeys.length > 0) {
+        container.innerHTML += `<h4 class="text-xs font-black text-rose-900 uppercase bg-rose-100 p-2 rounded-xl mt-4 mb-2">🏪 चुकता दुकानदार / सप्लायर खाते (${settledVendKeys.length})</h4>`;
+        settledVendKeys.forEach(k => {
+          const rec = vendLastRecord[k] || {};
+          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origVendName[k]} - अंतिम पर्ची')" class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-[10px] font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम पर्ची फोटो</button>` : '';
+          container.innerHTML += `
+            <div class="p-3 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs">
+              <div>
+                <h5 class="font-extrabold text-slate-900">${origVendName[k]}</h5>
+                <p class="text-[10px] text-slate-500 font-semibold">अंतिम भुगतान: ${formatDateTime(rec.timestamp, rec.date)}</p>
+                ${photoBtn}
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> पूर्ण चुकता</span>
+                <p class="text-[9px] text-slate-400 mt-1">उधारी: ₹${vendorMap[k].totalDue.toFixed(0)} | दिया: ₹${vendorMap[k].totalPaid.toFixed(0)}</p>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+
+    // Individual Animal Life History Popup & PDF Generator
+    function openAnimalLifeHistory(animalId, isCalf = false) {
+      const animal = isCalf ? calfData.find(c => c.id === animalId) : cattleData.find(c => c.id === animalId);
+      if (!animal) return;
+
+      const tag = animal.tag;
+      const type = animal.categoryType || (isCalf ? 'बच्चा' : 'पशु');
+
+      // Calves of this animal (if female mother)
+      const children = calfData.filter(c => c.motherTag === tag);
+
+      // Medical and treatment expense records linked to this animal
+      const medHistory = expenseData.filter(e => (e.animalTag && e.animalTag.includes(`#${tag}`)) || (e.detail && e.detail.includes(`#${tag}`)));
+
+      // Sold history if present in archive
+      const soldRecord = soldArchiveData.find(s => s.tag === tag);
+
+      const photoHtml = animal.photo 
+        ? `<div class="w-full h-44 rounded-2xl overflow-hidden bg-slate-950/5 border mb-3 flex items-center justify-center">
+             <img src="${animal.photo}" class="w-full h-full object-contain" />
+           </div>`
+        : '';
+
+      const lifeHtml = `
+        <div class="space-y-3.5 text-xs">
+          ${photoHtml}
+          <div class="grid grid-cols-2 gap-2 text-slate-700">
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>पशु वर्ग:</b> ${type}</div>
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>नस्ल / लिंग:</b> ${animal.breed || animal.gender || '-'}</div>
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>दूध स्थिति:</b> ${animal.status || 'दूध नहीं'}</div>
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>दैनिक दूध क्षमता:</b> ${animal.milk || 0} L</div>
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>गर्भ स्थिति:</b> ${animal.pregStatus || 'खाली'}</div>
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>AI / सीमन तारीख:</b> ${animal.aiDate || '-'}</div>
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>खरीद मूल्य:</b> ₹${animal.buyCost || 0}</div>
+            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>माता का टैग:</b> ${animal.motherTag || 'मूल खरीद'}</div>
+          </div>
+
+          <div class="pt-2 border-t">
+            <h5 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-baby text-blue-600"></i> जन्म दिए गए बच्चे (${children.length})</h5>
+            ${children.length === 0 ? '<p class="text-[10px] text-slate-400">कोई बच्चा जन्म रिकॉर्ड नहीं है।</p>' : `
+              <div class="space-y-1">
+                ${children.map(ch => `
+                  <div class="p-2 bg-blue-50/70 border border-blue-200 rounded-xl flex justify-between items-center text-[11px]">
+                    <span>👶 <b>#${ch.tag}</b> (${ch.gender})</span>
+                    <span class="text-slate-500">जन्म: ${ch.birthDate || '-'}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <div class="pt-2 border-t">
+            <h5 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-syringe text-purple-600"></i> मेडिकल व उपचार इतिहास (${medHistory.length})</h5>
+            ${medHistory.length === 0 ? '<p class="text-[10px] text-slate-400">कोई बीमारी या दवा खर्च लिंक नहीं है।</p>' : `
+              <div class="space-y-1 max-h-36 overflow-y-auto">
+                ${medHistory.map(m => `
+                  <div class="p-2 bg-purple-50/60 border border-purple-200 rounded-xl flex justify-between items-center text-[11px]">
+                    <div><b>${m.detail}</b><p class="text-[9px] text-slate-500">${m.date} • ${m.vendorName || '-'}</p></div>
+                    <span class="font-bold text-purple-900">₹${m.amount}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          ${soldRecord ? `
+            <div class="p-3 bg-rose-50 border-2 border-rose-300 rounded-2xl text-[11px] text-rose-900">
+              <b>⚠️ यह पशु बेचा जा चुका है:</b> बिक्री दिनांक: ${soldRecord.date} • खरीदार: ${soldRecord.buyer} • बिक्री रकम: ₹${soldRecord.amount}
+            </div>
+          ` : ''}
+
+          <div class="pt-2 flex justify-end gap-2">
+            <button onclick="printIndividualAnimalHistory('${animal.id}', ${isCalf})" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-print"></i> जीवन इतिहास PDF प्रिंट
+            </button>
+          </div>
+        </div>
+      `;
+
+      openUniversalModal(`पशु जीवन इतिहास (टैग #${tag})`, `${type} • ${animal.breed || animal.gender || ''}`, lifeHtml);
+    }
+
+    function printIndividualAnimalHistory(animalId, isCalf = false) {
+      const animal = isCalf ? calfData.find(c => c.id === animalId) : cattleData.find(c => c.id === animalId);
+      if (!animal) return;
+
+      const tag = animal.tag;
+      const type = animal.categoryType || (isCalf ? 'बच्चा' : 'पशु');
+      const children = calfData.filter(c => c.motherTag === tag);
+      const medHistory = expenseData.filter(e => (e.animalTag && e.animalTag.includes(`#${tag}`)) || (e.detail && e.detail.includes(`#${tag}`)));
+      const soldRecord = soldArchiveData.find(s => s.tag === tag);
+
+      const printDiv = document.getElementById('printableArea');
+      if (!printDiv) return;
+
+      printDiv.innerHTML = `
+        <div style="font-family:sans-serif; color:#0f172a; padding:15px; font-size:12px; line-height:1.4;">
+          <div style="text-align:center; border-bottom:3px solid #064e3b; padding-bottom:8px; margin-bottom:15px;">
+            <h1 style="font-size:20px; font-weight:800; color:#064e3b; margin:0;">प्रजापति डेयरी फॉर्म</h1>
+            <p style="font-size:12px; color:#334155; margin:3px 0 0 0;"><b>पशु संपूर्ण जीवन इतिहास कार्ड (Life History Card)</b></p>
+            <p style="font-size:10px; color:#64748b; margin:2px 0 0 0;">रिपोर्ट दिनांक: ${today}</p>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-bottom:15px;">
+            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+              <tr>
+                <td style="padding:4px 0;"><b>टैग संख्या:</b> <span style="font-size:14px; font-weight:bold; color:#064e3b;">#${tag}</span></td>
+                <td style="padding:4px 0;"><b>पशु वर्ग:</b> ${type}</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0;"><b>नस्ल / लिंग:</b> ${animal.breed || animal.gender || '-'}</td>
+                <td style="padding:4px 0;"><b>दूध स्थिति:</b> ${animal.status || 'ड्राई / बछड़ा'}</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0;"><b>दैनिक दूध क्षमता:</b> ${animal.milk || 0} L</td>
+                <td style="padding:4px 0;"><b>गर्भ स्थिति:</b> ${animal.pregStatus || 'खाली'}</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0;"><b>AI / सीमन तारीख:</b> ${animal.aiDate || '-'}</td>
+                <td style="padding:4px 0;"><b>खरीद मूल्य:</b> ₹${animal.buyCost || 0}</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0;"><b>माता टैग:</b> ${animal.motherTag || 'मूल खरीद'}</td>
+                <td style="padding:4px 0;"><b>फार्म में प्रवेश:</b> ${formatDateTime(animal.timestamp, '-')}</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 style="font-size:12px; font-weight:bold; margin:10px 0 4px 0; border-bottom:1px solid #cbd5e1; padding-bottom:3px;">
+            १. जन्म दिए गए बच्चों का विवरण (${children.length} बच्चे)
+          </h3>
+          <table border="1" cellpadding="4" cellspacing="0" style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:12px;">
+            <tr style="background:#f1f5f9; text-align:left;">
+              <th>क्र.</th><th>बच्चे का टैग</th><th>वर्ग</th><th>लिंग</th><th>जन्म तारीख</th>
+            </tr>
+            ${children.length === 0 ? '<tr><td colspan="5" style="text-align:center;">कोई बच्चा रिकॉर्ड नहीं</td></tr>' : children.map((ch, i) => `
+              <tr>
+                <td style="text-align:center;">${i+1}</td>
+                <td><b>#${ch.tag}</b></td>
+                <td>${ch.categoryType}</td>
+                <td>${ch.gender}</td>
+                <td>${ch.birthDate || '-'}</td>
+              </tr>
+            `).join('')}
+          </table>
+
+          <h3 style="font-size:12px; font-weight:bold; margin:10px 0 4px 0; border-bottom:1px solid #cbd5e1; padding-bottom:3px;">
+            २. चिकित्सा, टीकाकरण व डॉक्टर उपचार रिकॉर्ड (${medHistory.length})
+          </h3>
+          <table border="1" cellpadding="4" cellspacing="0" style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:12px;">
+            <tr style="background:#f1f5f9; text-align:left;">
+              <th>क्र.</th><th>तारीख</th><th>उपचार / दवा विवरण</th><th>डॉक्टर/सप्लायर</th><th>खर्च रकम</th>
+            </tr>
+            ${medHistory.length === 0 ? '<tr><td colspan="5" style="text-align:center;">कोई उपचार खर्च लिंक नहीं</td></tr>' : medHistory.map((m, i) => `
+              <tr>
+                <td style="text-align:center;">${i+1}</td>
+                <td>${m.date}</td>
+                <td>${m.detail}</td>
+                <td>${m.vendorName || '-'}</td>
+                <td style="font-weight:bold;">₹${m.amount}</td>
+              </tr>
+            `).join('')}
+          </table>
+
+          ${soldRecord ? `
+            <div style="background:#fef2f2; border:1px solid #f87171; padding:8px; border-radius:6px; font-size:11px; color:#991b1b; margin-top:10px;">
+              <b>पशु बिक्री विवरण:</b> दिनांक ${soldRecord.date} को ₹${soldRecord.amount} में ${soldRecord.buyer} को बेचा गया।
+            </div>
+          ` : ''}
+
+          <div style="margin-top:25px; text-align:right; font-size:10px; color:#64748b;">
+            <p>प्रजापति डेयरी फॉर्म प्रबंधन हस्ताक्षर: ___________________</p>
+          </div>
+        </div>
+      `;
+
+      printDiv.classList.remove('hidden');
+      window.focus();
+      setTimeout(() => {
+        window.print();
+        printDiv.classList.add('hidden');
+      }, 300);
+    }
+
     function openRationModal() {
       populateRationAnimals();
       calcRationDiet();
@@ -1668,6 +2041,12 @@
       const bBanner = document.getElementById('breedingNotificationBanner');
       const bList = document.getElementById('breedingNotificationList');
       if (!bBanner || !bList) return;
+
+      if (isAlertSnoozed('breeding')) {
+        bBanner.classList.add('hidden');
+        return;
+      }
+
       bList.innerHTML = '';
       let alerts = [];
       const now = new Date();
@@ -1743,7 +2122,7 @@
       const btn = document.getElementById('saleSubmitBtn');
       if (btn) btn.disabled = true;
 
-      db.ref('milk_records').push({
+      const recordObj = {
         date: document.getElementById('milkDate').value,
         itemName,
         shift: document.getElementById('milkShift').value,
@@ -1752,7 +2131,9 @@
         customerPhone: phone,
         qty, rate, total, paidAmount: paid, dueAmount: due, proofPic: proofPic,
         timestamp: Date.now()
-      }).then(() => {
+      };
+
+      db.ref('milk_records').push(recordObj).then(() => {
         document.getElementById('milkCustomer').value = '';
         document.getElementById('milkCustomerPhone').value = '';
         document.getElementById('milkQty').value = '';
@@ -1797,18 +2178,27 @@
               <div class="p-2 bg-slate-50 rounded-lg border"><b>मात्रा:</b> ${x.qty}</div>
               <div class="p-2 bg-emerald-50 rounded-lg border text-emerald-900 font-bold"><b>कुल:</b> ₹${x.total}</div>
             </div>
+            <div class="pt-2 flex items-center justify-between gap-2">
+              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp रसीद भेजें
+              </button>
+            </div>
             ${proofHtml ? `<div class="text-center pt-1">${proofHtml}</div>` : ''}
-            ${isAdmin ? `<button onclick="db.ref('milk_records/${x.id}').remove(); closeUniversalModal();" class="w-full bg-rose-100 text-rose-700 font-bold py-2 rounded-xl text-xs">हटाएं</button>` : ''}
+            ${isAdmin ? `<button onclick="db.ref('milk_records/${x.id}').remove(); closeUniversalModal();" class="w-full bg-rose-100 text-rose-700 font-bold py-2 rounded-xl text-xs mt-1">हटाएं</button>` : ''}
           </div>
         `;
 
         c.innerHTML += `
-          <div onclick="openUniversalModal('${x.customer}', '${itm} • ${x.date}', \`${pop.replace(/"/g, '&quot;')}\`)" class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs cursor-pointer hover:border-emerald-600 transition">
-            <div class="truncate">
+          <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs hover:border-emerald-600 transition">
+            <div onclick="openUniversalModal('${x.customer}', '${itm} • ${x.date}', \`${pop.replace(/"/g, '&quot;')}\`)" class="truncate cursor-pointer flex-1">
               <div class="flex items-center gap-1.5"><span class="text-[9px] font-black bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded">${itm}</span><h4 class="font-bold text-slate-900 truncate">${x.customer} ${x.proofPic ? '📸' : ''}</h4></div>
-              <p class="text-[10px] text-slate-500 mt-0.5">${x.date} • ${x.shift}</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">${x.date} • ${x.shift} • <b>₹${x.total}</b></p>
             </div>
-            <div class="text-right shrink-0"><span class="font-bold text-emerald-950">${x.qty}</span><br><span class="font-bold text-slate-700">₹${x.total}</span></div>
+            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+              </button>
+            </div>
           </div>
         `;
       });
@@ -1894,7 +2284,7 @@
       document.getElementById('stockRecordCount').innerText = stockData.length;
 
       const b = document.getElementById('stockNotificationBanner');
-      if (low.length > 0 && isAdmin) {
+      if (low.length > 0 && isAdmin && !isAlertSnoozed('stock')) {
         document.getElementById('stockNotificationList').innerHTML = `
           <div class="flex items-center justify-between gap-3">
             <span>${low.join(' | ')}</span>
@@ -1905,6 +2295,7 @@
       } else b.classList.add('hidden');
     }
 
+    // Render Cattle Lists with 1-Click Life History Popup
     function renderCattleLists() {
       const bList = document.getElementById('buffaloHeadingList');
       const cList = document.getElementById('cowHeadingList');
@@ -1913,11 +2304,16 @@
       cattleData.forEach(c => {
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
-        const photoBtn = c.photo ? `<div class="mt-2 text-center"><button onclick="openProofImageModal('${c.photo}', 'टैग #${c.tag} फोटो')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-3 py-1 rounded-xl text-xs inline-flex items-center gap-1"><i class="fa-solid fa-image"></i> पशु की फोटो देखें</button></div>` : '';
         target.innerHTML += `
-          <div onclick="openUniversalModal('${c.categoryType} टैग: ${c.tag}', '${c.breed}', 'दैनिक दूध: ${c.milk}L<br>गर्भ स्थिति: ${c.pregStatus || 'खाली'}<br>AI तारीख: ${c.aiDate || '-'}${photoBtn}')" class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs cursor-pointer hover:border-amber-600 transition">
-            <div><h4 class="font-black text-slate-900">टैग: ${c.tag} ${c.photo ? '📸' : ''}</h4><p class="text-[10px] text-slate-500">${c.breed} • ${c.milk}L</p></div>
-            <span class="text-[10px] font-bold bg-amber-100 px-2 py-0.5 rounded">${c.status} (${c.pregStatus || 'खाली'})</span>
+          <div onclick="openAnimalLifeHistory('${c.id}', false)" class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs cursor-pointer hover:border-amber-600 transition shadow-sm">
+            <div>
+              <div class="flex items-center gap-1.5"><h4 class="font-black text-slate-900">टैग: ${c.tag}</h4>${c.photo ? '<span class="text-[9px] bg-amber-100 text-amber-900 font-bold px-1 rounded">📸</span>' : ''}</div>
+              <p class="text-[10px] text-slate-500 mt-0.5">${c.breed} • ${c.milk}L दूध</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">${c.status}</span>
+              <p class="text-[9px] text-slate-400 mt-0.5 font-bold">${c.pregStatus || 'खाली'}</p>
+            </div>
           </div>
         `;
       });
@@ -1925,11 +2321,13 @@
       calfData.forEach(c => {
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
-        const photoBtn = c.photo ? `<div class="mt-2 text-center"><button onclick="openProofImageModal('${c.photo}', 'बच्चा #${c.tag}')" class="bg-blue-100 text-blue-950 font-bold px-3 py-1 rounded-xl text-xs"><i class="fa-solid fa-image"></i> बच्चे की फोटो देखें</button></div>` : '';
         target.innerHTML += `
-          <div onclick="openUniversalModal('बच्चा टैग: ${c.tag}', '${c.categoryType}', 'माता: #${c.motherTag}<br>जन्म: ${c.birthDate}${photoBtn}')" class="bg-blue-50/50 p-3 rounded-2xl border-2 border-blue-200 flex justify-between items-center text-xs cursor-pointer hover:border-blue-600 transition">
-            <div><h4 class="font-black text-blue-950">👶 ${c.tag} ${c.photo ? '📸' : ''}</h4><p class="text-[10px] text-blue-800">माता: ${c.motherTag}</p></div>
-            <span class="text-[10px] font-bold text-blue-900">${c.gender}</span>
+          <div onclick="openAnimalLifeHistory('${c.id}', true)" class="bg-blue-50/50 p-3 rounded-2xl border-2 border-blue-200 flex justify-between items-center text-xs cursor-pointer hover:border-blue-600 transition shadow-sm">
+            <div>
+              <div class="flex items-center gap-1.5"><h4 class="font-black text-blue-950">👶 टैग: ${c.tag}</h4>${c.photo ? '<span class="text-[9px] bg-blue-100 text-blue-900 font-bold px-1 rounded">📸</span>' : ''}</div>
+              <p class="text-[10px] text-blue-800 mt-0.5">माता: #${c.motherTag} • जन्म: ${c.birthDate || '-'}</p>
+            </div>
+            <span class="text-[10px] font-bold text-blue-900 bg-blue-100 px-2 py-0.5 rounded">${c.gender}</span>
           </div>
         `;
       });
@@ -1971,6 +2369,12 @@
       const notifBanner = document.getElementById('salaryNotificationBanner');
       const notifList = document.getElementById('salaryNotificationList');
       if (!notifBanner || !notifList) return;
+
+      if (isAlertSnoozed('salary')) {
+        notifBanner.classList.add('hidden');
+        return;
+      }
+
       notifList.innerHTML = '';
       let salaryAlerts = [];
       const now = new Date();
@@ -2073,9 +2477,11 @@
       });
     }
 
+    // Advanced Bahikhata: ONLY ACTIVE DUES VISIBLE, 1-Click WhatsApp Receipt, Filtered Settled
     function renderKhata() {
       const custMap = {};
       const origCustName = {};
+      const custLastDate = {};
       milkData.forEach(m => {
         const c = (m.customer || '').trim();
         if (!c) return;
@@ -2083,6 +2489,8 @@
         origCustName[k] = c;
         if (!custMap[k]) custMap[k] = { totalBill: 0, totalPaid: 0, phone: m.customerPhone || '' };
         custMap[k].totalBill += (parseFloat(m.dueAmount != null ? m.dueAmount : m.total) || 0);
+        if (m.customerPhone && !custMap[k].phone) custMap[k].phone = m.customerPhone;
+        custLastDate[k] = m.date;
       });
       customerPayments.forEach(p => {
         const c = (p.name || '').trim();
@@ -2090,10 +2498,12 @@
         const k = cleanKey(c);
         if (!custMap[k]) custMap[k] = { totalBill: 0, totalPaid: 0, phone: '' };
         custMap[k].totalPaid += (parseFloat(p.amount) || 0);
+        custLastDate[k] = p.date;
       });
 
       const vendorMap = {};
       const origVendName = {};
+      const vendLastDate = {};
       expenseData.forEach(e => {
         let v = (e.vendorName || '').trim();
         const isVendorDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
@@ -2105,6 +2515,7 @@
         if (!vendorMap[k]) vendorMap[k] = { totalDue: 0, totalPaid: 0 };
         if (isVendorPaid) vendorMap[k].totalPaid += (parseFloat(e.amount) || 0);
         else if (isVendorDue) vendorMap[k].totalDue += (parseFloat(e.amount) || 0);
+        vendLastDate[k] = e.date;
       });
 
       let totalReceivable = 0;
@@ -2126,33 +2537,79 @@
       netElem.innerText = (net >= 0 ? '+ ₹ ' : '- ₹ ') + Math.abs(net).toLocaleString('en-IN');
       netElem.className = "text-base sm:text-xl font-black mt-1 block " + (net >= 0 ? "text-emerald-400" : "text-rose-400");
 
+      // Filter: Show ONLY active dues in customer list
       const cList = document.getElementById('khataCustomerList');
       cList.innerHTML = '';
-      const cKeys = Object.keys(custMap);
-      document.getElementById('khataCustomerCount').innerText = cKeys.length;
-      cKeys.forEach(k => {
-        const bal = custMap[k].totalBill - custMap[k].totalPaid;
-        cList.innerHTML += `
-          <div class="p-3 bg-slate-50 border-2 rounded-2xl flex items-center justify-between">
-            <div><h4 class="font-extrabold text-slate-900 text-sm">${origCustName[k]}</h4><p class="text-[10px] text-slate-500 font-semibold">उधारी शेष: ₹${bal.toFixed(0)}</p></div>
-            <span class="text-xs font-black px-2 py-0.5 rounded-full ${bal > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${bal > 0 ? 'लेना: ₹' + bal.toFixed(0) : 'चुकता'}</span>
-          </div>
-        `;
-      });
+      const activeCustKeys = Object.keys(custMap).filter(k => (custMap[k].totalBill - custMap[k].totalPaid) > 0);
+      document.getElementById('khataCustomerCount').innerText = activeCustKeys.length;
 
+      if (activeCustKeys.length === 0) {
+        cList.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">सभी ग्राहकों का हिसाब चुकता है।</div>';
+      } else {
+        activeCustKeys.forEach(k => {
+          const bal = custMap[k].totalBill - custMap[k].totalPaid;
+          const phone = custMap[k].phone || '';
+          const name = origCustName[k];
+          const popHtml = `
+            <div class="space-y-3 text-xs">
+              <div class="p-3 bg-emerald-50 border rounded-xl">
+                <h4 class="font-black text-slate-900 text-sm">${name}</h4>
+                <p class="text-[10px] text-slate-500 font-semibold">फोन: ${phone || 'उपलब्ध नहीं'}</p>
+                <div class="mt-2 flex justify-between items-center text-xs">
+                  <span>कुल बिल: <b>₹${custMap[k].totalBill.toFixed(0)}</b></span>
+                  <span>जमा: <b>₹${custMap[k].totalPaid.toFixed(0)}</b></span>
+                </div>
+                <div class="mt-2 pt-2 border-t flex justify-between items-center">
+                  <span class="font-bold text-rose-800">बकाया रकम:</span>
+                  <span class="font-black text-rose-700 text-base">₹${bal.toFixed(0)}</span>
+                </div>
+              </div>
+              <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर बकाया तकादा / रसीद भेजें
+              </button>
+            </div>
+          `;
+
+          cList.innerHTML += `
+            <div class="p-3 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-emerald-500 transition shadow-sm">
+              <div onclick="openUniversalModal('${name}', 'ग्राहक बकाया विवरण', \`${popHtml.replace(/"/g, '&quot;')}\`)" class="cursor-pointer flex-1">
+                <h4 class="font-extrabold text-slate-900 text-sm">${name}</h4>
+                <p class="text-[10px] text-slate-500 font-semibold">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} • जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 ml-2">
+                <span class="text-xs font-black px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">लेना: ₹${bal.toFixed(0)}</span>
+                <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" title="WhatsApp रसीद" class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
+                  <i class="fa-brands fa-whatsapp text-sm"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // Filter: Show ONLY active dues in vendor list
       const vList = document.getElementById('khataVendorList');
       vList.innerHTML = '';
-      const vKeys = Object.keys(vendorMap);
-      document.getElementById('khataVendorCount').innerText = vKeys.length;
-      vKeys.forEach(k => {
-        const bal = vendorMap[k].totalDue - vendorMap[k].totalPaid;
-        vList.innerHTML += `
-          <div class="p-3 bg-slate-50 border-2 rounded-2xl flex items-center justify-between">
-            <div><h4 class="font-extrabold text-slate-900 text-sm">${origVendName[k]}</h4><p class="text-[10px] text-slate-500 font-semibold">उधारी: ₹${vendorMap[k].totalDue} | चुकाया: ₹${vendorMap[k].totalPaid}</p></div>
-            <span class="text-xs font-black px-2 py-0.5 rounded-full ${bal > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${bal > 0 ? 'देना: ₹' + bal.toFixed(0) : 'चुकता'}</span>
-          </div>
-        `;
-      });
+      const activeVendKeys = Object.keys(vendorMap).filter(k => (vendorMap[k].totalDue - vendorMap[k].totalPaid) > 0);
+      document.getElementById('khataVendorCount').innerText = activeVendKeys.length;
+
+      if (activeVendKeys.length === 0) {
+        vList.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">दुकानदारों की कोई उधारी बाकी नहीं है।</div>';
+      } else {
+        activeVendKeys.forEach(k => {
+          const bal = vendorMap[k].totalDue - vendorMap[k].totalPaid;
+          const name = origVendName[k];
+          vList.innerHTML += `
+            <div class="p-3 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-rose-400 transition shadow-sm">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-sm">${name}</h4>
+                <p class="text-[10px] text-slate-500 font-semibold">उधारी: ₹${vendorMap[k].totalDue} | चुकाया: ₹${vendorMap[k].totalPaid}</p>
+              </div>
+              <span class="text-xs font-black px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">देना: ₹${bal.toFixed(0)}</span>
+            </div>
+          `;
+        });
+      }
     }
 
     function addSetupCostItem(e) {
