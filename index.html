@@ -330,11 +330,11 @@
       </div>
     </section>
 
-    <!-- TAB 2: EXPENSES -->
+    <!-- TAB 2: EXPENSES (AUTOMATION 1 & 3 INTEGRATED) -->
     <section id="tabExpense" class="mt-4 hidden space-y-4">
       <div id="expAdminForm" class="hidden bg-white p-4 rounded-2xl shadow border-2 border-purple-600">
         <h2 class="font-extrabold text-slate-900 text-sm sm:text-base mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-wallet text-purple-700"></i> फार्म खरीद व खर्च दर्ज करें (तुरंत नकद या उधारी)
+          <i class="fa-solid fa-wallet text-purple-700"></i> फार्म खरीद व खर्च दर्ज करें (ऑटो स्टॉक व मेडिकल सिंक)
         </h2>
         <form onsubmit="addExpenseEntry(event)" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -345,8 +345,8 @@
             <div>
               <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">खर्च / खरीद प्रकार</label>
               <select id="expCategory" onchange="onExpCategoryChanged()" class="w-full text-sm border-2 rounded-xl p-2.5 bg-white font-bold">
-                <option value="चारा / खली / दाना (Feed)">चारा / खली / दाना (Feed)</option>
-                <option value="दवाई व डॉक्टर (Medical)">दवाई व डॉक्टर (Medical)</option>
+                <option value="चारा / खली / दाना (Feed)">चारा / खली / दाना (Feed - ऑटो स्टॉक)</option>
+                <option value="दवाई व डॉक्टर (Medical)">दवाई व डॉक्टर (Medical - ऑटो हिस्ट्री)</option>
                 <option value="डीजल / बिजली बिल">डीजल / बिजली बिल</option>
                 <option value="मजदूर एडवांस (Advance)">मजदूर एडवांस</option>
                 <option value="मासिक वेतन भुगतान">मासिक वेतन भुगतान</option>
@@ -369,16 +369,33 @@
               <div id="vendorSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-purple-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">पशु से लिंक करें (इलाज)</label>
+              <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">पशु से लिंक करें (ऑटो हिस्ट्री)</label>
               <select id="expAnimalTagRef" class="w-full text-sm border-2 rounded-xl p-2.5 bg-white font-bold">
                 <option value="">-- सामान्य फार्म खर्च --</option>
               </select>
             </div>
           </div>
+
+          <!-- AUTOMATION 1: Feed Stock Auto-Sync Row -->
+          <div id="feedStockSyncRow" class="p-3 bg-yellow-50/80 border-2 border-yellow-300 rounded-xl grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-black text-yellow-900 uppercase mb-1">⚡ स्टॉक में जुड़ने वाली मात्रा (Qty)</label>
+              <input type="number" step="0.5" id="expStockQty" placeholder="उदा. 10 (खाली रखने पर स्टॉक नहीं जुड़ेगा)" class="w-full text-sm border-2 border-yellow-400 rounded-xl p-2 font-black text-yellow-950 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-black text-yellow-900 uppercase mb-1">इकाई (Unit)</label>
+              <select id="expStockUnit" class="w-full text-sm border-2 border-yellow-400 rounded-xl p-2 bg-white font-bold text-yellow-950">
+                <option value="बोरी (Bags)">बोरी (Bags)</option>
+                <option value="क्विंटल (Quintal)">क्विंटल (Quintal)</option>
+                <option value="किलोग्राम (Kg)">किलोग्राम (Kg)</option>
+              </select>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">सामान विवरण</label>
-              <input type="text" id="expDetail" required placeholder="उदा. 2 बोरी चोकर" class="w-full text-sm border-2 rounded-xl p-2.5" />
+              <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">सामान विवरण (Item Name)</label>
+              <input type="text" id="expDetail" required placeholder="उदा. 5 बोरी सरसों खली" class="w-full text-sm border-2 rounded-xl p-2.5" />
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">रकम (₹)</label>
@@ -459,7 +476,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: CATTLE MANAGEMENT -->
+    <!-- TAB 4: CATTLE MANAGEMENT (AUTOMATION 2 & 6 INTEGRATED) -->
     <section id="tabCattle" class="mt-4 space-y-4 hidden">
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="toggleCattleSubForm('addAnimal')" id="subBtnAddAnimal" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-slate-900 text-amber-300 border-2 border-slate-700 shadow">+ पशु जोड़ें</button>
@@ -470,7 +487,7 @@
         </button>
       </div>
 
-      <!-- Add Cattle Form with Photo Upload -->
+      <!-- Add Cattle Form -->
       <div id="catAdminForm" class="hidden bg-white p-4 rounded-2xl shadow border-2 border-amber-600">
         <h2 class="font-extrabold text-slate-900 text-sm sm:text-base mb-3 flex items-center gap-2">
           <i class="fa-solid fa-cow text-amber-600"></i> <span id="catFormTitle">नया पशु प्रोफाइल</span>
@@ -532,10 +549,10 @@
         </div>
       </div>
 
-      <!-- Add Calf Form with Photo Upload -->
+      <!-- Add Calf Form (AUTOMATION 6: Updates Mother status) -->
       <div id="calfAdminForm" class="hidden bg-white p-4 rounded-2xl shadow border-2 border-blue-500">
         <h2 class="font-extrabold text-slate-900 text-sm sm:text-base mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-baby text-blue-600"></i> बच्चा जन्म रिकॉर्ड
+          <i class="fa-solid fa-baby text-blue-600"></i> बच्चा जन्म रिकॉर्ड (माँ की स्थिति स्वतः अपडेट होगी)
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
@@ -576,10 +593,10 @@
         </div>
       </div>
 
-      <!-- Sell Animal Form with Photo Upload -->
+      <!-- Sell Animal Form (AUTOMATION 2: Revenue & Khata Due Sync) -->
       <div id="sellAnimalAdminForm" class="hidden bg-white p-4 rounded-2xl shadow border-2 border-emerald-600">
         <h2 class="font-extrabold text-slate-900 text-sm sm:text-base mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> पशु बेचें (आर्काइव में जाएगा)
+          <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> पशु बेचें (ऑटो आमदनी व बहीखाता लिंक)
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बिक्री तारीख</label><input type="date" id="saleAnimalDate" class="w-full text-sm border-2 rounded-xl p-2.5" /></div>
@@ -594,7 +611,10 @@
             </div>
             <div id="saleBuyerSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-emerald-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
           </div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बिक्री रकम (₹)</label><input type="number" id="saleAnimalAmount" placeholder="75000" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold text-emerald-950" /></div>
+          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">खरीदार फोन (WhatsApp)</label><input type="tel" id="saleBuyerPhone" placeholder="उदा. 9876543210" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold" /></div>
+          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">कुल बिक्री रकम (₹)</label><input type="number" id="saleAnimalAmount" oninput="calcSellAnimalDue()" placeholder="75000" class="w-full text-sm border-2 rounded-xl p-2.5 font-black text-emerald-950" /></div>
+          <div><label class="block text-[11px] font-bold text-emerald-800 uppercase mb-1">तुरंत प्राप्त रकम (₹)</label><input type="number" id="saleAnimalPaid" oninput="calcSellAnimalDue()" placeholder="75000" class="w-full text-sm border-2 border-emerald-400 bg-emerald-50 rounded-xl p-2.5 font-bold text-emerald-950" /></div>
+          <div><label class="block text-[11px] font-bold text-rose-800 uppercase mb-1">बकाया उधारी (Due ₹)</label><input type="number" id="saleAnimalDue" readonly placeholder="0" class="w-full text-sm border-2 border-rose-300 bg-rose-50 rounded-xl p-2.5 font-bold text-rose-900" /></div>
 
           <!-- Dual Camera / Gallery Proof Input for Selling Animal -->
           <div class="sm:col-span-2 lg:col-span-4 p-3 bg-emerald-50/60 border rounded-xl">
@@ -617,7 +637,7 @@
           </div>
 
           <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
-            <button type="button" onclick="saveDirectSellAnimal()" class="bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow">पशु बेचें व आर्काइव करें</button>
+            <button type="button" onclick="saveDirectSellAnimal()" class="bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow">पशु बेचें व ऑटो-सिंक करें</button>
           </div>
         </div>
       </div>
@@ -671,7 +691,7 @@
       </div>
     </section>
 
-    <!-- TAB 6: ADVANCED BAHIKHATA -->
+    <!-- TAB 6: ADVANCED BAHIKHATA (CLEAN POPUP UPDATE) -->
     <section id="tabKhata" class="mt-4 hidden space-y-4">
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="bg-emerald-950 text-white p-3 rounded-2xl border-2 border-emerald-500 shadow">
@@ -688,130 +708,19 @@
         </div>
       </div>
 
-      <div class="flex justify-between items-center bg-white p-2.5 rounded-2xl border-2 border-slate-300">
-        <span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-filter text-indigo-600 mr-1"></i> केवल सक्रिय बकाया खाते प्रदर्शित</span>
-        <button onclick="openSettledKhataModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl shadow flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-circle-check text-amber-300"></i> चुकता खाते देखें (Settled Archive)
+      <!-- Action Buttons Bar for Clean Popups -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
+        <div class="flex items-center gap-2">
+          <button onclick="openCustomerPaymentModal()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-hand-holding-dollar text-amber-300"></i> ग्राहक जमा दर्ज करें
+          </button>
+          <button onclick="openVendorPaymentModal()" class="bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-money-bill-transfer text-amber-300"></i> दुकानदार उधारी चुकाई दर्ज
+          </button>
+        </div>
+        <button onclick="openSettledKhataModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 ml-auto">
+          <i class="fa-solid fa-circle-check text-amber-300"></i> चुकता खाते (Settled Archive)
         </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Customer Payment with Photo Proof -->
-        <div id="custAdminForm" class="hidden bg-white p-4 rounded-2xl shadow border-2 border-indigo-600 space-y-3">
-          <h2 class="font-extrabold text-slate-900 text-sm mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-hand-holding-dollar text-indigo-700"></i> ग्राहक से रुपया जमा दर्ज करें
-          </h2>
-          <form onsubmit="addCustomerPayment(event)" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label><input type="date" id="custPayDate" required class="w-full text-xs border-2 rounded-xl p-2.5" /></div>
-              <div class="relative">
-                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बकाया ग्राहक (सर्च / चुनें)</label>
-                <div class="relative">
-                  <input type="text" id="custPayName" autocomplete="off" onfocus="showCustomerDropdown2()" oninput="filterCustomerDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-8 font-bold" />
-                  <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('custPaySuggestions', 'custPayName', filterCustomerDropdown2);" class="absolute right-0 top-0 bottom-0 px-2.5 text-slate-500 hover:text-indigo-700 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                  </button>
-                </div>
-                <div id="custPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-indigo-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">जमा रकम (₹)</label><input type="number" id="custPayAmount" required placeholder="उदा. 700" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold text-emerald-950" /></div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">भुगतान माध्यम</label>
-                <select id="custPayMode" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
-                  <option value="PhonePe / UPI">PhonePe / UPI</option>
-                  <option value="नकद (Cash)">नकद (Cash)</option>
-                  <option value="बैंक ट्रांसफर (NEFT/IMPS)">बैंक ट्रांसफर</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Dual Proof Input for Customer Payment -->
-            <div class="p-2.5 bg-slate-50 border rounded-xl">
-              <span class="block text-[11px] font-bold text-indigo-900 uppercase mb-1.5"><i class="fa-solid fa-camera mr-1"></i> रसीद / स्क्रीनशॉट प्रूफ फोटो (वैकल्पिक)</span>
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
-                  <i class="fa-solid fa-camera"></i> <span>कैमरा खोलें</span>
-                  <input type="file" accept="image/*" capture="environment" id="custPayProofCam" onchange="handleDualProofFile(event, 'custPayProofData', 'custPayProofPreview')" class="hidden" />
-                </label>
-                <label class="bg-slate-800 hover:bg-slate-900 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
-                  <i class="fa-solid fa-images"></i> <span>गैलरी से चुनें</span>
-                  <input type="file" accept="image/*" id="custPayProofGal" onchange="handleDualProofFile(event, 'custPayProofData', 'custPayProofPreview')" class="hidden" />
-                </label>
-                <input type="hidden" id="custPayProofData" value="" />
-                <div id="custPayProofPreview" class="hidden flex items-center gap-2 ml-auto">
-                  <img src="" id="custPayProofPreviewImg" class="w-9 h-9 object-cover rounded-lg border border-slate-300" />
-                  <button type="button" onclick="clearDualProof('custPayProofData', 'custPayProofPreview', 'custPayProofCam', 'custPayProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex justify-end pt-1">
-              <button type="submit" id="custPaySubmitBtn" class="bg-indigo-900 hover:bg-indigo-950 text-white font-bold py-2 px-5 rounded-xl text-xs shadow">ग्राहक जमा सुरक्षित करें</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Vendor Due Settlement with Photo Proof -->
-        <div id="vendorAdminForm" class="hidden bg-white p-4 rounded-2xl shadow border-2 border-rose-600 space-y-3">
-          <h2 class="font-extrabold text-slate-900 text-sm mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-money-bill-transfer text-rose-600"></i> दुकानदार को उधारी चुकाई दर्ज करें
-          </h2>
-          <form onsubmit="addVendorPaymentSettlement(event)" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label><input type="date" id="vendorPayDate" required class="w-full text-xs border-2 rounded-xl p-2.5" /></div>
-              <div class="relative">
-                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बकाया दुकानदार (सर्च / चुनें)</label>
-                <div class="relative">
-                  <input type="text" id="vendorPayName" autocomplete="off" onfocus="showVendorDropdown2()" oninput="filterVendorDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-8 font-bold" />
-                  <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorPaySuggestions', 'vendorPayName', filterVendorDropdown2);" class="absolute right-0 top-0 bottom-0 px-2.5 text-slate-500 hover:text-rose-700 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                  </button>
-                </div>
-                <div id="vendorPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-rose-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">चुकाई रकम (₹)</label><input type="number" id="vendorPayAmount" required placeholder="उदा. 1500" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold text-rose-950" /></div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">भुगतान माध्यम</label>
-                <select id="vendorPayMode" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
-                  <option value="PhonePe / UPI">PhonePe / UPI</option>
-                  <option value="नकद (Cash)">नकद (Cash)</option>
-                  <option value="बैंक ट्रांसफर">बैंक ट्रांसफर</option>
-                </select>
-              </div>
-              <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">विवरण</label><input type="text" id="vendorPayDetail" placeholder="उदा. पुरानी उधारी चुकता की" class="w-full text-xs border-2 rounded-xl p-2.5" /></div>
-            </div>
-
-            <!-- Dual Proof Input for Vendor Payment -->
-            <div class="p-2.5 bg-slate-50 border rounded-xl">
-              <span class="block text-[11px] font-bold text-rose-900 uppercase mb-1.5"><i class="fa-solid fa-camera mr-1"></i> रसीद / पर्ची प्रूफ फोटो (वैकल्पिक)</span>
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
-                  <i class="fa-solid fa-camera"></i> <span>कैमरा खोलें</span>
-                  <input type="file" accept="image/*" capture="environment" id="vendorPayProofCam" onchange="handleDualProofFile(event, 'vendorPayProofData', 'vendorPayProofPreview')" class="hidden" />
-                </label>
-                <label class="bg-slate-800 hover:bg-slate-900 text-rose-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
-                  <i class="fa-solid fa-images"></i> <span>गैलरी से चुनें</span>
-                  <input type="file" accept="image/*" id="vendorPayProofGal" onchange="handleDualProofFile(event, 'vendorPayProofData', 'vendorPayProofPreview')" class="hidden" />
-                </label>
-                <input type="hidden" id="vendorPayProofData" value="" />
-                <div id="vendorPayProofPreview" class="hidden flex items-center gap-2 ml-auto">
-                  <img src="" id="vendorPayProofPreviewImg" class="w-9 h-9 object-cover rounded-lg border border-slate-300" />
-                  <button type="button" onclick="clearDualProof('vendorPayProofData', 'vendorPayProofPreview', 'vendorPayProofCam', 'vendorPayProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex justify-end pt-1">
-              <button type="submit" id="vendorPaySubmitBtn" class="bg-rose-800 hover:bg-rose-900 text-white font-bold py-2 px-5 rounded-xl text-xs shadow">दुकानदार भुगतान सुरक्षित करें</button>
-            </div>
-          </form>
-        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -833,6 +742,133 @@
       </div>
     </section>
   </main>
+
+  <!-- CUSTOMER PAYMENT POPUP MODAL -->
+  <div id="customerPaymentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-indigo-600">
+      <div class="bg-indigo-950 text-white p-4 flex items-center justify-between border-b">
+        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-hand-holding-dollar"></i> ग्राहक से रुपया जमा दर्ज करें
+        </h3>
+        <button onclick="closeCustomerPaymentModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+      </div>
+      <form onsubmit="addCustomerPayment(event)" class="p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label><input type="date" id="custPayDate" required class="w-full text-xs border-2 rounded-xl p-2.5" /></div>
+          <div class="relative">
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बकाया ग्राहक (सर्च / चुनें)</label>
+            <div class="relative">
+              <input type="text" id="custPayName" autocomplete="off" onfocus="showCustomerDropdown2()" oninput="filterCustomerDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-8 font-bold" />
+              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('custPaySuggestions', 'custPayName', filterCustomerDropdown2);" class="absolute right-0 top-0 bottom-0 px-2.5 text-slate-500 hover:text-indigo-700 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+            </div>
+            <div id="custPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-indigo-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">जमा रकम (₹)</label><input type="number" id="custPayAmount" required placeholder="उदा. 700" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold text-emerald-950" /></div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">भुगतान माध्यम</label>
+            <select id="custPayMode" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+              <option value="PhonePe / UPI">PhonePe / UPI</option>
+              <option value="नकद (Cash)">नकद (Cash)</option>
+              <option value="बैंक ट्रांसफर (NEFT/IMPS)">बैंक ट्रांसफर</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-2.5 bg-slate-50 border rounded-xl">
+          <span class="block text-[11px] font-bold text-indigo-900 uppercase mb-1.5"><i class="fa-solid fa-camera mr-1"></i> रसीद / स्क्रीनशॉट प्रूफ फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-camera"></i> <span>कैमरा खोलें</span>
+              <input type="file" accept="image/*" capture="environment" id="custPayProofCam" onchange="handleDualProofFile(event, 'custPayProofData', 'custPayProofPreview')" class="hidden" />
+            </label>
+            <label class="bg-slate-800 hover:bg-slate-900 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-images"></i> <span>गैलरी से चुनें</span>
+              <input type="file" accept="image/*" id="custPayProofGal" onchange="handleDualProofFile(event, 'custPayProofData', 'custPayProofPreview')" class="hidden" />
+            </label>
+            <input type="hidden" id="custPayProofData" value="" />
+            <div id="custPayProofPreview" class="hidden flex items-center gap-2 ml-auto">
+              <img src="" id="custPayProofPreviewImg" class="w-9 h-9 object-cover rounded-lg border border-slate-300" />
+              <button type="button" onclick="clearDualProof('custPayProofData', 'custPayProofPreview', 'custPayProofCam', 'custPayProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeCustomerPaymentModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
+          <button type="submit" id="custPaySubmitBtn" class="bg-indigo-900 hover:bg-indigo-950 text-white font-bold py-2 px-5 rounded-xl text-xs shadow">ग्राहक जमा सुरक्षित करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VENDOR PAYMENT POPUP MODAL -->
+  <div id="vendorPaymentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-rose-600">
+      <div class="bg-rose-950 text-white p-4 flex items-center justify-between border-b">
+        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-money-bill-transfer"></i> दुकानदार को उधारी चुकाई दर्ज करें
+        </h3>
+        <button onclick="closeVendorPaymentModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+      </div>
+      <form onsubmit="addVendorPaymentSettlement(event)" class="p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label><input type="date" id="vendorPayDate" required class="w-full text-xs border-2 rounded-xl p-2.5" /></div>
+          <div class="relative">
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बकाया दुकानदार (सर्च / चुनें)</label>
+            <div class="relative">
+              <input type="text" id="vendorPayName" autocomplete="off" onfocus="showVendorDropdown2()" oninput="filterVendorDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-8 font-bold" />
+              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorPaySuggestions', 'vendorPayName', filterVendorDropdown2);" class="absolute right-0 top-0 bottom-0 px-2.5 text-slate-500 hover:text-rose-700 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+            </div>
+            <div id="vendorPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-rose-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">चुकाई रकम (₹)</label><input type="number" id="vendorPayAmount" required placeholder="उदा. 1500" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold text-rose-950" /></div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">भुगतान माध्यम</label>
+            <select id="vendorPayMode" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+              <option value="PhonePe / UPI">PhonePe / UPI</option>
+              <option value="नकद (Cash)">नकद (Cash)</option>
+              <option value="बैंक ट्रांसफर">बैंक ट्रांसफर</option>
+            </select>
+          </div>
+          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">विवरण</label><input type="text" id="vendorPayDetail" placeholder="उदा. पुरानी उधारी चुकता की" class="w-full text-xs border-2 rounded-xl p-2.5" /></div>
+        </div>
+
+        <div class="p-2.5 bg-slate-50 border rounded-xl">
+          <span class="block text-[11px] font-bold text-rose-900 uppercase mb-1.5"><i class="fa-solid fa-camera mr-1"></i> रसीद / पर्ची प्रूफ फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-camera"></i> <span>कैमरा खोलें</span>
+              <input type="file" accept="image/*" capture="environment" id="vendorPayProofCam" onchange="handleDualProofFile(event, 'vendorPayProofData', 'vendorPayProofPreview')" class="hidden" />
+            </label>
+            <label class="bg-slate-800 hover:bg-slate-900 text-rose-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-images"></i> <span>गैलरी से चुनें</span>
+              <input type="file" accept="image/*" id="vendorPayProofGal" onchange="handleDualProofFile(event, 'vendorPayProofData', 'vendorPayProofPreview')" class="hidden" />
+            </label>
+            <input type="hidden" id="vendorPayProofData" value="" />
+            <div id="vendorPayProofPreview" class="hidden flex items-center gap-2 ml-auto">
+              <img src="" id="vendorPayProofPreviewImg" class="w-9 h-9 object-cover rounded-lg border border-slate-300" />
+              <button type="button" onclick="clearDualProof('vendorPayProofData', 'vendorPayProofPreview', 'vendorPayProofCam', 'vendorPayProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeVendorPaymentModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
+          <button type="submit" id="vendorPaySubmitBtn" class="bg-rose-800 hover:bg-rose-900 text-white font-bold py-2 px-5 rounded-xl text-xs shadow">दुकानदार भुगतान सुरक्षित करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- PROMOTE CALF TO ADULT COW/BUFFALO MODAL -->
   <div id="promoteCalfModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
@@ -1277,8 +1313,8 @@
         const k = cleanKey(v);
         const isDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
         const isPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
-        if (isDue) vendMap[k] = (vendMap[k] || 0) + (parseFloat(e.amount) || 0);
-        if (isPaid) vendMap[k] = (vendMap[k] || 0) - (parseFloat(e.amount) || 0);
+        if (isDue) vendMap[v] = (vendMap[v] || 0) + (parseFloat(e.amount) || 0);
+        if (isPaid) vendMap[v] = (vendMap[v] || 0) - (parseFloat(e.amount) || 0);
       });
       Object.keys(vendMap).forEach(k => { if (vendMap[k] > 0) totalShopDue += vendMap[k]; });
 
@@ -1391,13 +1427,21 @@
       calcMilkTotal();
     }
 
+    // AUTOMATION 1: Toggle stock fields when Feed is selected in Expenses
     function onExpCategoryChanged() {
       const val = document.getElementById('expCategory').value;
       const box = document.getElementById('customExpBox');
       const vendorInp = document.getElementById('expVendorName');
+      const feedSyncRow = document.getElementById('feedStockSyncRow');
 
       if (val === '__custom_exp__') box.classList.remove('hidden');
       else box.classList.add('hidden');
+
+      if (val.includes('चारा') || val.includes('खली') || val.includes('दाना')) {
+        feedSyncRow.classList.remove('hidden');
+      } else {
+        feedSyncRow.classList.add('hidden');
+      }
 
       if (val.includes('मजदूर') || val.includes('वेतन')) {
         vendorInp.placeholder = "मजदूर का नाम चुनें...";
@@ -1617,7 +1661,7 @@
       const menuChangePassBtn = document.getElementById('menuChangePassBtn');
       const setupAdminArea = document.getElementById('setupCostAdminForm');
       const pdfLock = document.getElementById('pdfLockIcon');
-      const adminForms = ['milkAdminForm', 'expAdminForm', 'labourAdminForm', 'catAdminForm', 'calfAdminForm', 'sellAnimalAdminForm', 'custAdminForm', 'vendorAdminForm', 'stockAdminForm'];
+      const adminForms = ['milkAdminForm', 'expAdminForm', 'labourAdminForm', 'catAdminForm', 'calfAdminForm', 'sellAnimalAdminForm', 'stockAdminForm'];
 
       if (isAdmin) {
         badge.innerText = "Admin Active";
@@ -1660,6 +1704,19 @@
     function closeSetupCostModal() { document.getElementById('setupCostModal').classList.add('hidden'); }
     function openChangePasswordModal() { document.getElementById('changePassModal').classList.remove('hidden'); }
     function closeChangePasswordModal() { document.getElementById('changePassModal').classList.add('hidden'); }
+
+    // KHATA POPUP MODALS MANAGEMENT
+    function openCustomerPaymentModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही रुपया जमा दर्ज कर सकते हैं!"); return; }
+      document.getElementById('customerPaymentModal').classList.remove('hidden');
+    }
+    function closeCustomerPaymentModal() { document.getElementById('customerPaymentModal').classList.add('hidden'); }
+
+    function openVendorPaymentModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही दुकानदार उधारी चुकाई दर्ज कर सकते हैं!"); return; }
+      document.getElementById('vendorPaymentModal').classList.remove('hidden');
+    }
+    function closeVendorPaymentModal() { document.getElementById('vendorPaymentModal').classList.add('hidden'); }
 
     // CALF TO COW / BUFFALO PROMOTION SYSTEM
     function openPromoteCalfModal(calfId) {
@@ -1836,7 +1893,7 @@
       }
     }
 
-    // Individual Animal Life History Popup & PDF Generator
+    // Individual Animal Life History Popup & PDF Generator (AUTOMATION 3 INTEGRATED)
     function openAnimalLifeHistory(animalId, isCalf = false) {
       const animal = isCalf ? calfData.find(c => c.id === animalId) : cattleData.find(c => c.id === animalId);
       if (!animal) return;
@@ -2172,25 +2229,44 @@
       document.getElementById('cancelCatEditBtn').classList.add('hidden');
     }
 
+    // AUTOMATION 6: Save Calf & Automatically Update Mother's Lactation & Pregnancy Status
     function saveDirectCalf() {
       if (!isAdmin) { alert("केवल एडमिन!"); return; }
       const tagVal = document.getElementById('calfTag').value.trim();
+      const motherTagVal = document.getElementById('calfMotherTagSelect').value;
       if (!tagVal) { alert("टैग लिखें!"); return; }
       const photoVal = document.getElementById('calfPhotoData').value || null;
 
       db.ref('calf_records').push({
         categoryType: document.getElementById('calfCategoryType').value,
         tag: tagVal,
-        motherTag: document.getElementById('calfMotherTagSelect').value,
+        motherTag: motherTagVal,
         gender: document.getElementById('calfGender').value,
         birthDate: document.getElementById('calfBirthDate').value,
         photo: photoVal,
         timestamp: Date.now()
       }).then(() => {
+        // Find mother and auto-promote to 'Milking' and 'Non-Pregnant'
+        const mother = cattleData.find(c => c.tag === motherTagVal);
+        if (mother) {
+          db.ref('cattle_records/' + mother.id).update({
+            status: "दूध दे रही है",
+            pregStatus: "खाली",
+            aiDate: ""
+          });
+        }
         document.getElementById('calfTag').value = '';
         clearDualProof('calfPhotoData', 'calfPhotoPreview', 'calfPhotoCam', 'calfPhotoGal');
-        alert("✅ बच्चा जन्म दर्ज!");
+        alert("✅ बच्चा जन्म दर्ज हुआ और माँ का स्टेटस 'दूध दे रही है' में अपडेट हो गया!");
       });
+    }
+
+    // AUTOMATION 2: Animal Selling with Automatic Khata Due & Revenue Sync
+    function calcSellAnimalDue() {
+      const tot = parseFloat(document.getElementById('saleAnimalAmount').value) || 0;
+      const paid = parseFloat(document.getElementById('saleAnimalPaid').value) || 0;
+      const due = Math.max(0, tot - paid);
+      document.getElementById('saleAnimalDue').value = due.toFixed(0);
     }
 
     function saveDirectSellAnimal() {
@@ -2204,20 +2280,52 @@
 
       const date = document.getElementById('saleAnimalDate').value;
       const buyer = document.getElementById('saleBuyerName').value.trim();
+      const buyerPhone = document.getElementById('saleBuyerPhone').value.trim();
       const amount = parseFloat(document.getElementById('saleAnimalAmount').value) || 0;
+      const paid = parseFloat(document.getElementById('saleAnimalPaid').value) || 0;
+      const due = Math.max(0, amount - paid);
       const salePhoto = document.getElementById('sellAnimalPhotoData').value || target.photo || null;
+
+      if (!buyer) { alert("कृपया खरीदार का नाम दर्ज करें!"); return; }
 
       const archiveObj = {
         date, tag: target.tag, categoryType: target.categoryType, breed: target.breed || target.gender || '-',
-        buyer, amount, buyCost: target.buyCost || 0, photo: salePhoto, timestamp: Date.now()
+        buyer, buyerPhone, amount, paidAmount: paid, dueAmount: due, buyCost: target.buyCost || 0, photo: salePhoto, timestamp: Date.now()
       };
 
       db.ref('sold_animals_archive').push(archiveObj).then(() => {
         if (type === 'cat') db.ref('cattle_records/' + id).remove();
         else db.ref('calf_records/' + id).remove();
-        db.ref('animal_sales').push({ date, tag: target.tag, buyer, amount, photo: salePhoto, timestamp: Date.now() });
+
+        // Register in animal sales (for summary revenue)
+        db.ref('animal_sales').push({ date, tag: target.tag, buyer, amount, paid, due, photo: salePhoto, timestamp: Date.now() });
+
+        // If due amount exists, automatically register in milk_records as a receivable customer
+        if (due > 0) {
+          db.ref('milk_records').push({
+            date: date,
+            itemName: `पशु बिक्री (टैग #${target.tag})`,
+            shift: "दिन भर (General)",
+            saleType: "retail",
+            customer: buyer,
+            customerPhone: buyerPhone,
+            qty: 1,
+            rate: amount,
+            total: amount,
+            paidAmount: paid,
+            dueAmount: due,
+            proofPic: salePhoto,
+            timestamp: Date.now()
+          });
+        }
+
         clearDualProof('sellAnimalPhotoData', 'sellAnimalPhotoPreview', 'sellAnimalPhotoCam', 'sellAnimalPhotoGal');
-        alert("✅ पशु बेच दिया गया!");
+        document.getElementById('saleBuyerName').value = '';
+        document.getElementById('saleBuyerPhone').value = '';
+        document.getElementById('saleAnimalAmount').value = '';
+        document.getElementById('saleAnimalPaid').value = '';
+        document.getElementById('saleAnimalDue').value = '';
+        alert("✅ पशु सफलतापूर्वक बेच दिया गया और आमदनी/बहीखाता में ऑटो-सिंक हो गया!");
       });
     }
 
@@ -2342,6 +2450,7 @@
       if (f > 0) { document.getElementById('milkRate').value = ((f * b) + (s * (b * 0.35))).toFixed(2); calcMilkTotal(); }
     }
 
+    // AUTOMATION 4: Saves Milk Sale with Live Due Calculation and Proof
     function addMilkEntry(e) {
       e.preventDefault();
       if (!isAdmin) return;
@@ -2443,32 +2552,64 @@
       renderMilkSummaryStats();
     }
 
+    // AUTOMATION 1 & 3: Save Expense with Auto Feed Stock & Cattle History Linking
     function addExpenseEntry(e) {
       e.preventDefault();
       if (!isAdmin) return;
       let category = document.getElementById('expCategory').value;
       if (category === '__custom_exp__') category = document.getElementById('customExpName').value.trim() || 'अन्य खर्च';
       const proofPic = document.getElementById('expProofData').value || null;
+      const detailVal = document.getElementById('expDetail').value.trim();
+      const amountVal = parseFloat(document.getElementById('expAmount').value) || 0;
+      const animalTagVal = document.getElementById('expAnimalTagRef').value;
+      const stockQtyVal = parseFloat(document.getElementById('expStockQty').value) || 0;
+      const stockUnitVal = document.getElementById('expStockUnit').value;
 
       const btn = document.getElementById('expSubmitBtn');
       if (btn) btn.disabled = true;
 
-      db.ref('expense_records').push({
+      const expPayload = {
         date: document.getElementById('expDate').value,
         category,
         vendorName: document.getElementById('expVendorName').value.trim(),
-        animalTag: document.getElementById('expAnimalTagRef').value,
-        detail: document.getElementById('expDetail').value.trim(),
-        amount: parseFloat(document.getElementById('expAmount').value) || 0,
+        animalTag: animalTagVal,
+        detail: detailVal,
+        amount: amountVal,
         paymentMode: document.getElementById('expPaymentMode').value,
         proofPic: proofPic,
         timestamp: Date.now()
-      }).then(() => {
+      };
+
+      db.ref('expense_records').push(expPayload).then(() => {
+        // AUTOMATION 1: If category is Feed and Stock Qty is entered, auto update stock_records
+        if (category.includes('चारा') || category.includes('खली') || category.includes('दाना')) {
+          if (stockQtyVal > 0) {
+            // Check if stock item already exists
+            const existingStock = stockData.find(s => cleanKey(s.name) === cleanKey(detailVal));
+            if (existingStock) {
+              db.ref('stock_records/' + existingStock.id).update({
+                qty: (parseFloat(existingStock.qty) || 0) + stockQtyVal,
+                lastDeductedDate: today
+              });
+            } else {
+              db.ref('stock_records').push({
+                name: detailVal,
+                qty: stockQtyVal,
+                unit: stockUnitVal,
+                dailyUse: 1.0,
+                lastDeductedDate: today,
+                timestamp: Date.now()
+              });
+            }
+          }
+        }
+
         document.getElementById('expDetail').value = '';
         document.getElementById('expAmount').value = '';
         document.getElementById('expVendorName').value = '';
+        document.getElementById('expStockQty').value = '';
         clearDualProof('expProofData', 'expProofPreview', 'expProofCam', 'expProofGal');
-        alert("खर्च सुरक्षित!");
+        alert("खर्च सुरक्षित! (संबंधित स्टॉक/हिस्ट्री में ऑटो-सिंक हो गया)");
       }).finally(() => { if (btn) btn.disabled = false; });
     }
 
@@ -2481,7 +2622,7 @@
           <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs">
             <div class="truncate">
               <h4 class="font-bold text-slate-900 truncate">${x.detail} ${proofBadge}</h4>
-              <p class="text-[10px] text-slate-500">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}</p>
+              <p class="text-[10px] text-slate-500">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
             </div>
             <span class="font-bold text-purple-950 shrink-0">₹${x.amount}</span>
           </div>
@@ -2604,6 +2745,7 @@
       });
     }
 
+    // AUTOMATION 5: Quick Pay Salary & Auto Clear Salary Alert
     function quickPaySalary(labourName, salaryAmount) {
       switchTab('expense');
       document.getElementById('expCategory').value = 'मासिक वेतन भुगतान';
@@ -2698,6 +2840,7 @@
         document.getElementById('custPayName').value = '';
         document.getElementById('custPayAmount').value = '';
         clearDualProof('custPayProofData', 'custPayProofPreview', 'custPayProofCam', 'custPayProofGal');
+        closeCustomerPaymentModal();
         alert("ग्राहक जमा सुरक्षित!");
       });
     }
@@ -2721,6 +2864,7 @@
         document.getElementById('vendorPayName').value = '';
         document.getElementById('vendorPayAmount').value = '';
         clearDualProof('vendorPayProofData', 'vendorPayProofPreview', 'vendorPayProofCam', 'vendorPayProofGal');
+        closeVendorPaymentModal();
         alert("दुकानदार भुगतान सुरक्षित!");
       });
     }
