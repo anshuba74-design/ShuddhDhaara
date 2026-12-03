@@ -68,7 +68,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
 
-        <!-- Dropdown Menu (Duplicate Options Removed) -->
+        <!-- Dropdown Menu -->
         <div id="sideMenuDropdown" class="hidden absolute right-0 top-12 mt-2 w-64 bg-slate-900 text-white rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden z-50">
           <div class="p-3 bg-slate-950 border-b border-slate-800">
             <span class="text-[10px] text-slate-400 font-bold uppercase block">वर्तमान स्थिति</span>
@@ -189,14 +189,22 @@
         </div>
       </div>
 
-      <!-- Square Action Button for Milk Entry -->
-      <div class="flex items-center justify-between bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-bottle-droplet text-emerald-600 mr-1.5"></i> दूध व डेयरी उत्पाद बिक्री रिकॉर्ड</span>
-        <button onclick="openMilkModal()" class="w-11 h-11 sm:w-auto sm:px-4 sm:py-2.5 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition active:scale-95 border-2 border-emerald-600">
-          <i class="fa-solid fa-plus text-amber-300 text-base"></i>
-          <span class="hidden sm:inline">बिक्री दर्ज करें</span>
-        </button>
-      </div>
+      <!-- Rectangle Full-Width Action Button for Milk Entry -->
+      <button onclick="openMilkModal()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white p-3.5 rounded-2xl border-2 border-emerald-500 shadow-md flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-950/60 flex items-center justify-center text-amber-300 text-lg border border-emerald-400/40">
+            <i class="fa-solid fa-bottle-droplet"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="text-sm sm:text-base font-black tracking-tight text-white">+ दूध व डेयरी उत्पाद बिक्री दर्ज करें</h4>
+            <p class="text-[11px] text-emerald-200 font-medium">बिक्री, ग्राहक पर्ची व WhatsApp बिल बनाएं</p>
+          </div>
+        </div>
+        <span class="bg-amber-400 text-slate-950 text-xs font-black px-3.5 py-1.5 rounded-xl shadow flex items-center gap-1.5 shrink-0">
+          <span>फॉर्म खोलें</span>
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </span>
+      </button>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
@@ -209,14 +217,22 @@
 
     <!-- TAB 2: EXPENSES -->
     <section id="tabExpense" class="mt-4 hidden space-y-4">
-      <!-- Square Action Button for Expense Entry -->
-      <div class="flex items-center justify-between bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-wallet text-purple-600 mr-1.5"></i> फार्म खरीद व दैनिक खर्च</span>
-        <button onclick="openExpenseModal()" class="w-11 h-11 sm:w-auto sm:px-4 sm:py-2.5 rounded-2xl bg-purple-900 hover:bg-purple-800 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition active:scale-95 border-2 border-purple-600">
-          <i class="fa-solid fa-plus text-amber-300 text-base"></i>
-          <span class="hidden sm:inline">खर्च दर्ज करें</span>
-        </button>
-      </div>
+      <!-- Rectangle Full-Width Action Button for Expense Entry -->
+      <button onclick="openExpenseModal()" class="w-full bg-purple-900 hover:bg-purple-800 text-white p-3.5 rounded-2xl border-2 border-purple-500 shadow-md flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-950/60 flex items-center justify-center text-amber-300 text-lg border border-purple-400/40">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="text-sm sm:text-base font-black tracking-tight text-white">+ नया फार्म खर्च या खरीद दर्ज करें</h4>
+            <p class="text-[11px] text-purple-200 font-medium">चारा, दवाई, डीजल, वेतन व अन्य खर्च जोड़ें</p>
+          </div>
+        </div>
+        <span class="bg-amber-400 text-slate-950 text-xs font-black px-3.5 py-1.5 rounded-xl shadow flex items-center gap-1.5 shrink-0">
+          <span>खर्च जोड़ें</span>
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </span>
+      </button>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
@@ -229,14 +245,22 @@
 
     <!-- TAB 3: LABOUR -->
     <section id="tabLabour" class="mt-4 hidden space-y-4">
-      <!-- Square Action Button for Labour Entry -->
-      <div class="flex items-center justify-between bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-user-group text-cyan-600 mr-1.5"></i> फार्म कर्मचारी व मजदूर प्रबंधन</span>
-        <button onclick="openLabourModal()" class="w-11 h-11 sm:w-auto sm:px-4 sm:py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition active:scale-95 border-2 border-slate-700">
-          <i class="fa-solid fa-user-plus text-amber-300 text-base"></i>
-          <span class="hidden sm:inline">मजदूर जोड़ें</span>
-        </button>
-      </div>
+      <!-- Rectangle Full-Width Action Button for Labour Entry -->
+      <button onclick="openLabourModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white p-3.5 rounded-2xl border-2 border-slate-700 shadow-md flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-cyan-400 text-lg border border-slate-600">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="text-sm sm:text-base font-black tracking-tight text-amber-300">+ नया कर्मचारी / मजदूर प्रोफाइल जोड़ें</h4>
+            <p class="text-[11px] text-slate-300 font-medium">नाम, मासिक वेतन, जॉइनिंग व ऑटो सैलरी रिमाइंडर</p>
+          </div>
+        </div>
+        <span class="bg-cyan-500 text-slate-950 text-xs font-black px-3.5 py-1.5 rounded-xl shadow flex items-center gap-1.5 shrink-0">
+          <span>मजदूर जोड़ें</span>
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </span>
+      </button>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
@@ -247,28 +271,57 @@
       </div>
     </section>
 
-    <!-- TAB 4: CATTLE MANAGEMENT (3 SQUARE BUTTONS + DOCTOR & ARCHIVE) -->
+    <!-- TAB 4: CATTLE MANAGEMENT (3 RECTANGLE CARDS) -->
     <section id="tabCattle" class="mt-4 space-y-4 hidden">
-      <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2.5">
-        <button onclick="openCattleModal()" class="h-20 sm:h-12 flex-1 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-xs sm:text-sm border-2 border-slate-700 shadow flex flex-col sm:flex-row items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-cow text-lg sm:text-base text-amber-400"></i>
-          <span>+ पशु जोड़ें</span>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <!-- Rectangle 1: Add Cattle -->
+        <button onclick="openCattleModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white p-3.5 rounded-2xl border-2 border-slate-700 shadow flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-amber-400 text-base border border-slate-700">
+              <i class="fa-solid fa-cow"></i>
+            </div>
+            <div class="text-left">
+              <span class="block text-xs sm:text-sm font-black text-amber-300">+ पशु जोड़ें</span>
+              <span class="block text-[10px] text-slate-400 font-semibold">गाय व भैंस प्रोफाइल</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-amber-400"></i>
         </button>
-        <button onclick="openCalfModal()" class="h-20 sm:h-12 flex-1 rounded-2xl bg-white hover:bg-blue-50 text-blue-900 font-black text-xs sm:text-sm border-2 border-blue-400 shadow flex flex-col sm:flex-row items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-baby text-lg sm:text-base text-blue-600"></i>
-          <span>बच्चा जन्म</span>
+
+        <!-- Rectangle 2: Calf Birth -->
+        <button onclick="openCalfModal()" class="w-full bg-blue-900 hover:bg-blue-800 text-white p-3.5 rounded-2xl border-2 border-blue-500 shadow flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-blue-950/60 flex items-center justify-center text-blue-300 text-base border border-blue-400/40">
+              <i class="fa-solid fa-baby"></i>
+            </div>
+            <div class="text-left">
+              <span class="block text-xs sm:text-sm font-black text-white">+ बच्चा जन्म</span>
+              <span class="block text-[10px] text-blue-200 font-semibold">कटड़ा / बछड़ा दर्ज</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-blue-300"></i>
         </button>
-        <button onclick="openSellAnimalModal()" class="h-20 sm:h-12 flex-1 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-900 font-black text-xs sm:text-sm border-2 border-emerald-500 shadow flex flex-col sm:flex-row items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-hand-holding-dollar text-lg sm:text-base text-emerald-600"></i>
-          <span>पशु बेचें</span>
+
+        <!-- Rectangle 3: Sell Animal -->
+        <button onclick="openSellAnimalModal()" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border-2 border-emerald-500 shadow flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-950/60 flex items-center justify-center text-emerald-300 text-base border border-emerald-400/40">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <div class="text-left">
+              <span class="block text-xs sm:text-sm font-black text-white">💰 पशु बेचें</span>
+              <span class="block text-[11px] text-emerald-200 font-semibold">बिक्री व बहीखाता लिंक</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-emerald-300"></i>
         </button>
       </div>
 
       <div class="flex items-center justify-between gap-2">
-        <button onclick="openSoldAnimalsFolderModal()" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-50 text-amber-900 border border-amber-300 shadow-sm flex items-center gap-1.5 transition">
+        <button onclick="openSoldAnimalsFolderModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 shadow-sm flex items-center gap-1.5 transition">
           <i class="fa-solid fa-folder-closed text-amber-600"></i> बेचे गए पशु
         </button>
-        <button onclick="openVetDoctorModal()" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-rose-50 text-rose-800 border border-rose-300 shadow-sm flex items-center gap-1.5 transition">
+        <button onclick="openVetDoctorModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 shadow-sm flex items-center gap-1.5 transition">
           <i class="fa-solid fa-user-doctor text-rose-600"></i> डॉक्टर संपर्क
         </button>
       </div>
@@ -286,21 +339,36 @@
       </div>
     </section>
 
-    <!-- TAB 5: FEED STOCK -->
+    <!-- TAB 5: FEED STOCK (RECTANGLE BUTTONS) -->
     <section id="tabStock" class="mt-4 hidden space-y-4">
-      <div class="flex justify-between items-center bg-yellow-50 p-3 rounded-2xl border-2 border-yellow-300 shadow-sm">
-        <div>
-          <h3 class="text-xs font-black text-yellow-950 uppercase">वैज्ञानिक दैनिक आहार प्रबंधन</h3>
-          <p class="text-[11px] text-yellow-800">संतुलित दाना व चारा गणना</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="openRationModal()" class="bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-calculator"></i> राशन कैलकुलेटर
-          </button>
-          <button onclick="openStockModal()" class="bg-yellow-900 hover:bg-yellow-800 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 border-2 border-yellow-600">
-            <i class="fa-solid fa-plus text-amber-300"></i> + स्टॉक जोड़ें
-          </button>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Rectangle 1: Add Stock -->
+        <button onclick="openStockModal()" class="w-full bg-yellow-900 hover:bg-yellow-800 text-white p-3.5 rounded-2xl border-2 border-yellow-500 shadow-md flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-yellow-950/60 flex items-center justify-center text-amber-300 text-lg border border-yellow-400/40">
+              <i class="fa-solid fa-wheat-awn"></i>
+            </div>
+            <div class="text-left">
+              <h4 class="text-xs sm:text-sm font-black text-amber-300">+ नया चारा / दाना स्टॉक जोड़ें</h4>
+              <p class="text-[10px] text-yellow-200 font-medium">बोरी, क्विंटल व दैनिक खपत सेट करें</p>
+            </div>
+          </div>
+          <span class="bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-xl shadow shrink-0">जोड़ें</span>
+        </button>
+
+        <!-- Rectangle 2: Ration Calculator -->
+        <button onclick="openRationModal()" class="w-full bg-amber-700 hover:bg-amber-600 text-white p-3.5 rounded-2xl border-2 border-amber-400 shadow-md flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-900/60 flex items-center justify-center text-white text-lg border border-amber-300/40">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <div class="text-left">
+              <h4 class="text-xs sm:text-sm font-black text-white">📊 वैज्ञानिक राशन कैलकुलेटर</h4>
+              <p class="text-[10px] text-amber-100 font-medium">संतुलित दाना, भूसा व हरा चारा गणना</p>
+            </div>
+          </div>
+          <span class="bg-white text-amber-950 text-xs font-black px-3 py-1 rounded-xl shadow shrink-0">गणना</span>
+        </button>
       </div>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
@@ -312,7 +380,7 @@
       </div>
     </section>
 
-    <!-- TAB 6: ADVANCED BAHIKHATA -->
+    <!-- TAB 6: ADVANCED BAHIKHATA (RECTANGLE BUTTONS) -->
     <section id="tabKhata" class="mt-4 hidden space-y-4">
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="bg-emerald-950 text-white p-3 rounded-2xl border-2 border-emerald-500 shadow">
@@ -329,18 +397,48 @@
         </div>
       </div>
 
-      <!-- Action Buttons Bar for Clean Popups -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <div class="flex items-center gap-2">
-          <button onclick="openCustomerPaymentModal()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-hand-holding-dollar text-amber-300"></i> ग्राहक जमा दर्ज करें
-          </button>
-          <button onclick="openVendorPaymentModal()" class="bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-money-bill-transfer text-amber-300"></i> दुकानदार उधारी चुकाई दर्ज
-          </button>
-        </div>
-        <button onclick="openSettledKhataModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 ml-auto">
-          <i class="fa-solid fa-circle-check text-amber-300"></i> चुकता खाते (Settled Archive)
+      <!-- Action Buttons in Rectangles -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <!-- Rectangle 1: Customer Payment -->
+        <button onclick="openCustomerPaymentModal()" class="w-full bg-indigo-800 hover:bg-indigo-700 text-white p-3.5 rounded-2xl border-2 border-indigo-500 shadow flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-950 flex items-center justify-center text-amber-300 text-base border border-indigo-400">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <div class="text-left">
+              <span class="block text-xs sm:text-sm font-black text-white">+ ग्राहक जमा दर्ज</span>
+              <span class="block text-[10px] text-indigo-200 font-semibold">मार्केट से रुपया मिला</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-amber-300"></i>
+        </button>
+
+        <!-- Rectangle 2: Vendor Payment -->
+        <button onclick="openVendorPaymentModal()" class="w-full bg-rose-800 hover:bg-rose-700 text-white p-3.5 rounded-2xl border-2 border-rose-500 shadow flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-rose-950 flex items-center justify-center text-amber-300 text-base border border-rose-400">
+              <i class="fa-solid fa-money-bill-transfer"></i>
+            </div>
+            <div class="text-left">
+              <span class="block text-xs sm:text-sm font-black text-white">+ दुकानदार चुकाई दर्ज</span>
+              <span class="block text-[10px] text-rose-200 font-semibold">उधारी चुकता की</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-amber-300"></i>
+        </button>
+
+        <!-- Rectangle 3: Settled Khata Archive -->
+        <button onclick="openSettledKhataModal()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white p-3.5 rounded-2xl border-2 border-emerald-500 shadow flex items-center justify-between transition-all duration-200 active:scale-[0.99] cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-950 flex items-center justify-center text-amber-300 text-base border border-emerald-400">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="text-left">
+              <span class="block text-xs sm:text-sm font-black text-white">📁 चुकता खाते</span>
+              <span class="block text-[10px] text-emerald-200 font-semibold">Zero Balance Records</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-amber-300"></i>
         </button>
       </div>
 
@@ -1228,8 +1326,484 @@
   </div>
 
   <div id="printableArea" class="hidden"></div>
-
   <!-- Core JavaScript -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDUzWlps8peG5X9_-uOT_3HLB_dsVDh97I",
+      authDomain: "prajapatidairy-72888.firebaseapp.com",
+      databaseURL: "https://prajapatidairy-72888-default-rtdb.firebaseio.com",
+      projectId: "prajapatidairy-72888",
+      storageBucket: "prajapatidairy-72888.firebasestorage.app",
+      messagingSenderId: "1095915953447",
+      appId: "1:1095915953447:web:7e01aba10a60f8014f9d02",
+      measurementId: "G-7N7VTPY4KT"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let isAdmin = localStorage.getItem('prajapati_is_admin_logged_in') === 'true';
+    let currentAdminPass = "1234";
+
+    let milkData = [];
+    let expenseData = [];
+    let labourProfiles = [];
+    let cattleData = [];
+    let calfData = [];
+    let animalSaleData = [];
+    let soldArchiveData = [];
+    let customerPayments = [];
+    let stockData = [];
+    let setupCostData = [];
+    let vetDoctors = [];
+
+    let currentLogoUrl = "";
+    let paymentSettings = {
+      bankName: 'भारतीय स्टेट बैंक (SBI)',
+      upiId: 'prajapatidairy@upi',
+      upiPhone: '9876543210',
+      bankAcc: '',
+      bankIfsc: ''
+    };
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('milkDate').value = today;
+    document.getElementById('expDate').value = today;
+    document.getElementById('labourJoinDate').value = today;
+    document.getElementById('custPayDate').value = today;
+    document.getElementById('vendorPayDate').value = today;
+    document.getElementById('calfBirthDate').value = today;
+    document.getElementById('saleAnimalDate').value = today;
+
+    // 3-Hour Smart Snooze Mechanism for Alerts
+    const SNOOZE_MS = 3 * 60 * 60 * 1000;
+
+    function isAlertSnoozed(alertKey) {
+      const snoozeTime = localStorage.getItem(`prajapati_snooze_${alertKey}`);
+      if (!snoozeTime) return false;
+      if (Date.now() - parseInt(snoozeTime, 10) < SNOOZE_MS) return true;
+      localStorage.removeItem(`prajapati_snooze_${alertKey}`);
+      return false;
+    }
+
+    function snoozeAlert(alertKey) {
+      localStorage.setItem(`prajapati_snooze_${alertKey}`, Date.now().toString());
+    }
+
+    function dismissSalaryAlert() {
+      snoozeAlert('salary');
+      document.getElementById('salaryNotificationBanner').classList.add('hidden');
+    }
+
+    function dismissStockAlert() {
+      snoozeAlert('stock');
+      document.getElementById('stockNotificationBanner').classList.add('hidden');
+    }
+
+    function dismissBreedingAlert() {
+      snoozeAlert('breeding');
+      document.getElementById('breedingNotificationBanner').classList.add('hidden');
+    }
+
+    function sendWhatsAppText(phone, textMsg) {
+      const cleanPhone = phone ? phone.replace(/\D/g, '') : '';
+      const encoded = encodeURIComponent(textMsg);
+      if (cleanPhone) window.open(`https://wa.me/91${cleanPhone}?text=${encoded}`, '_blank');
+      else window.open(`https://wa.me/?text=${encoded}`, '_blank');
+    }
+
+    function formatDateTime(ts, fallbackDate) {
+      if (!ts && fallbackDate) return fallbackDate;
+      if (!ts) return '-';
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return fallbackDate || ts;
+      return `${d.toLocaleDateString('en-GB')}, ${d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}`;
+    }
+
+    // Modal Opening Helpers
+    function openMilkModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही बिक्री दर्ज कर सकते हैं!"); return; }
+      document.getElementById('milkEntryModal').classList.remove('hidden');
+    }
+    function closeMilkModal() { document.getElementById('milkEntryModal').classList.add('hidden'); }
+
+    function openExpenseModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही खर्च दर्ज कर सकते हैं!"); return; }
+      document.getElementById('expenseEntryModal').classList.remove('hidden');
+    }
+    function closeExpenseModal() { document.getElementById('expenseEntryModal').classList.add('hidden'); }
+
+    function openLabourModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही मजदूर जोड़ सकते हैं!"); return; }
+      document.getElementById('labourProfileModal').classList.remove('hidden');
+    }
+    function closeLabourModal() { document.getElementById('labourProfileModal').classList.add('hidden'); }
+
+    function openCattleModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही पशु जोड़ सकते हैं!"); return; }
+      cancelCattleEdit();
+      document.getElementById('cattleEntryModal').classList.remove('hidden');
+    }
+    function closeCattleModal() { document.getElementById('cattleEntryModal').classList.add('hidden'); }
+
+    function openCalfModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही बच्चा जन्म दर्ज कर सकते हैं!"); return; }
+      document.getElementById('calfEntryModal').classList.remove('hidden');
+    }
+    function closeCalfModal() { document.getElementById('calfEntryModal').classList.add('hidden'); }
+
+    function openSellAnimalModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही पशु बेच सकते हैं!"); return; }
+      populateSellDropdown();
+      document.getElementById('sellAnimalModal').classList.remove('hidden');
+    }
+    function closeSellAnimalModal() { document.getElementById('sellAnimalModal').classList.add('hidden'); }
+
+    function openStockModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही स्टॉक जोड़ सकते हैं!"); return; }
+      document.getElementById('stockEntryModal').classList.remove('hidden');
+    }
+    function closeStockModal() { document.getElementById('stockEntryModal').classList.add('hidden'); }
+
+    function openCustomerPaymentModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही रुपया जमा दर्ज कर सकते हैं!"); return; }
+      document.getElementById('customerPaymentModal').classList.remove('hidden');
+    }
+    function closeCustomerPaymentModal() { document.getElementById('customerPaymentModal').classList.add('hidden'); }
+
+    function openVendorPaymentModal() {
+      if (!isAdmin) { alert("केवल एडमिन ही दुकानदार उधारी चुकाई दर्ज कर सकते हैं!"); return; }
+      document.getElementById('vendorPaymentModal').classList.remove('hidden');
+    }
+    function closeVendorPaymentModal() { document.getElementById('vendorPaymentModal').classList.add('hidden'); }
+
+    // 1-Click WhatsApp Receipt Dispatcher for Milk/Product Sale
+    function sendSaleReceiptWhatsApp(entry) {
+      const bankDetails = paymentSettings.upiId ? `\n💳 UPI: ${paymentSettings.upiId}\n📱 PhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
+      const msg = `*🥛 प्रजापति डेयरी फॉर्म - बिल रसीद 🧾*\n` +
+        `--------------------------------\n` +
+        `👤 *ग्राहक:* ${entry.customer}\n` +
+        `📅 *तारीख:* ${entry.date} (${entry.shift || 'सामान्य'})\n` +
+        `📦 *उत्पाद:* ${entry.itemName || 'दूध'}\n` +
+        `⚖️ *मात्रा:* ${entry.qty}\n` +
+        `🏷️ *रेट:* ₹${entry.rate}\n` +
+        `💰 *कुल बिल:* ₹${entry.total}\n` +
+        `✅ *जमा रकम:* ₹${entry.paidAmount || 0}\n` +
+        `⚠️ *बकाया (Due):* ₹${entry.dueAmount || 0}\n` +
+        `--------------------------------\n` +
+        `धन्यवाद! शुद्धता ही हमारी पहचान है।${bankDetails}`;
+      sendWhatsAppText(entry.customerPhone, msg);
+    }
+
+    // 1-Click WhatsApp Receipt for Khata Customer
+    function sendKhataBalanceReceipt(custName, balance, phone, lastDate) {
+      const bankDetails = paymentSettings.upiId ? `\n\n💳 *ऑनलाइन भुगतान हेतु:*\nUPI: ${paymentSettings.upiId}\nPhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
+      const msg = `*🥛 प्रजापति डेयरी फॉर्म - उधारी खाता विवरण 📜*\n` +
+        `--------------------------------\n` +
+        `नमस्ते *${custName} जी*,\n` +
+        `आपके डेयरी खाते की वर्तमान स्थिति इस प्रकार है:\n` +
+        `📅 *दिनांक:* ${lastDate || today}\n` +
+        `🔴 *कुल शेष बकाया राशि:* ₹${balance.toFixed(0)}\n` +
+        `--------------------------------\n` +
+        `कृपया समयानुसार बकाया राशि का भुगतान करने का कष्ट करें।${bankDetails}\n\nधन्यवाद!`;
+      sendWhatsAppText(phone, msg);
+    }
+
+    // Admin WhatsApp Daily Summary Report
+    function sendDailyWhatsAppReportToAdmin() {
+      const targetDate = document.getElementById('milkDate')?.value || today;
+
+      let todayProd = 0;
+      cattleData.forEach(c => {
+        if (!c.status || c.status.includes('दूध दे रही')) todayProd += parseFloat(c.milk || 0);
+      });
+
+      let todaySoldMilk = 0;
+      let todaySalesRevenue = 0;
+      let todayCashCollected = 0;
+      let todayNewDue = 0;
+
+      milkData.forEach(m => {
+        if (m.date === targetDate) {
+          if (!m.itemName || m.itemName.includes('दूध')) todaySoldMilk += parseFloat(m.qty || 0);
+          todaySalesRevenue += parseFloat(m.total || 0);
+          todayCashCollected += parseFloat(m.paidAmount || 0);
+          todayNewDue += parseFloat(m.dueAmount || 0);
+        }
+      });
+
+      let todayExpenses = 0;
+      expenseData.forEach(e => {
+        if (e.date === targetDate) todayExpenses += parseFloat(e.amount || 0);
+      });
+
+      let custPaymentsToday = 0;
+      customerPayments.forEach(p => {
+        if (p.date === targetDate) custPaymentsToday += parseFloat(p.amount || 0);
+      });
+
+      const todayNetBalance = todayProd - todaySoldMilk;
+      const todayTotalCashIn = todayCashCollected + custPaymentsToday;
+      const todayNetMargin = todaySalesRevenue - todayExpenses;
+
+      let totalMarketDue = 0;
+      const custMap = {};
+      milkData.forEach(m => {
+        const c = (m.customer || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        custMap[k] = (custMap[k] || 0) + (parseFloat(m.dueAmount != null ? m.dueAmount : m.total) || 0);
+      });
+      customerPayments.forEach(p => {
+        const c = (p.name || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        custMap[k] = (custMap[k] || 0) - (parseFloat(p.amount) || 0);
+      });
+      Object.keys(custMap).forEach(k => { if (custMap[k] > 0) totalMarketDue += custMap[k]; });
+
+      let totalShopDue = 0;
+      const vendMap = {};
+      expenseData.forEach(e => {
+        const v = (e.vendorName || '').trim() || 'अन्य दुकानदार';
+        const k = cleanKey(v);
+        const isDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
+        const isPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
+        if (isDue) vendMap[k] = (vendMap[k] || 0) + (parseFloat(e.amount) || 0);
+        if (isPaid) vendMap[v] = (vendMap[k] || 0) - (parseFloat(e.amount) || 0);
+      });
+      Object.keys(vendMap).forEach(k => { if (vendMap[k] > 0) totalShopDue += vendMap[k]; });
+
+      const msg = `*📊 प्रजापति डेयरी फॉर्म - दैनिक रिपोर्ट (${targetDate}) 📋*\n` +
+        `--------------------------------\n` +
+        `🥛 *दूध उत्पादन:* ${todayProd.toFixed(1)} L\n` +
+        `📦 *दूध बिक्री:* ${todaySoldMilk.toFixed(1)} L\n` +
+        `🍶 *शेष/घर उपयोग:* ${(todayNetBalance >= 0 ? todayNetBalance : 0).toFixed(1)} L\n` +
+        `--------------------------------\n` +
+        `💵 *आज की कुल बिक्री आमदनी:* ₹${todaySalesRevenue.toFixed(0)}\n` +
+        `📥 *आज कुल नकद/UPI प्राप्त:* ₹${todayTotalCashIn.toFixed(0)}\n` +
+        `📤 *आज का कुल फार्म खर्च:* ₹${todayExpenses.toFixed(0)}\n` +
+        `✨ *आज का शुद्ध मुनाफा:* ${todayNetMargin >= 0 ? '+₹' : '-₹'}${Math.abs(todayNetMargin).toFixed(0)}\n` +
+        `--------------------------------\n` +
+        `🔴 *मार्केट से कुल लेना शेष:* ₹${totalMarketDue.toFixed(0)}\n` +
+        `🏪 *दुकानदार को कुल देना शेष:* ₹${totalShopDue.toFixed(0)}\n` +
+        `🐄 *सक्रिय बड़े पशु:* ${cattleData.length} | 👶 *बच्चे:* ${calfData.length}\n` +
+        `--------------------------------\n` +
+        `_लाइव क्लाउड ऑटोमेशन से ऑटो-जनरेटेड_`;
+
+      const adminPhone = paymentSettings.upiPhone || '';
+      sendWhatsAppText(adminPhone, msg);
+    }
+
+    // Photo Compression and Dual Proof Upload Helper
+    function readFileAsCompressedBase64(file, callback) {
+      if (!file) { callback(null); return; }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          const maxDim = 800;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          callback(dataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleDualProofFile(event, hiddenInputId, previewContainerId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      readFileAsCompressedBase64(file, dataUrl => {
+        if (!dataUrl) return;
+        document.getElementById(hiddenInputId).value = dataUrl;
+        const cont = document.getElementById(previewContainerId);
+        const img = cont.querySelector('img');
+        if (img) img.src = dataUrl;
+        cont.classList.remove('hidden');
+      });
+    }
+
+    function clearDualProof(hiddenInputId, previewContainerId, camInputId, galInputId) {
+      document.getElementById(hiddenInputId).value = '';
+      document.getElementById(previewContainerId).classList.add('hidden');
+      if (camInputId && document.getElementById(camInputId)) document.getElementById(camInputId).value = '';
+      if (galInputId && document.getElementById(galInputId)) document.getElementById(galInputId).value = '';
+    }
+
+    function openProofImageModal(imgSrc, title) {
+      if (!imgSrc) return;
+      document.getElementById('proofModalImg').src = imgSrc;
+      document.getElementById('proofModalTitle').innerText = title || "रसीद / भुगतान प्रमाण";
+      document.getElementById('proofImageModal').classList.remove('hidden');
+    }
+    function closeProofImageModal() { document.getElementById('proofImageModal').classList.add('hidden'); }
+
+    function cleanKey(str) { return (str || '').trim().toLowerCase(); }
+
+    function onSaleItemChanged() {
+      const sel = document.getElementById('milkItemSelect').value;
+      const customBox = document.getElementById('customItemBox');
+      const unitLbl = document.getElementById('saleUnitLabel');
+      const plantBlock = document.getElementById('milkSaleTypeContainer');
+
+      if (sel === '__custom__') {
+        customBox.classList.remove('hidden');
+        unitLbl.innerText = 'मात्रा';
+        plantBlock.classList.add('hidden');
+        document.getElementById('plantFatSnfBlock').classList.add('hidden');
+      } else {
+        customBox.classList.add('hidden');
+        if (sel.includes('दूध')) {
+          unitLbl.innerText = 'L';
+          plantBlock.classList.remove('hidden');
+          toggleMilkSaleType();
+        } else {
+          unitLbl.innerText = 'Kg/इकाई';
+          plantBlock.classList.add('hidden');
+          document.getElementById('plantFatSnfBlock').classList.add('hidden');
+        }
+      }
+      calcMilkTotal();
+    }
+
+    function onExpCategoryChanged() {
+      const val = document.getElementById('expCategory').value;
+      const box = document.getElementById('customExpBox');
+      const vendorInp = document.getElementById('expVendorName');
+      const feedSyncRow = document.getElementById('feedStockSyncRow');
+
+      if (val === '__custom_exp__') box.classList.remove('hidden');
+      else box.classList.add('hidden');
+
+      if (val.includes('चारा') || val.includes('खली') || val.includes('दाना')) {
+        feedSyncRow.classList.remove('hidden');
+      } else {
+        feedSyncRow.classList.add('hidden');
+      }
+
+      if (val.includes('मजदूर') || val.includes('वेतन')) {
+        vendorInp.placeholder = "मजदूर का नाम चुनें...";
+        showLabourDropdownForExpense();
+      } else {
+        vendorInp.placeholder = "टाइप करें या चुनें...";
+      }
+    }
+
+    function showLabourDropdownForExpense() {
+      const box = document.getElementById('vendorSuggestions');
+      if (!box || !labourProfiles || labourProfiles.length === 0) return;
+      box.innerHTML = labourProfiles.map(l => `
+        <div onclick="selectVendorName('${l.name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
+          <i class="fa-solid fa-user-gear text-cyan-600 mr-2"></i> ${l.name} (मजदूर)
+        </div>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    function getUniqueVendors() {
+      const map = new Map();
+      expenseData.forEach(e => {
+        const v = (e.vendorName || '').trim();
+        if (v && v !== 'अन्य दुकानदार') map.set(cleanKey(v), v);
+      });
+      return Array.from(map.values());
+    }
+
+    function getUniqueCustomers() {
+      const map = new Map();
+      milkData.forEach(m => {
+        const c = (m.customer || '').trim();
+        if (c) map.set(cleanKey(c), c);
+      });
+      customerPayments.forEach(p => {
+        const c = (p.name || '').trim();
+        if (c) map.set(cleanKey(c), c);
+      });
+      return Array.from(map.values());
+    }
+
+    function getDueCustomers() {
+      const custMap = {};
+      const origName = {};
+      milkData.forEach(m => {
+        const c = (m.customer || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        origName[k] = c;
+        custMap[k] = (custMap[k] || 0) + (parseFloat(m.dueAmount != null ? m.dueAmount : m.total) || 0);
+      });
+      customerPayments.forEach(p => {
+        const c = (p.name || '').trim();
+        if (!c) return;
+        const k = cleanKey(c);
+        custMap[k] = (custMap[k] || 0) - (parseFloat(p.amount) || 0);
+      });
+      return Object.keys(custMap).filter(k => custMap[k] > 0).map(k => origName[k]);
+    }
+
+    function getDueVendors() {
+      const vMap = {};
+      const origName = {};
+      expenseData.forEach(e => {
+        const v = (e.vendorName || '').trim() || 'अन्य दुकानदार';
+        const k = cleanKey(v);
+        origName[k] = v;
+        const isDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
+        const isPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
+        if (isDue) vMap[k] = (vMap[k] || 0) + (parseFloat(e.amount) || 0);
+        if (isPaid) vMap[k] = (vMap[k] || 0) - (parseFloat(e.amount) || 0);
+      });
+      return Object.keys(vMap).filter(k => vMap[k] > 0).map(k => origName[k]);
+    }
+
+    function getUniqueBuyers() {
+      const set = new Set();
+      animalSaleData.forEach(a => { if (a.buyer) set.add(a.buyer.trim()); });
+      soldArchiveData.forEach(a => { if (a.buyer) set.add(a.buyer.trim()); });
+      return Array.from(set);
+    }
+
+    function toggleGenericDropdown(boxId, inputId, filterFn) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      if (box.classList.contains('hidden')) {
+        const val = document.getElementById(inputId)?.value || '';
+        filterFn(val);
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function showVendorDropdown() { filterVendorDropdown(document.getElementById('expVendorName').value); }
+    function filterVendorDropdown(val) {
+      const box = document.getElementById('vendorSuggestions');
+      const filtered = getUniqueVendors().filter(n => cleanKey(n).includes(cleanKey(val)));
+      if (filtered.length === 0) { box.classList.add('hidden'); return; }
+      box.innerHTML = filtered.map(name => `
+        <div onclick="selectVendorName('${name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
+          <i class="fa-solid fa-shop text-purple-600 mr-2"></i> ${name}
+        </div>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+    <!-- Core JavaScript -->
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyDUzWlps8peG5X9_-uOT_3HLB_dsVDh97I",
