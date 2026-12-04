@@ -33,10 +33,10 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-2xl font-black tracking-tight text-amber-300">प्रजापति डेयरी फॉर्म</h1>
+            <h1 class="text-base sm:text-2xl font-black tracking-tight text-amber-300" data-i18n="appTitle">प्रजापति डेयरी फॉर्म</h1>
             <span id="roleBadge" class="text-[9px] sm:text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full font-bold border border-slate-600">User Mode</span>
           </div>
-          <p class="text-[10px] sm:text-xs text-emerald-200 font-medium">लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम</p>
+          <p class="text-[10px] sm:text-xs text-emerald-200 font-medium" data-i18n="appSubtitle">लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम</p>
         </div>
       </div>
 
@@ -44,62 +44,67 @@
       <div class="flex items-center gap-2 relative">
         <button onclick="sendDailyWhatsAppReportToAdmin()" title="एडमिन दैनिक रिपोर्ट WhatsApp पर" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border-2 border-emerald-400 flex items-center gap-1.5 transition active:scale-95">
           <i class="fa-brands fa-whatsapp text-amber-300 text-sm"></i>
-          <span class="hidden md:inline">दैनिक रिपोर्ट</span>
+          <span class="hidden md:inline" data-i18n="dailyReport">दैनिक रिपोर्ट</span>
         </button>
 
         <button onclick="openSetupCostModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border-2 border-amber-300 flex items-center gap-1.5 transition active:scale-95">
           <i class="fa-solid fa-calculator"></i>
-          <span class="hidden sm:inline">लागत हिसाब</span>
+          <span class="hidden sm:inline" data-i18n="setupCost">लागत हिसाब</span>
         </button>
 
         <button onclick="printOverallMasterReport()" id="pdfReportBtn" title="संपूर्ण PDF रिपोर्ट" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border-2 border-sky-400 flex items-center gap-1.5 transition active:scale-95">
           <i class="fa-solid fa-file-pdf text-amber-300"></i>
-          <span class="hidden sm:inline">संपूर्ण PDF</span>
+          <span class="hidden sm:inline" data-i18n="masterPdf">संपूर्ण PDF</span>
           <span class="sm:hidden">PDF</span>
           <i class="fa-solid fa-lock text-[10px] text-amber-300 ml-0.5" id="pdfLockIcon"></i>
         </button>
 
         <button onclick="openSummaryModal()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-2.5 py-2 rounded-xl shadow border border-emerald-600 flex items-center gap-1 transition">
           <i class="fa-solid fa-chart-pie text-amber-300"></i>
-          <span class="hidden md:inline">कुल हिसाब</span>
+          <span class="hidden md:inline" data-i18n="totalSummary">कुल हिसाब</span>
         </button>
 
         <button onclick="toggleSideMenu()" id="menuToggleBtn" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 flex items-center justify-center text-lg border-2 border-slate-700 shadow transition active:scale-95">
           <i class="fa-solid fa-bars"></i>
         </button>
 
-        <!-- Dropdown Menu (Duplicate Options Removed) -->
+        <!-- Dropdown Menu with In-built Language Switcher -->
         <div id="sideMenuDropdown" class="hidden absolute right-0 top-12 mt-2 w-64 bg-slate-900 text-white rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden z-50">
           <div class="p-3 bg-slate-950 border-b border-slate-800">
-            <span class="text-[10px] text-slate-400 font-bold uppercase block">वर्तमान स्थिति</span>
+            <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="currentStatus">वर्तमान स्थिति</span>
             <div id="dropdownStatusText" class="text-xs font-black text-slate-200 mt-0.5 flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-slate-500"></span> User Mode (View Only)
             </div>
           </div>
           <div class="p-2 space-y-1">
+            <!-- Custom Language Switcher Button -->
+            <button onclick="toggleLanguage()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center justify-between text-cyan-300 transition border-b border-slate-800">
+              <span class="flex items-center gap-2.5"><i class="fa-solid fa-language text-sm"></i> <span id="langSwitchLabel">Language: English</span></span>
+              <span class="text-[9px] bg-cyan-950 px-2 py-0.5 rounded border border-cyan-500 font-bold" id="currentLangTag">HI</span>
+            </button>
             <button onclick="toggleAdminLogin()" id="menuAdminBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 transition">
               <i class="fa-solid fa-user-shield text-sm"></i>
               <span id="menuAdminBtnText">Admin Mode On</span>
             </button>
             <button onclick="exportAllDataToCSV()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-emerald-300 transition border-t border-slate-800">
               <i class="fa-solid fa-file-excel text-emerald-400 text-sm"></i>
-              <span>Excel / CSV बैकअप</span>
+              <span data-i18n="csvBackup">Excel / CSV बैकअप</span>
             </button>
             <button onclick="exportAllDataToJSON()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 transition border-t border-slate-800">
               <i class="fa-solid fa-file-code text-amber-400 text-sm"></i>
-              <span>JSON बैकअप डाउनलोड</span>
+              <span data-i18n="jsonBackup">JSON बैकअप डाउनलोड</span>
             </button>
             <button onclick="openPaymentSettingsModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-sky-300 transition border-t border-slate-800">
               <i class="fa-solid fa-qrcode text-sky-400 text-sm"></i>
-              <span>बैंक व UPI सेटिंग्स</span>
+              <span data-i18n="bankUpi">बैंक व UPI सेटिंग्स</span>
             </button>
             <button onclick="openChangePasswordModal()" id="menuChangePassBtn" class="hidden w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-slate-200 transition border-t border-slate-800">
               <i class="fa-solid fa-key text-amber-400 text-sm"></i>
-              <span>पासवर्ड बदलें</span>
+              <span data-i18n="changePin">पासवर्ड बदलें</span>
             </button>
             <button onclick="triggerFactoryReset()" id="menuResetBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-rose-950/80 flex items-center gap-2.5 text-rose-400 transition border-t border-slate-800">
               <i class="fa-solid fa-triangle-exclamation text-rose-500 text-sm"></i>
-              <span>फैक्ट्री रीसेट</span>
+              <span data-i18n="factoryReset">फैक्ट्री रीसेट</span>
             </button>
           </div>
         </div>
@@ -113,7 +118,7 @@
       <div class="flex items-center gap-3">
         <i class="fa-solid fa-heart-pulse text-amber-300 text-xl"></i>
         <div>
-          <h4 class="font-bold text-xs sm:text-sm text-amber-300">पशु प्रजनन व गाभिन जांच अलर्ट</h4>
+          <h4 class="font-bold text-xs sm:text-sm text-amber-300" data-i18n="breedingAlertTitle">पशु प्रजनन व गाभिन जांच अलर्ट</h4>
           <div id="breedingNotificationList" class="text-xs text-amber-100 font-semibold space-y-1"></div>
         </div>
       </div>
@@ -126,7 +131,7 @@
       <div class="flex items-center gap-3">
         <i class="fa-solid fa-bell text-amber-300 text-xl"></i>
         <div>
-          <h4 class="font-bold text-xs sm:text-sm text-amber-300">मजदूर वेतन भुगतान चेतावनी</h4>
+          <h4 class="font-bold text-xs sm:text-sm text-amber-300" data-i18n="salaryAlertTitle">मजदूर वेतन भुगतान चेतावनी</h4>
           <div id="salaryNotificationList" class="text-xs text-indigo-100 font-semibold space-y-1.5"></div>
         </div>
       </div>
@@ -139,7 +144,7 @@
       <div class="flex items-center gap-3">
         <i class="fa-solid fa-triangle-exclamation text-amber-300 text-xl"></i>
         <div>
-          <h4 class="font-bold text-xs sm:text-sm">चारा खत्म होने की चेतावनी</h4>
+          <h4 class="font-bold text-xs sm:text-sm" data-i18n="stockAlertTitle">चारा खत्म होने की चेतावनी</h4>
           <div id="stockNotificationList" class="text-xs text-rose-100 font-semibold"></div>
         </div>
       </div>
@@ -152,23 +157,23 @@
     <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none justify-between sm:justify-start">
       <div class="flex items-center gap-2">
         <button onclick="switchTab('milk')" id="tabMilkBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-bottle-droplet text-base"></i><span>उत्पाद व दूध बिक्री</span>
+          <i class="fa-solid fa-bottle-droplet text-base"></i><span data-i18n="tabMilk">उत्पाद व दूध बिक्री</span>
         </button>
         <button onclick="switchTab('expense')" id="tabExpenseBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-wallet text-base"></i><span>खर्च / खरीद</span>
+          <i class="fa-solid fa-wallet text-base"></i><span data-i18n="tabExpense">खर्च / खरीद</span>
         </button>
         <button onclick="switchTab('labour')" id="tabLabourBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-user-group text-base"></i><span>मजदूर</span>
+          <i class="fa-solid fa-user-group text-base"></i><span data-i18n="tabLabour">मजदूर</span>
         </button>
         <button onclick="switchTab('cattle')" id="tabCattleBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-cow text-base"></i><span>पशु व बछड़ा</span>
+          <i class="fa-solid fa-cow text-base"></i><span data-i18n="tabCattle">पशु व बछड़ा</span>
         </button>
         <button onclick="switchTab('stock')" id="tabStockBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-wheat-awn text-base"></i><span>चारा स्टॉक</span>
+          <i class="fa-solid fa-wheat-awn text-base"></i><span data-i18n="tabStock">चारा स्टॉक</span>
         </button>
       </div>
       <button onclick="switchTab('khata')" id="tabKhataBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 ml-auto sm:ml-4 shadow-sm border-2">
-        <i class="fa-solid fa-book-bookmark text-base"></i><span>उधारी बहीखाता</span>
+        <i class="fa-solid fa-book-bookmark text-base"></i><span data-i18n="tabKhata">उधारी बहीखाता</span>
       </button>
     </div>
 
@@ -176,31 +181,40 @@
     <section id="tabMilk" class="mt-4 space-y-4">
       <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white p-3.5 rounded-2xl shadow border-2 border-emerald-600 grid grid-cols-3 gap-2 text-center">
         <div>
-          <span class="text-[10px] text-emerald-300 font-bold block uppercase">आज दूध निकला</span>
+          <span class="text-[10px] text-emerald-300 font-bold block uppercase" data-i18n="statTodayProduced">आज दूध निकला</span>
           <span class="text-lg sm:text-2xl font-black text-amber-300" id="dispTodayProduced">0 L</span>
         </div>
         <div class="border-x border-slate-700">
-          <span class="text-[10px] text-emerald-300 font-bold block uppercase">आज बिका दूध</span>
+          <span class="text-[10px] text-emerald-300 font-bold block uppercase" data-i18n="statTodaySold">आज बिका दूध</span>
           <span class="text-lg sm:text-2xl font-black text-white" id="dispTodaySold">0 L</span>
         </div>
         <div>
-          <span class="text-[10px] text-emerald-300 font-bold block uppercase">बचा / उपयोग</span>
+          <span class="text-[10px] text-emerald-300 font-bold block uppercase" data-i18n="statTodayBalance">बचा / उपयोग</span>
           <span class="text-lg sm:text-2xl font-black text-emerald-400" id="dispTodayBalance">0 L</span>
         </div>
       </div>
 
-      <!-- Square Action Button for Milk Entry -->
-      <div class="flex items-center justify-between bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-bottle-droplet text-emerald-600 mr-1.5"></i> दूध व डेयरी उत्पाद बिक्री रिकॉर्ड</span>
-        <button onclick="openMilkModal()" class="w-11 h-11 sm:w-auto sm:px-4 sm:py-2.5 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition active:scale-95 border-2 border-emerald-600">
-          <i class="fa-solid fa-plus text-amber-300 text-base"></i>
-          <span class="hidden sm:inline">बिक्री दर्ज करें</span>
-        </button>
+      <!-- BIG RECTANGLE CLICKABLE CARD: MILK ENTRY -->
+      <div onclick="openMilkModal()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white p-4 rounded-2xl border-2 border-emerald-500 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center text-xl font-black shadow group-hover:rotate-6 transition">
+            <i class="fa-solid fa-bottle-droplet"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-1.5" data-i18n="addMilkCardTitle">
+              + नया दूध व डेयरी उत्पाद बिक्री दर्ज करें
+            </h3>
+            <p class="text-[11px] text-emerald-200" data-i18n="addMilkCardSub">यहाँ क्लिक करके तुरंत दूध, घी, पनीर या प्लांट बिक्री का बिल बनाएं</p>
+          </div>
+        </div>
+        <span class="bg-emerald-900/80 border border-emerald-400 text-amber-300 text-xs font-black px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1">
+          <span class="hidden sm:inline" data-i18n="openForm">फॉर्म खोलें</span> <i class="fa-solid fa-arrow-right"></i>
+        </span>
       </div>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm">बिक्री रिकॉर्ड्स</span>
+          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="salesRecords">बिक्री रिकॉर्ड्स</span>
           <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full" id="milkRecordCount">0</span>
         </div>
         <div id="milkHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -209,18 +223,27 @@
 
     <!-- TAB 2: EXPENSES -->
     <section id="tabExpense" class="mt-4 hidden space-y-4">
-      <!-- Square Action Button for Expense Entry -->
-      <div class="flex items-center justify-between bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-wallet text-purple-600 mr-1.5"></i> फार्म खरीद व दैनिक खर्च</span>
-        <button onclick="openExpenseModal()" class="w-11 h-11 sm:w-auto sm:px-4 sm:py-2.5 rounded-2xl bg-purple-900 hover:bg-purple-800 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition active:scale-95 border-2 border-purple-600">
-          <i class="fa-solid fa-plus text-amber-300 text-base"></i>
-          <span class="hidden sm:inline">खर्च दर्ज करें</span>
-        </button>
+      <!-- BIG RECTANGLE CLICKABLE CARD: EXPENSE ENTRY -->
+      <div onclick="openExpenseModal()" class="w-full bg-purple-900 hover:bg-purple-800 text-white p-4 rounded-2xl border-2 border-purple-500 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 bg-amber-400 text-purple-950 rounded-xl flex items-center justify-center text-xl font-black shadow group-hover:rotate-6 transition">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-1.5" data-i18n="addExpenseCardTitle">
+              + नया फार्म खरीद व दैनिक खर्च दर्ज करें
+            </h3>
+            <p class="text-[11px] text-purple-200" data-i18n="addExpenseCardSub">यहाँ क्लिक करके चारा, दवा, बिजली, मजदूर या अन्य खर्च जोड़ें</p>
+          </div>
+        </div>
+        <span class="bg-purple-950 border border-purple-400 text-amber-300 text-xs font-black px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1">
+          <span class="hidden sm:inline" data-i18n="openForm">फॉर्म खोलें</span> <i class="fa-solid fa-arrow-right"></i>
+        </span>
       </div>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm">खर्च सूची</span>
+          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="expenseList">खर्च सूची</span>
           <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full" id="expRecordCount">0</span>
         </div>
         <div id="expenseHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -229,58 +252,87 @@
 
     <!-- TAB 3: LABOUR -->
     <section id="tabLabour" class="mt-4 hidden space-y-4">
-      <!-- Square Action Button for Labour Entry -->
-      <div class="flex items-center justify-between bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-user-group text-cyan-600 mr-1.5"></i> फार्म कर्मचारी व मजदूर प्रबंधन</span>
-        <button onclick="openLabourModal()" class="w-11 h-11 sm:w-auto sm:px-4 sm:py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition active:scale-95 border-2 border-slate-700">
-          <i class="fa-solid fa-user-plus text-amber-300 text-base"></i>
-          <span class="hidden sm:inline">मजदूर जोड़ें</span>
-        </button>
+      <!-- BIG RECTANGLE CLICKABLE CARD: LABOUR ENTRY -->
+      <div onclick="openLabourModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-2xl border-2 border-cyan-600 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 bg-cyan-400 text-slate-950 rounded-xl flex items-center justify-center text-xl font-black shadow group-hover:rotate-6 transition">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-1.5" data-i18n="addLabourCardTitle">
+              + नया मजदूर / कर्मचारी प्रोफाइल जोड़ें
+            </h3>
+            <p class="text-[11px] text-cyan-200" data-i18n="addLabourCardSub">यहाँ क्लिक करके कर्मचारी का नाम, सैलरी, जॉइनिंग व वेतन अलर्ट सेट करें</p>
+          </div>
+        </div>
+        <span class="bg-slate-950 border border-cyan-400 text-cyan-300 text-xs font-black px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1">
+          <span class="hidden sm:inline" data-i18n="openForm">फॉर्म खोलें</span> <i class="fa-solid fa-arrow-right"></i>
+        </span>
       </div>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm">पंजीकृत मजदूर</span>
+          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="registeredLabour">पंजीकृत मजदूर</span>
           <span class="text-xs bg-slate-200 text-slate-800 font-bold px-2.5 py-0.5 rounded-full" id="labourRecordCount">0</span>
         </div>
         <div id="labourHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
     </section>
 
-    <!-- TAB 4: CATTLE MANAGEMENT (3 SQUARE BUTTONS + DOCTOR & ARCHIVE) -->
+    <!-- TAB 4: CATTLE MANAGEMENT (BIG RECTANGLE BUTTONS) -->
     <section id="tabCattle" class="mt-4 space-y-4 hidden">
-      <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2.5">
-        <button onclick="openCattleModal()" class="h-20 sm:h-12 flex-1 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-xs sm:text-sm border-2 border-slate-700 shadow flex flex-col sm:flex-row items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-cow text-lg sm:text-base text-amber-400"></i>
-          <span>+ पशु जोड़ें</span>
-        </button>
-        <button onclick="openCalfModal()" class="h-20 sm:h-12 flex-1 rounded-2xl bg-white hover:bg-blue-50 text-blue-900 font-black text-xs sm:text-sm border-2 border-blue-400 shadow flex flex-col sm:flex-row items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-baby text-lg sm:text-base text-blue-600"></i>
-          <span>बच्चा जन्म</span>
-        </button>
-        <button onclick="openSellAnimalModal()" class="h-20 sm:h-12 flex-1 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-900 font-black text-xs sm:text-sm border-2 border-emerald-500 shadow flex flex-col sm:flex-row items-center justify-center gap-1.5 transition active:scale-95">
-          <i class="fa-solid fa-hand-holding-dollar text-lg sm:text-base text-emerald-600"></i>
-          <span>पशु बेचें</span>
-        </button>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- BIG RECTANGLE: ADD CATTLE -->
+        <div onclick="openCattleModal()" class="bg-amber-900 hover:bg-amber-800 text-white p-3.5 rounded-2xl border-2 border-amber-500 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+          <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-cow"></i>
+          </div>
+          <div class="truncate">
+            <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnCattleAdd">+ नया पशु जोड़ें</h4>
+            <p class="text-[10px] text-amber-300/80 truncate">गाय/भैंस प्रोफाइल, AI व दूध क्षमता</p>
+          </div>
+        </div>
+
+        <!-- BIG RECTANGLE: ADD CALF -->
+        <div onclick="openCalfModal()" class="bg-blue-900 hover:bg-blue-800 text-white p-3.5 rounded-2xl border-2 border-blue-500 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+          <div class="w-11 h-11 rounded-xl bg-blue-300 text-blue-950 flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-baby"></i>
+          </div>
+          <div class="truncate">
+            <h4 class="text-xs sm:text-sm font-black text-blue-200" data-i18n="btnCalfAdd">+ बच्चा जन्म दर्ज करें</h4>
+            <p class="text-[10px] text-blue-300/80 truncate">कटड़ा/कटिया/बछड़ा व माँ लिंक</p>
+          </div>
+        </div>
+
+        <!-- BIG RECTANGLE: SELL ANIMAL -->
+        <div onclick="openSellAnimalModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border-2 border-emerald-500 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+          <div class="w-11 h-11 rounded-xl bg-emerald-400 text-slate-950 flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+          </div>
+          <div class="truncate">
+            <h4 class="text-xs sm:text-sm font-black text-emerald-200" data-i18n="btnSellAnimal">+ पशु बेचें</h4>
+            <p class="text-[10px] text-emerald-300/80 truncate">खरीदार बिल व उधारी सिंक</p>
+          </div>
+        </div>
       </div>
 
       <div class="flex items-center justify-between gap-2">
-        <button onclick="openSoldAnimalsFolderModal()" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-amber-50 text-amber-900 border border-amber-300 shadow-sm flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-folder-closed text-amber-600"></i> बेचे गए पशु
+        <button onclick="openSoldAnimalsFolderModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-50 text-amber-900 border border-amber-300 shadow-sm flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-folder-closed text-amber-600"></i> <span data-i18n="soldAnimalsBtn">बेचे गए पशु</span>
         </button>
-        <button onclick="openVetDoctorModal()" class="px-3 py-1.5 rounded-xl font-bold text-xs bg-rose-50 text-rose-800 border border-rose-300 shadow-sm flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-user-doctor text-rose-600"></i> डॉक्टर संपर्क
+        <button onclick="openVetDoctorModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-rose-50 text-rose-800 border border-rose-300 shadow-sm flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-user-doctor text-rose-600"></i> <span data-i18n="vetDirectoryBtn">डॉक्टर संपर्क</span>
         </button>
       </div>
 
       <!-- Cattle Lists -->
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden p-4 space-y-4">
         <div>
-          <h3 class="text-xs font-black uppercase text-amber-950 bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-300 inline-block mb-2">🐃 भैंस व कटड़ा/कटिया</h3>
+          <h3 class="text-xs font-black uppercase text-amber-950 bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-300 inline-block mb-2" data-i18n="buffaloCategoryHeading">🐃 भैंस व कटड़ा/कटिया</h3>
           <div id="buffaloHeadingList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
         <div class="pt-3 border-t">
-          <h3 class="text-xs font-black uppercase text-emerald-950 bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-300 inline-block mb-2">🐄 गाय व बछड़ा/बछिया</h3>
+          <h3 class="text-xs font-black uppercase text-emerald-950 bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-300 inline-block mb-2" data-i18n="cowCategoryHeading">🐄 गाय व बछड़ा/बछिया</h3>
           <div id="cowHeadingList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
@@ -288,24 +340,43 @@
 
     <!-- TAB 5: FEED STOCK -->
     <section id="tabStock" class="mt-4 hidden space-y-4">
-      <div class="flex justify-between items-center bg-yellow-50 p-3 rounded-2xl border-2 border-yellow-300 shadow-sm">
-        <div>
-          <h3 class="text-xs font-black text-yellow-950 uppercase">वैज्ञानिक दैनिक आहार प्रबंधन</h3>
-          <p class="text-[11px] text-yellow-800">संतुलित दाना व चारा गणना</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- BIG RECTANGLE: ADD STOCK -->
+        <div onclick="openStockModal()" class="bg-yellow-900 hover:bg-yellow-800 text-white p-4 rounded-2xl border-2 border-yellow-500 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 bg-amber-400 text-yellow-950 rounded-xl flex items-center justify-center text-xl font-black shadow group-hover:rotate-6 transition">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="addStockCardTitle">+ चारा / दाना नया स्टॉक जोड़ें</h4>
+              <p class="text-[10px] text-yellow-200">भूसा, खली, चोकर व दैनिक खपत सेट करें</p>
+            </div>
+          </div>
+          <span class="bg-yellow-950 border border-yellow-400 text-amber-300 text-xs font-black px-3 py-1.5 rounded-xl shadow flex items-center gap-1">
+            <span class="hidden sm:inline" data-i18n="openForm">खोलें</span> <i class="fa-solid fa-arrow-right"></i>
+          </span>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="openRationModal()" class="bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-calculator"></i> राशन कैलकुलेटर
-          </button>
-          <button onclick="openStockModal()" class="bg-yellow-900 hover:bg-yellow-800 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 border-2 border-yellow-600">
-            <i class="fa-solid fa-plus text-amber-300"></i> + स्टॉक जोड़ें
-          </button>
+
+        <!-- BIG RECTANGLE: RATION CALCULATOR -->
+        <div onclick="openRationModal()" class="bg-amber-950 hover:bg-amber-900 text-white p-4 rounded-2xl border-2 border-amber-500 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 bg-amber-300 text-slate-950 rounded-xl flex items-center justify-center text-xl font-black shadow group-hover:rotate-6 transition">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="rationCalcCardTitle">स्मार्ट राशन व आहार कैलकुलेटर</h4>
+              <p class="text-[10px] text-amber-200">वजन व दूध अनुसार संतुलित दाना व भूसा निकालें</p>
+            </div>
+          </div>
+          <span class="bg-slate-950 border border-amber-400 text-amber-300 text-xs font-black px-3 py-1.5 rounded-xl shadow flex items-center gap-1">
+            <span class="hidden sm:inline" data-i18n="openForm">खोलें</span> <i class="fa-solid fa-arrow-right"></i>
+          </span>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm">चारा व दाना स्टॉक</span>
+          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="feedStockHeading">चारा व दाना स्टॉक</span>
           <span class="text-xs bg-yellow-100 text-yellow-950 font-bold px-2.5 py-0.5 rounded-full" id="stockRecordCount">0</span>
         </div>
         <div id="stockHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -316,38 +387,59 @@
     <section id="tabKhata" class="mt-4 hidden space-y-4">
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="bg-emerald-950 text-white p-3 rounded-2xl border-2 border-emerald-500 shadow">
-          <span class="text-[10px] text-emerald-300 font-bold uppercase block">कुल लेना है (मार्केट)</span>
+          <span class="text-[10px] text-emerald-300 font-bold uppercase block" data-i18n="khataReceivableTitle">कुल लेना है (मार्केट)</span>
           <span class="text-base sm:text-xl font-black text-amber-300 mt-1 block" id="khataTotalReceivable">₹0</span>
         </div>
         <div class="bg-rose-950 text-white p-3 rounded-2xl border-2 border-rose-500 shadow">
-          <span class="text-[10px] text-rose-300 font-bold uppercase block">कुल देना है (उधारी)</span>
+          <span class="text-[10px] text-rose-300 font-bold uppercase block" data-i18n="khataPayableTitle">कुल देना है (उधारी)</span>
           <span class="text-base sm:text-xl font-black text-rose-200 mt-1 block" id="khataTotalPayable">₹0</span>
         </div>
         <div class="bg-slate-900 text-white p-3 rounded-2xl border-2 border-slate-700 shadow">
-          <span class="text-[10px] text-slate-400 font-bold uppercase block">नेट संतुलन (Net)</span>
+          <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="khataNetTitle">नेट संतुलन (Net)</span>
           <span class="text-base sm:text-xl font-black mt-1 block" id="khataNetBalance">₹0</span>
         </div>
       </div>
 
-      <!-- Action Buttons Bar for Clean Popups -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border-2 border-slate-300 shadow-sm">
-        <div class="flex items-center gap-2">
-          <button onclick="openCustomerPaymentModal()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-hand-holding-dollar text-amber-300"></i> ग्राहक जमा दर्ज करें
-          </button>
-          <button onclick="openVendorPaymentModal()" class="bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-money-bill-transfer text-amber-300"></i> दुकानदार उधारी चुकाई दर्ज
-          </button>
+      <!-- BIG RECTANGLE ACTION CARDS FOR BAHIKHATA -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- BIG RECTANGLE: CUSTOMER PAYMENT -->
+        <div onclick="openCustomerPaymentModal()" class="bg-indigo-900 hover:bg-indigo-800 text-white p-3.5 rounded-2xl border-2 border-indigo-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+          <div class="w-11 h-11 bg-amber-400 text-indigo-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+          </div>
+          <div class="truncate">
+            <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnCustomerPay">+ ग्राहक जमा दर्ज करें</h4>
+            <p class="text-[10px] text-indigo-200 truncate">मार्केट से आया रुपया बहीखाते में घटाएं</p>
+          </div>
         </div>
-        <button onclick="openSettledKhataModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95 ml-auto">
-          <i class="fa-solid fa-circle-check text-amber-300"></i> चुकता खाते (Settled Archive)
-        </button>
+
+        <!-- BIG RECTANGLE: VENDOR PAYMENT -->
+        <div onclick="openVendorPaymentModal()" class="bg-rose-900 hover:bg-rose-800 text-white p-3.5 rounded-2xl border-2 border-rose-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+          <div class="w-11 h-11 bg-amber-400 text-rose-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+          </div>
+          <div class="truncate">
+            <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnVendorPay">+ दुकानदार उधारी चुकाई दर्ज</h4>
+            <p class="text-[10px] text-rose-200 truncate">दुकानदार को दिया पैसा बहीखाते में घटाएं</p>
+          </div>
+        </div>
+
+        <!-- BIG RECTANGLE: SETTLED ARCHIVE -->
+        <div onclick="openSettledKhataModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border-2 border-emerald-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+          <div class="w-11 h-11 bg-emerald-400 text-slate-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div class="truncate">
+            <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnSettledKhata">चुकता खाते (Settled)</h4>
+            <p class="text-[10px] text-emerald-200 truncate">जिनका बैलेंस शून्य हो चुका है</p>
+          </div>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
           <div class="p-3 bg-emerald-50 border-b flex justify-between items-center">
-            <span class="font-extrabold text-emerald-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-down-left text-emerald-700"></i> ग्राहक बकाया (मार्केट से लेना है)</span>
+            <span class="font-extrabold text-emerald-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-down-left text-emerald-700"></i> <span data-i18n="custDueHeading">ग्राहक बकाया (मार्केट से लेना है)</span></span>
             <span class="text-xs bg-emerald-200 text-emerald-900 font-bold px-2 py-0.5 rounded-full" id="khataCustomerCount">0</span>
           </div>
           <div id="khataCustomerList" class="p-3 space-y-2 max-h-[500px] overflow-y-auto"></div>
@@ -355,7 +447,7 @@
 
         <div class="bg-white rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
           <div class="p-3 bg-rose-50 border-b flex justify-between items-center">
-            <span class="font-extrabold text-rose-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right text-rose-700"></i> दुकानदार उधारी (मुझे देना बाकी है)</span>
+            <span class="font-extrabold text-rose-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right text-rose-700"></i> <span data-i18n="vendorDueHeading">दुकानदार उधारी (मुझे देना बाकी है)</span></span>
             <span class="text-xs bg-rose-200 text-rose-900 font-bold px-2 py-0.5 rounded-full" id="khataVendorCount">0</span>
           </div>
           <div id="khataVendorList" class="p-3 space-y-2 max-h-[500px] overflow-y-auto"></div>
@@ -363,19 +455,19 @@
       </div>
     </section>
   </main>
-
   <!-- ==================== ALL POPUP MODALS ==================== -->
 
-  <!-- 1. MILK ENTRY MODAL -->
+  <!-- 1. MILK ENTRY MODAL (Supports Add & Edit) -->
   <div id="milkEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
     <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[92vh]">
       <div class="bg-emerald-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
-          <i class="fa-solid fa-plus text-emerald-400"></i> उत्पाद व दूध बिक्री दर्ज करें
+        <h3 id="milkModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-bottle-droplet text-emerald-400"></i> उत्पाद व दूध बिक्री दर्ज करें
         </h3>
         <button onclick="closeMilkModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
       </div>
       <form onsubmit="addMilkEntry(event)" class="p-4 overflow-y-auto space-y-3">
+        <input type="hidden" id="editMilkRecordId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label>
@@ -489,16 +581,17 @@
     </div>
   </div>
 
-  <!-- 2. EXPENSE ENTRY MODAL -->
+  <!-- 2. EXPENSE ENTRY MODAL (Supports Add & Edit) -->
   <div id="expenseEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
     <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-purple-600 flex flex-col max-h-[92vh]">
       <div class="bg-purple-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+        <h3 id="expModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
           <i class="fa-solid fa-wallet text-purple-400"></i> फार्म खरीद व खर्च दर्ज करें
         </h3>
         <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
       </div>
       <form onsubmit="addExpenseEntry(event)" class="p-4 overflow-y-auto space-y-3">
+        <input type="hidden" id="editExpRecordId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label>
@@ -601,16 +694,17 @@
     </div>
   </div>
 
-  <!-- 3. LABOUR PROFILE MODAL -->
+  <!-- 3. LABOUR PROFILE MODAL (Supports Add & Edit) -->
   <div id="labourProfileModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-slate-800 flex flex-col">
       <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+        <h3 id="labourModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
           <i class="fa-solid fa-user-plus text-cyan-400"></i> नया मजदूर प्रोफाइल जोड़ें
         </h3>
         <button onclick="closeLabourModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
       </div>
       <form onsubmit="addLabourProfile(event)" class="p-4 space-y-3">
+        <input type="hidden" id="editLabourRecordId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मजदूर का नाम</label><input type="text" id="labourName" required placeholder="उदा. कल्लू राम" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
           <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मोबाइल नंबर</label><input type="tel" id="labourPhone" required placeholder="9876543210" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
@@ -625,17 +719,17 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeLabourModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" class="bg-slate-900 text-white font-bold px-6 py-2 rounded-xl text-xs shadow">मजदूर सुरक्षित करें</button>
+          <button type="submit" id="labourSubmitBtn" class="bg-slate-900 text-white font-bold px-6 py-2 rounded-xl text-xs shadow">मजदूर सुरक्षित करें</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 4. ADD CATTLE MODAL -->
+  <!-- 4. ADD CATTLE MODAL (Supports Add & Edit) -->
   <div id="cattleEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
     <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-amber-600 flex flex-col max-h-[92vh]">
       <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+        <h3 id="cattleModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
           <i class="fa-solid fa-cow text-amber-500"></i> नया पशु प्रोफाइल जोड़ें
         </h3>
         <button onclick="closeCattleModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
@@ -812,16 +906,17 @@
     </div>
   </div>
 
-  <!-- 7. STOCK ENTRY MODAL -->
+  <!-- 7. STOCK ENTRY MODAL (Supports Add & Edit) -->
   <div id="stockEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-yellow-600 flex flex-col">
       <div class="bg-yellow-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-yellow-300 text-sm sm:text-base flex items-center gap-2">
+        <h3 id="stockModalHeaderTitle" class="font-black text-yellow-300 text-sm sm:text-base flex items-center gap-2">
           <i class="fa-solid fa-wheat-awn text-yellow-400"></i> चारा / दाना स्टॉक जोड़ें
         </h3>
         <button onclick="closeStockModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
       </div>
       <form onsubmit="addStockItem(event)" class="p-4 space-y-3">
+        <input type="hidden" id="editStockRecordId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">सामान नाम</label><input type="text" id="stockName" required placeholder="उदा. सरसों खली" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
           <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मात्रा</label><input type="number" step="0.5" id="stockQty" required placeholder="20" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
@@ -832,7 +927,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeStockModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" class="bg-yellow-900 text-white font-bold py-2 px-6 rounded-xl text-xs shadow">स्टॉक सुरक्षित करें</button>
+          <button type="submit" id="stockSubmitBtn" class="bg-yellow-900 text-white font-bold py-2 px-6 rounded-xl text-xs shadow">स्टॉक सुरक्षित करें</button>
         </div>
       </form>
     </div>
@@ -1229,7 +1324,7 @@
 
   <div id="printableArea" class="hidden"></div>
 
-  <!-- Core JavaScript -->
+  <!-- ==================== CORE JAVASCRIPT ==================== -->
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyDUzWlps8peG5X9_-uOT_3HLB_dsVDh97I",
@@ -1268,6 +1363,146 @@
       bankAcc: '',
       bankIfsc: ''
     };
+
+    // --- IN-BUILT CLIENT-SIDE TRANSLATOR (NO GOOGLE TRANSLATE NEEDED) ---
+    let currentLang = localStorage.getItem('prajapati_current_lang') || 'hi';
+
+    const translations = {
+      hi: {
+        appTitle: "प्रजापति डेयरी फॉर्म",
+        appSubtitle: "लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम",
+        dailyReport: "दैनिक रिपोर्ट",
+        setupCost: "लागत हिसाब",
+        masterPdf: "संपूर्ण PDF",
+        totalSummary: "कुल हिसाब",
+        currentStatus: "वर्तमान स्थिति",
+        csvBackup: "Excel / CSV बैकअप",
+        jsonBackup: "JSON बैकअप डाउनलोड",
+        bankUpi: "बैंक व UPI सेटिंग्स",
+        changePin: "पासवर्ड बदलें",
+        factoryReset: "फैक्ट्री रीसेट",
+        breedingAlertTitle: "पशु प्रजनन व गाभिन जांच अलर्ट",
+        salaryAlertTitle: "मजदूर वेतन भुगतान चेतावनी",
+        stockAlertTitle: "चारा खत्म होने की चेतावनी",
+        tabMilk: "उत्पाद व दूध बिक्री",
+        tabExpense: "खर्च / खरीद",
+        tabLabour: "मजदूर",
+        tabCattle: "पशु व बछड़ा",
+        tabStock: "चारा स्टॉक",
+        tabKhata: "उधारी बहीखाता",
+        statTodayProduced: "आज दूध निकला",
+        statTodaySold: "आज बिका दूध",
+        statTodayBalance: "बचा / उपयोग",
+        addMilkCardTitle: "+ नया दूध व डेयरी उत्पाद बिक्री दर्ज करें",
+        addMilkCardSub: "यहाँ क्लिक करके तुरंत दूध, घी, पनीर या प्लांट बिक्री का बिल बनाएं",
+        openForm: "फॉर्म खोलें",
+        salesRecords: "बिक्री रिकॉर्ड्स",
+        addExpenseCardTitle: "+ नया फार्म खरीद व दैनिक खर्च दर्ज करें",
+        addExpenseCardSub: "यहाँ क्लिक करके चारा, दवा, बिजली, मजदूर या अन्य खर्च जोड़ें",
+        expenseList: "खर्च सूची",
+        addLabourCardTitle: "+ नया मजदूर / कर्मचारी प्रोफाइल जोड़ें",
+        addLabourCardSub: "यहाँ क्लिक करके कर्मचारी का नाम, सैलरी, जॉइनिंग व वेतन अलर्ट सेट करें",
+        registeredLabour: "पंजीकृत मजदूर",
+        btnCattleAdd: "+ नया पशु जोड़ें",
+        btnCalfAdd: "+ बच्चा जन्म दर्ज करें",
+        btnSellAnimal: "+ पशु बेचें",
+        soldAnimalsBtn: "बेचे गए पशु",
+        vetDirectoryBtn: "डॉक्टर संपर्क",
+        buffaloCategoryHeading: "🐃 भैंस व कटड़ा/कटिया",
+        cowCategoryHeading: "🐄 गाय व बछड़ा/बछिया",
+        addStockCardTitle: "+ चारा / दाना नया स्टॉक जोड़ें",
+        rationCalcCardTitle: "स्मार्ट राशन व आहार कैलकुलेटर",
+        feedStockHeading: "चारा व दाना स्टॉक",
+        khataReceivableTitle: "कुल लेना है (मार्केट)",
+        khataPayableTitle: "कुल देना है (उधारी)",
+        khataNetTitle: "नेट संतुलन (Net)",
+        btnCustomerPay: "+ ग्राहक जमा दर्ज करें",
+        btnVendorPay: "+ दुकानदार उधारी चुकाई दर्ज",
+        btnSettledKhata: "चुकता खाते (Settled)",
+        custDueHeading: "ग्राहक बकाया (मार्केट से लेना है)",
+        vendorDueHeading: "दुकानदार उधारी (मुझे देना बाकी है)"
+      },
+      en: {
+        appTitle: "Prajapati Dairy Farm",
+        appSubtitle: "Live Cloud Sync • Automation System",
+        dailyReport: "Daily Report",
+        setupCost: "Cost Setup",
+        masterPdf: "Master PDF",
+        totalSummary: "Financials",
+        currentStatus: "CURRENT STATUS",
+        csvBackup: "Excel / CSV Backup",
+        jsonBackup: "JSON Cloud Export",
+        bankUpi: "Bank & UPI Settings",
+        changePin: "Change PIN",
+        factoryReset: "Factory Reset",
+        breedingAlertTitle: "Breeding & Pregnancy Alerts",
+        salaryAlertTitle: "Labour Salary Payment Due Alert",
+        stockAlertTitle: "Feed Stock Running Low Alert",
+        tabMilk: "Milk & Products",
+        tabExpense: "Expenses / Buy",
+        tabLabour: "Labour Staff",
+        tabCattle: "Cattle & Calves",
+        tabStock: "Feed Stock",
+        tabKhata: "Ledger (Khata)",
+        statTodayProduced: "Milk Produced",
+        statTodaySold: "Milk Sold",
+        statTodayBalance: "Left / Farm Use",
+        addMilkCardTitle: "+ Record Milk & Product Sale",
+        addMilkCardSub: "Click here to generate instant sale slip for milk, ghee, paneer or plant",
+        openForm: "Open Form",
+        salesRecords: "Sales Records",
+        addExpenseCardTitle: "+ Record Farm Purchase & Expenses",
+        addExpenseCardSub: "Click here to record feed, medicine, bills, labour salary or repair",
+        expenseList: "Expense Records",
+        addLabourCardTitle: "+ Add New Labour / Staff Member",
+        addLabourCardSub: "Click here to configure employee salary, phone, joining date & alerts",
+        registeredLabour: "Registered Labour",
+        btnCattleAdd: "+ Add New Cattle",
+        btnCalfAdd: "+ Record Calf Birth",
+        btnSellAnimal: "+ Sell Cattle / Calf",
+        soldAnimalsBtn: "Sold Cattle Archive",
+        vetDirectoryBtn: "Vet Doctor Contacts",
+        buffaloCategoryHeading: "🐃 Buffaloes & Calves",
+        cowCategoryHeading: "🐄 Cows & Calves",
+        addStockCardTitle: "+ Add Feed & Concentrate Stock",
+        rationCalcCardTitle: "Smart Ration & Diet Calculator",
+        feedStockHeading: "Feed & Fodder Stock",
+        khataReceivableTitle: "Total Receivable (Market)",
+        khataPayableTitle: "Total Payable (Due)",
+        khataNetTitle: "Net Farm Balance",
+        btnCustomerPay: "+ Record Customer Payment",
+        btnVendorPay: "+ Record Vendor Settlement",
+        btnSettledKhata: "Settled Accounts (Archive)",
+        custDueHeading: "Customer Due (Receivable from Market)",
+        vendorDueHeading: "Vendor Credit (Payable to Suppliers)"
+      }
+    };
+
+    function applyTranslations() {
+      const dict = translations[currentLang] || translations.hi;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+      });
+      const switchLbl = document.getElementById('langSwitchLabel');
+      const tag = document.getElementById('currentLangTag');
+      if (switchLbl && tag) {
+        if (currentLang === 'hi') {
+          switchLbl.innerText = "Language: English";
+          tag.innerText = "HI";
+        } else {
+          switchLbl.innerText = "भाषा: हिन्दी";
+          tag.innerText = "EN";
+        }
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'hi' ? 'en' : 'hi';
+      localStorage.setItem('prajapati_current_lang', currentLang);
+      applyTranslations();
+      renderAll();
+    }
 
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('milkDate').value = today;
@@ -1326,18 +1561,21 @@
     // Modal Opening Helpers
     function openMilkModal() {
       if (!isAdmin) { alert("केवल एडमिन ही बिक्री दर्ज कर सकते हैं!"); return; }
+      cancelMilkEdit();
       document.getElementById('milkEntryModal').classList.remove('hidden');
     }
     function closeMilkModal() { document.getElementById('milkEntryModal').classList.add('hidden'); }
 
     function openExpenseModal() {
       if (!isAdmin) { alert("केवल एडमिन ही खर्च दर्ज कर सकते हैं!"); return; }
+      cancelExpenseEdit();
       document.getElementById('expenseEntryModal').classList.remove('hidden');
     }
     function closeExpenseModal() { document.getElementById('expenseEntryModal').classList.add('hidden'); }
 
     function openLabourModal() {
       if (!isAdmin) { alert("केवल एडमिन ही मजदूर जोड़ सकते हैं!"); return; }
+      cancelLabourEdit();
       document.getElementById('labourProfileModal').classList.remove('hidden');
     }
     function closeLabourModal() { document.getElementById('labourProfileModal').classList.add('hidden'); }
@@ -1364,6 +1602,7 @@
 
     function openStockModal() {
       if (!isAdmin) { alert("केवल एडमिन ही स्टॉक जोड़ सकते हैं!"); return; }
+      cancelStockEdit();
       document.getElementById('stockEntryModal').classList.remove('hidden');
     }
     function closeStockModal() { document.getElementById('stockEntryModal').classList.add('hidden'); }
@@ -1380,7 +1619,7 @@
     }
     function closeVendorPaymentModal() { document.getElementById('vendorPaymentModal').classList.add('hidden'); }
 
-    // 1-Click WhatsApp Receipt Dispatcher for Milk/Product Sale
+    // WhatsApp Receipt Dispatcher for Milk/Product Sale
     function sendSaleReceiptWhatsApp(entry) {
       const bankDetails = paymentSettings.upiId ? `\n💳 UPI: ${paymentSettings.upiId}\n📱 PhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
       const msg = `*🥛 प्रजापति डेयरी फॉर्म - बिल रसीद 🧾*\n` +
@@ -1398,7 +1637,7 @@
       sendWhatsAppText(entry.customerPhone, msg);
     }
 
-    // 1-Click WhatsApp Receipt for Khata Customer
+    // WhatsApp Receipt for Khata Customer
     function sendKhataBalanceReceipt(custName, balance, phone, lastDate) {
       const bankDetails = paymentSettings.upiId ? `\n\n💳 *ऑनलाइन भुगतान हेतु:*\nUPI: ${paymentSettings.upiId}\nPhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
       const msg = `*🥛 प्रजापति डेयरी फॉर्म - उधारी खाता विवरण 📜*\n` +
@@ -1473,7 +1712,7 @@
         const isDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
         const isPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
         if (isDue) vendMap[k] = (vendMap[k] || 0) + (parseFloat(e.amount) || 0);
-        if (isPaid) vendMap[v] = (vendMap[k] || 0) - (parseFloat(e.amount) || 0);
+        if (isPaid) vendMap[k] = (vendMap[k] || 0) - (parseFloat(e.amount) || 0);
       });
       Object.keys(vendMap).forEach(k => { if (vendMap[k] > 0) totalShopDue += vendMap[k]; });
 
@@ -1859,6 +2098,260 @@
     function closeSetupCostModal() { document.getElementById('setupCostModal').classList.add('hidden'); }
     function openChangePasswordModal() { document.getElementById('sideMenuDropdown').classList.add('hidden'); document.getElementById('changePassModal').classList.remove('hidden'); }
     function closeChangePasswordModal() { document.getElementById('changePassModal').classList.add('hidden'); }
+
+    // ==================== EDIT & DELETE HANDLERS ====================
+
+    // 1. MILK SALE EDIT & DELETE
+    function editMilkEntry(id) {
+      if (!isAdmin) { alert("केवल एडमिन ही बदलाव कर सकते हैं!"); return; }
+      const item = milkData.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('editMilkRecordId').value = id;
+      document.getElementById('milkDate').value = item.date || today;
+      document.getElementById('milkShift').value = item.shift || 'सुबह (Morning)';
+      document.getElementById('milkCustomer').value = item.customer || '';
+      document.getElementById('milkCustomerPhone').value = item.customerPhone || '';
+      document.getElementById('milkQty').value = item.qty || '';
+      document.getElementById('milkRate').value = item.rate || '';
+      document.getElementById('milkTotal').value = '₹ ' + (parseFloat(item.total) || 0).toFixed(2);
+      document.getElementById('milkPaidAmount').value = item.paidAmount || 0;
+      document.getElementById('milkDueAmount').value = item.dueAmount || 0;
+
+      const sel = document.getElementById('milkItemSelect');
+      const itemVal = item.itemName || 'दूध (Milk)';
+      let matched = false;
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === itemVal) {
+          sel.selectedIndex = i;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        sel.value = '__custom__';
+        document.getElementById('customItemBox').classList.remove('hidden');
+        document.getElementById('milkCustomItemName').value = itemVal;
+      } else {
+        document.getElementById('customItemBox').classList.add('hidden');
+      }
+
+      if (item.proofPic) {
+        document.getElementById('saleProofData').value = item.proofPic;
+        document.getElementById('saleProofPreviewImg').src = item.proofPic;
+        document.getElementById('saleProofPreview').classList.remove('hidden');
+      } else {
+        clearDualProof('saleProofData', 'saleProofPreview', 'saleProofCam', 'saleProofGal');
+      }
+
+      document.getElementById('milkModalHeaderTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-300"></i> बिक्री रिकॉर्ड एडिट करें`;
+      document.getElementById('saleSubmitBtn').innerText = 'अपडेट सुरक्षित करें';
+      document.getElementById('milkEntryModal').classList.remove('hidden');
+    }
+
+    function cancelMilkEdit() {
+      document.getElementById('editMilkRecordId').value = '';
+      document.getElementById('milkModalHeaderTitle').innerHTML = `<i class="fa-solid fa-bottle-droplet text-emerald-400"></i> उत्पाद व दूध बिक्री दर्ज करें`;
+      document.getElementById('saleSubmitBtn').innerText = 'बिक्री सुरक्षित करें';
+      document.getElementById('milkCustomer').value = '';
+      document.getElementById('milkCustomerPhone').value = '';
+      document.getElementById('milkQty').value = '';
+      document.getElementById('milkRate').value = '';
+      document.getElementById('milkTotal').value = '';
+      document.getElementById('milkPaidAmount').value = '';
+      document.getElementById('milkDueAmount').value = '';
+      clearDualProof('saleProofData', 'saleProofPreview', 'saleProofCam', 'saleProofGal');
+    }
+
+    function deleteMilkEntry(id) {
+      if (!isAdmin) { alert("केवल एडमिन ही डिलीट कर सकते हैं!"); return; }
+      if (confirm("क्या आप वाकई इस बिक्री रिकॉर्ड को डिलीट करना चाहते हैं?")) {
+        db.ref('milk_records/' + id).remove().then(() => alert("रिकॉर्ड डिलीट हो गया!"));
+      }
+    }
+
+    // 2. EXPENSE EDIT & DELETE
+    function editExpenseEntry(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      const item = expenseData.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('editExpRecordId').value = id;
+      document.getElementById('expDate').value = item.date || today;
+      document.getElementById('expVendorName').value = item.vendorName || '';
+      document.getElementById('expAnimalTagRef').value = item.animalTag || '';
+      document.getElementById('expDetail').value = item.detail || '';
+      document.getElementById('expAmount').value = item.amount || '';
+      document.getElementById('expPaymentMode').value = item.paymentMode || 'नकद (Cash)';
+
+      const catSel = document.getElementById('expCategory');
+      let matched = false;
+      for (let i = 0; i < catSel.options.length; i++) {
+        if (catSel.options[i].value === item.category) {
+          catSel.selectedIndex = i;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        catSel.value = '__custom_exp__';
+        document.getElementById('customExpBox').classList.remove('hidden');
+        document.getElementById('customExpName').value = item.category || '';
+      } else {
+        document.getElementById('customExpBox').classList.add('hidden');
+      }
+
+      if (item.proofPic) {
+        document.getElementById('expProofData').value = item.proofPic;
+        document.getElementById('expProofPreviewImg').src = item.proofPic;
+        document.getElementById('expProofPreview').classList.remove('hidden');
+      } else {
+        clearDualProof('expProofData', 'expProofPreview', 'expProofCam', 'expProofGal');
+      }
+
+      document.getElementById('expModalHeaderTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-300"></i> खर्च रिकॉर्ड एडिट करें`;
+      document.getElementById('expSubmitBtn').innerText = 'अपडेट सुरक्षित करें';
+      document.getElementById('expenseEntryModal').classList.remove('hidden');
+    }
+
+    function cancelExpenseEdit() {
+      document.getElementById('editExpRecordId').value = '';
+      document.getElementById('expModalHeaderTitle').innerHTML = `<i class="fa-solid fa-wallet text-purple-400"></i> फार्म खरीद व खर्च दर्ज करें`;
+      document.getElementById('expSubmitBtn').innerText = 'खर्च सेव करें';
+      document.getElementById('expDetail').value = '';
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expVendorName').value = '';
+      document.getElementById('expStockQty').value = '';
+      clearDualProof('expProofData', 'expProofPreview', 'expProofCam', 'expProofGal');
+    }
+
+    function deleteExpenseEntry(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      if (confirm("क्या आप इस खर्च को हटाना चाहते हैं?")) {
+        db.ref('expense_records/' + id).remove().then(() => alert("खर्च डिलीट हो गया!"));
+      }
+    }
+
+    // 3. LABOUR EDIT & DELETE
+    function editLabourProfile(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      const item = labourProfiles.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('editLabourRecordId').value = id;
+      document.getElementById('labourName').value = item.name || '';
+      document.getElementById('labourPhone').value = item.phone || '';
+      document.getElementById('labourSalary').value = item.salary || '';
+      document.getElementById('labourJoinDate').value = item.joinDate || today;
+      document.getElementById('labourAlertDays').value = item.alertDays || 3;
+
+      document.getElementById('labourModalHeaderTitle').innerHTML = `<i class="fa-solid fa-user-pen text-amber-300"></i> मजदूर प्रोफाइल एडिट करें`;
+      document.getElementById('labourSubmitBtn').innerText = 'अपडेट सुरक्षित करें';
+      document.getElementById('labourProfileModal').classList.remove('hidden');
+    }
+
+    function cancelLabourEdit() {
+      document.getElementById('editLabourRecordId').value = '';
+      document.getElementById('labourModalHeaderTitle').innerHTML = `<i class="fa-solid fa-user-plus text-cyan-400"></i> नया मजदूर प्रोफाइल जोड़ें`;
+      document.getElementById('labourSubmitBtn').innerText = 'मजदूर सुरक्षित करें';
+      document.getElementById('labourName').value = '';
+      document.getElementById('labourPhone').value = '';
+      document.getElementById('labourSalary').value = '';
+    }
+
+    function deleteLabourProfile(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      if (confirm("क्या आप वाकई इस मजदूर प्रोफाइल को हटाना चाहते हैं?")) {
+        db.ref('labour_profiles/' + id).remove().then(() => alert("मजदूर रिकॉर्ड डिलीट हो गया!"));
+      }
+    }
+
+    // 4. CATTLE EDIT & DELETE
+    function editCattleProfile(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      const c = cattleData.find(x => x.id === id);
+      if (!c) return;
+
+      document.getElementById('editCatRecordId').value = id;
+      document.getElementById('catCategoryType').value = c.categoryType || 'भैंस (Buffalo)';
+      adjustBreedOptions();
+      document.getElementById('catTag').value = c.tag || '';
+      document.getElementById('catBreed').value = c.breed || '';
+      document.getElementById('catLactationStatus').value = c.status || 'दूध दे रही है';
+      document.getElementById('catPregStatus').value = c.pregStatus || 'खाली';
+      document.getElementById('catDailyMilk').value = c.milk || '';
+      document.getElementById('catBuyCost').value = c.buyCost || '';
+      document.getElementById('catAiDate').value = c.aiDate || '';
+
+      if (c.photo) {
+        document.getElementById('catPhotoData').value = c.photo;
+        document.getElementById('catPhotoPreviewImg').src = c.photo;
+        document.getElementById('catPhotoPreview').classList.remove('hidden');
+      } else {
+        clearDualProof('catPhotoData', 'catPhotoPreview', 'catPhotoCam', 'catPhotoGal');
+      }
+
+      document.getElementById('cattleModalHeaderTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-300"></i> पशु प्रोफाइल एडिट करें`;
+      document.getElementById('cattleSaveBtn').innerText = 'अपडेट सुरक्षित करें';
+      document.getElementById('cattleEntryModal').classList.remove('hidden');
+    }
+
+    function cancelCattleEdit() {
+      document.getElementById('editCatRecordId').value = '';
+      document.getElementById('cattleModalHeaderTitle').innerHTML = `<i class="fa-solid fa-cow text-amber-500"></i> नया पशु प्रोफाइल जोड़ें`;
+      document.getElementById('cattleSaveBtn').innerText = 'सुरक्षित करें';
+      document.getElementById('catTag').value = '';
+      document.getElementById('catDailyMilk').value = '';
+      document.getElementById('catBuyCost').value = '';
+      document.getElementById('catAiDate').value = '';
+      clearDualProof('catPhotoData', 'catPhotoPreview', 'catPhotoCam', 'catPhotoGal');
+    }
+
+    function deleteCattleRecord(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      if (confirm("क्या आप वाकई इस पशु को रिकॉर्ड से हटाना चाहते हैं?")) {
+        db.ref('cattle_records/' + id).remove().then(() => alert("पशु डिलीट हो गया!"));
+      }
+    }
+
+    function deleteCalfRecord(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      if (confirm("क्या आप इस बच्चे को हटाना चाहते हैं?")) {
+        db.ref('calf_records/' + id).remove().then(() => alert("बच्चा रिकॉर्ड हटाया गया!"));
+      }
+    }
+
+    // 5. STOCK EDIT & DELETE
+    function editStockItem(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      const item = stockData.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('editStockRecordId').value = id;
+      document.getElementById('stockName').value = item.name || '';
+      document.getElementById('stockQty').value = item.qty || '';
+      document.getElementById('stockUnit').value = item.unit || 'बोरी (Bags)';
+      document.getElementById('stockDailyUse').value = item.dailyUse || 1;
+
+      document.getElementById('stockModalHeaderTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-300"></i> स्टॉक विवरण एडिट करें`;
+      document.getElementById('stockSubmitBtn').innerText = 'अपडेट सुरक्षित करें';
+      document.getElementById('stockEntryModal').classList.remove('hidden');
+    }
+
+    function cancelStockEdit() {
+      document.getElementById('editStockRecordId').value = '';
+      document.getElementById('stockModalHeaderTitle').innerHTML = `<i class="fa-solid fa-wheat-awn text-yellow-400"></i> चारा / दाना स्टॉक जोड़ें`;
+      document.getElementById('stockSubmitBtn').innerText = 'स्टॉक सुरक्षित करें';
+      document.getElementById('stockName').value = '';
+      document.getElementById('stockQty').value = '';
+    }
+
+    function deleteStockItem(id) {
+      if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      if (confirm("क्या आप इस स्टॉक आइटम को हटाना चाहते हैं?")) {
+        db.ref('stock_records/' + id).remove().then(() => alert("स्टॉक डिलीट हो गया!"));
+      }
+    }
 
     // CALF TO COW / BUFFALO PROMOTION SYSTEM
     function openPromoteCalfModal(calfId) {
@@ -2350,15 +2843,6 @@
       }).finally(() => { if (btn) btn.disabled = false; });
     }
 
-    function cancelCattleEdit() {
-      document.getElementById('editCatRecordId').value = '';
-      document.getElementById('catTag').value = '';
-      document.getElementById('catDailyMilk').value = '';
-      document.getElementById('catBuyCost').value = '';
-      document.getElementById('catAiDate').value = '';
-      clearDualProof('catPhotoData', 'catPhotoPreview', 'catPhotoCam', 'catPhotoGal');
-    }
-
     function saveDirectCalf() {
       if (!isAdmin) { alert("केवल एडमिन!"); return; }
       const tagVal = document.getElementById('calfTag').value.trim();
@@ -2580,6 +3064,7 @@
     function addMilkEntry(e) {
       e.preventDefault();
       if (!isAdmin) return;
+      const editId = document.getElementById('editMilkRecordId').value;
       const qty = parseFloat(document.getElementById('milkQty').value) || 0;
       const rate = parseFloat(document.getElementById('milkRate').value) || 0;
       const total = qty * rate;
@@ -2605,15 +3090,12 @@
         timestamp: Date.now()
       };
 
-      db.ref('milk_records').push(recordObj).then(() => {
-        document.getElementById('milkCustomer').value = '';
-        document.getElementById('milkCustomerPhone').value = '';
-        document.getElementById('milkQty').value = '';
-        document.getElementById('milkPaidAmount').value = '';
-        document.getElementById('milkDueAmount').value = '';
-        clearDualProof('saleProofData', 'saleProofPreview', 'saleProofCam', 'saleProofGal');
+      const prom = editId ? db.ref('milk_records/' + editId).update(recordObj) : db.ref('milk_records').push(recordObj);
+
+      prom.then(() => {
+        cancelMilkEdit();
         closeMilkModal();
-        alert("बिक्री सुरक्षित!");
+        alert(editId ? "बिक्री रिकॉर्ड अपडेट हो गया!" : "बिक्री सुरक्षित!");
         renderMilkSummaryStats();
       }).finally(() => { if (btn) btn.disabled = false; });
     }
@@ -2657,7 +3139,12 @@
               </button>
             </div>
             ${proofHtml ? `<div class="text-center pt-1">${proofHtml}</div>` : ''}
-            ${isAdmin ? `<button onclick="db.ref('milk_records/${x.id}').remove(); closeUniversalModal();" class="w-full bg-rose-100 text-rose-700 font-bold py-2 rounded-xl text-xs mt-1">हटाएं</button>` : ''}
+            ${isAdmin ? `
+              <div class="flex gap-2 pt-2 border-t">
+                <button onclick="closeUniversalModal(); editMilkEntry('${x.id}');" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-1.5 rounded-xl text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-pen"></i> एडिट</button>
+                <button onclick="closeUniversalModal(); deleteMilkEntry('${x.id}');" class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold py-1.5 rounded-xl text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-trash"></i> डिलीट</button>
+              </div>
+            ` : ''}
           </div>
         `;
 
@@ -2667,10 +3154,18 @@
               <div class="flex items-center gap-1.5"><span class="text-[9px] font-black bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded">${itm}</span><h4 class="font-bold text-slate-900 truncate">${x.customer} ${x.proofPic ? '📸' : ''}</h4></div>
               <p class="text-[10px] text-slate-500 mt-0.5">${x.date} • ${x.shift} • <b>₹${x.total}</b></p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0 ml-2">
-              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
-                <i class="fa-brands fa-whatsapp text-sm"></i>
+            <div class="flex items-center gap-1 shrink-0 ml-2">
+              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
+                <i class="fa-brands fa-whatsapp text-xs"></i>
               </button>
+              ${isAdmin ? `
+                <button onclick="editMilkEntry('${x.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-[10px]"></i>
+                </button>
+                <button onclick="deleteMilkEntry('${x.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-[10px]"></i>
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
@@ -2682,6 +3177,7 @@
     function addExpenseEntry(e) {
       e.preventDefault();
       if (!isAdmin) return;
+      const editId = document.getElementById('editExpRecordId').value;
       let category = document.getElementById('expCategory').value;
       if (category === '__custom_exp__') category = document.getElementById('customExpName').value.trim() || 'अन्य खर्च';
       const proofPic = document.getElementById('expProofData').value || null;
@@ -2706,8 +3202,10 @@
         timestamp: Date.now()
       };
 
-      db.ref('expense_records').push(expPayload).then(() => {
-        if (category.includes('चारा') || category.includes('खली') || category.includes('दाना')) {
+      const prom = editId ? db.ref('expense_records/' + editId).update(expPayload) : db.ref('expense_records').push(expPayload);
+
+      prom.then(() => {
+        if (!editId && (category.includes('चारा') || category.includes('खली') || category.includes('दाना'))) {
           if (stockQtyVal > 0) {
             const existingStock = stockData.find(s => cleanKey(s.name) === cleanKey(detailVal));
             if (existingStock) {
@@ -2728,13 +3226,9 @@
           }
         }
 
-        document.getElementById('expDetail').value = '';
-        document.getElementById('expAmount').value = '';
-        document.getElementById('expVendorName').value = '';
-        document.getElementById('expStockQty').value = '';
-        clearDualProof('expProofData', 'expProofPreview', 'expProofCam', 'expProofGal');
+        cancelExpenseEdit();
         closeExpenseModal();
-        alert("खर्च सुरक्षित! (संबंधित स्टॉक/हिस्ट्री में ऑटो-सिंक हो गया)");
+        alert(editId ? "खर्च रिकॉर्ड अपडेट हो गया!" : "खर्च सुरक्षित!");
       }).finally(() => { if (btn) btn.disabled = false; });
     }
 
@@ -2745,11 +3239,21 @@
         const proofBadge = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.detail}')" class="text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded text-[10px] font-bold ml-1">📸 पर्ची</button>` : '';
         c.innerHTML += `
           <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs">
-            <div class="truncate">
+            <div class="truncate flex-1">
               <h4 class="font-bold text-slate-900 truncate">${x.detail} ${proofBadge}</h4>
               <p class="text-[10px] text-slate-500">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
             </div>
-            <span class="font-bold text-purple-950 shrink-0">₹${x.amount}</span>
+            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+              <span class="font-bold text-purple-950">₹${x.amount}</span>
+              ${isAdmin ? `
+                <button onclick="editExpenseEntry('${x.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-[10px]"></i>
+                </button>
+                <button onclick="deleteExpenseEntry('${x.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-[10px]"></i>
+                </button>
+              ` : ''}
+            </div>
           </div>
         `;
       });
@@ -2759,17 +3263,21 @@
     function addStockItem(e) {
       e.preventDefault();
       if (!isAdmin) return;
-      db.ref('stock_records').push({
+      const editId = document.getElementById('editStockRecordId').value;
+      const payload = {
         name: document.getElementById('stockName').value.trim(),
         qty: parseFloat(document.getElementById('stockQty').value) || 0,
         unit: document.getElementById('stockUnit').value,
         dailyUse: parseFloat(document.getElementById('stockDailyUse').value) || 1,
         lastDeductedDate: today,
         timestamp: Date.now()
-      }).then(() => { 
-        document.getElementById('stockName').value = ''; 
+      };
+
+      const prom = editId ? db.ref('stock_records/' + editId).update(payload) : db.ref('stock_records').push(payload);
+      prom.then(() => { 
+        cancelStockEdit();
         closeStockModal();
-        alert("स्टॉक जुड़ गया!"); 
+        alert(editId ? "स्टॉक अपडेट हो गया!" : "स्टॉक जुड़ गया!"); 
       });
     }
 
@@ -2784,7 +3292,17 @@
         c.innerHTML += `
           <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs">
             <div><h4 class="font-bold text-slate-900">${s.name}</h4><p class="text-[10px] text-slate-500">${d} दिन शेष</p></div>
-            <span class="font-black text-amber-950">${s.qty} ${s.unit}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-amber-950">${s.qty} ${s.unit}</span>
+              ${isAdmin ? `
+                <button onclick="editStockItem('${s.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-[10px]"></i>
+                </button>
+                <button onclick="deleteStockItem('${s.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-[10px]"></i>
+                </button>
+              ` : ''}
+            </div>
           </div>
         `;
       });
@@ -2811,8 +3329,8 @@
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
         target.innerHTML += `
-          <div onclick="openAnimalLifeHistory('${c.id}', false)" class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs cursor-pointer hover:border-amber-600 transition shadow-sm">
-            <div>
+          <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs hover:border-amber-600 transition shadow-sm">
+            <div onclick="openAnimalLifeHistory('${c.id}', false)" class="cursor-pointer flex-1">
               <div class="flex items-center gap-1.5">
                 <h4 class="font-black text-slate-900">टैग: ${c.tag}</h4>
                 ${c.photo ? '<span class="text-[9px] bg-amber-100 text-amber-900 font-bold px-1 rounded">📸</span>' : ''}
@@ -2820,9 +3338,19 @@
               </div>
               <p class="text-[10px] text-slate-500 mt-0.5">${c.breed} • ${c.milk}L दूध</p>
             </div>
-            <div class="text-right">
-              <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">${c.status}</span>
-              <p class="text-[9px] text-slate-400 mt-0.5 font-bold">${c.pregStatus || 'खाली'}</p>
+            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+              <div class="text-right">
+                <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">${c.status}</span>
+                <p class="text-[9px] text-slate-400 mt-0.5 font-bold">${c.pregStatus || 'खाली'}</p>
+              </div>
+              ${isAdmin ? `
+                <button onclick="editCattleProfile('${c.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-[10px]"></i>
+                </button>
+                <button onclick="deleteCattleRecord('${c.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-[10px]"></i>
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
@@ -2837,11 +3365,14 @@
               <div class="flex items-center gap-1.5"><h4 class="font-black text-blue-950">👶 टैग: ${c.tag}</h4>${c.photo ? '<span class="text-[9px] bg-blue-100 text-blue-900 font-bold px-1 rounded">📸</span>' : ''}</div>
               <p class="text-[10px] text-blue-800 mt-0.5">माता: #${c.motherTag} • जन्म: ${c.birthDate || '-'}</p>
             </div>
-            <div class="flex items-center gap-2 shrink-0 ml-2">
+            <div class="flex items-center gap-1.5 shrink-0 ml-2">
               <span class="text-[10px] font-bold text-blue-900 bg-blue-100 px-2 py-0.5 rounded">${c.gender}</span>
               ${isAdmin ? `
                 <button onclick="openPromoteCalfModal('${c.id}')" title="मुख्य पशु (गाय/भैंस) में बदलें" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-[10px] px-2 py-1 rounded-xl shadow border border-amber-500 flex items-center gap-1 transition">
                   <i class="fa-solid fa-arrow-up-right-dots"></i> प्रमोट
+                </button>
+                <button onclick="deleteCalfRecord('${c.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-[10px]"></i>
                 </button>
               ` : ''}
             </div>
@@ -2859,18 +3390,21 @@
     function addLabourProfile(e) {
       e.preventDefault();
       if (!isAdmin) return;
-      db.ref('labour_profiles').push({
+      const editId = document.getElementById('editLabourRecordId').value;
+      const payload = {
         name: document.getElementById('labourName').value.trim(),
         phone: document.getElementById('labourPhone').value.trim() || '-',
         salary: parseFloat(document.getElementById('labourSalary').value) || 0,
         joinDate: document.getElementById('labourJoinDate').value,
         alertDays: parseInt(document.getElementById('labourAlertDays').value, 10) || 3,
         timestamp: Date.now()
-      }).then(() => {
-        document.getElementById('labourName').value = '';
-        document.getElementById('labourSalary').value = '';
+      };
+
+      const prom = editId ? db.ref('labour_profiles/' + editId).update(payload) : db.ref('labour_profiles').push(payload);
+      prom.then(() => {
+        cancelLabourEdit();
         closeLabourModal();
-        alert("मजदूर सुरक्षित!");
+        alert(editId ? "मजदूर प्रोफाइल अपडेट हो गई!" : "मजदूर सुरक्षित!");
       });
     }
 
@@ -2944,7 +3478,17 @@
         c.innerHTML += `
           <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs">
             <div><h4 class="font-bold text-slate-900">${l.name}</h4><p class="text-[10px] text-slate-500">${l.phone}</p></div>
-            <span class="font-bold text-emerald-950">₹${l.salary}/माह</span>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-emerald-950">₹${l.salary}/माह</span>
+              ${isAdmin ? `
+                <button onclick="editLabourProfile('${l.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-[10px]"></i>
+                </button>
+                <button onclick="deleteLabourProfile('${l.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-[10px]"></i>
+                </button>
+              ` : ''}
+            </div>
           </div>
         `;
       });
@@ -3493,6 +4037,7 @@
 
     adjustBreedOptions();
     adjustCalfGenderOptions();
+    applyTranslations();
     updateAdminUI();
     const savedTab = localStorage.getItem('prajapati_active_tab') || 'milk';
     switchTab(savedTab);
