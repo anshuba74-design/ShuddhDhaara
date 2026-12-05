@@ -68,7 +68,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
 
-        <!-- Dropdown Menu with In-built Language Switcher -->
+        <!-- Dropdown Menu -->
         <div id="sideMenuDropdown" class="hidden absolute right-0 top-12 mt-2 w-64 bg-slate-900 text-white rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden z-50">
           <div class="p-3 bg-slate-950 border-b border-slate-800">
             <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="currentStatus">वर्तमान स्थिति</span>
@@ -77,7 +77,6 @@
             </div>
           </div>
           <div class="p-2 space-y-1">
-            <!-- Custom Language Switcher Button -->
             <button onclick="toggleLanguage()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center justify-between text-cyan-300 transition border-b border-slate-800">
               <span class="flex items-center gap-2.5"><i class="fa-solid fa-language text-sm"></i> <span id="langSwitchLabel">Language: English</span></span>
               <span class="text-[9px] bg-cyan-950 px-2 py-0.5 rounded border border-cyan-500 font-bold" id="currentLangTag">HI</span>
@@ -279,10 +278,9 @@
       </div>
     </section>
 
-    <!-- TAB 4: CATTLE MANAGEMENT (BIG RECTANGLE BUTTONS) -->
+    <!-- TAB 4: CATTLE MANAGEMENT -->
     <section id="tabCattle" class="mt-4 space-y-4 hidden">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <!-- BIG RECTANGLE: ADD CATTLE -->
         <div onclick="openCattleModal()" class="bg-amber-900 hover:bg-amber-800 text-white p-3.5 rounded-2xl border-2 border-amber-500 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg font-black shrink-0">
             <i class="fa-solid fa-cow"></i>
@@ -293,7 +291,6 @@
           </div>
         </div>
 
-        <!-- BIG RECTANGLE: ADD CALF -->
         <div onclick="openCalfModal()" class="bg-blue-900 hover:bg-blue-800 text-white p-3.5 rounded-2xl border-2 border-blue-500 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-blue-300 text-blue-950 flex items-center justify-center text-lg font-black shrink-0">
             <i class="fa-solid fa-baby"></i>
@@ -304,7 +301,6 @@
           </div>
         </div>
 
-        <!-- BIG RECTANGLE: SELL ANIMAL -->
         <div onclick="openSellAnimalModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border-2 border-emerald-500 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-emerald-400 text-slate-950 flex items-center justify-center text-lg font-black shrink-0">
             <i class="fa-solid fa-hand-holding-dollar"></i>
@@ -341,7 +337,6 @@
     <!-- TAB 5: FEED STOCK -->
     <section id="tabStock" class="mt-4 hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <!-- BIG RECTANGLE: ADD STOCK -->
         <div onclick="openStockModal()" class="bg-yellow-900 hover:bg-yellow-800 text-white p-4 rounded-2xl border-2 border-yellow-500 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
           <div class="flex items-center gap-3.5">
             <div class="w-11 h-11 bg-amber-400 text-yellow-950 rounded-xl flex items-center justify-center text-xl font-black shadow group-hover:rotate-6 transition">
@@ -357,7 +352,6 @@
           </span>
         </div>
 
-        <!-- BIG RECTANGLE: RATION CALCULATOR -->
         <div onclick="openRationModal()" class="bg-amber-950 hover:bg-amber-900 text-white p-4 rounded-2xl border-2 border-amber-500 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
           <div class="flex items-center gap-3.5">
             <div class="w-11 h-11 bg-amber-300 text-slate-950 rounded-xl flex items-center justify-center text-xl font-black shadow group-hover:rotate-6 transition">
@@ -402,7 +396,6 @@
 
       <!-- BIG RECTANGLE ACTION CARDS FOR BAHIKHATA -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <!-- BIG RECTANGLE: CUSTOMER PAYMENT -->
         <div onclick="openCustomerPaymentModal()" class="bg-indigo-900 hover:bg-indigo-800 text-white p-3.5 rounded-2xl border-2 border-indigo-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 bg-amber-400 text-indigo-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0">
             <i class="fa-solid fa-hand-holding-dollar"></i>
@@ -413,7 +406,6 @@
           </div>
         </div>
 
-        <!-- BIG RECTANGLE: VENDOR PAYMENT -->
         <div onclick="openVendorPaymentModal()" class="bg-rose-900 hover:bg-rose-800 text-white p-3.5 rounded-2xl border-2 border-rose-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 bg-amber-400 text-rose-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0">
             <i class="fa-solid fa-money-bill-transfer"></i>
@@ -424,7 +416,6 @@
           </div>
         </div>
 
-        <!-- BIG RECTANGLE: SETTLED ARCHIVE -->
         <div onclick="openSettledKhataModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border-2 border-emerald-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 bg-emerald-400 text-slate-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0">
             <i class="fa-solid fa-circle-check"></i>
@@ -455,47 +446,48 @@
       </div>
     </section>
   </main>
-  <!-- ==================== ALL POPUP MODALS ==================== -->
 
-  <!-- 1. MILK ENTRY MODAL (Supports Add & Edit) -->
-  <div id="milkEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[92vh]">
-      <div class="bg-emerald-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 id="milkModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- ==================== ENHANCED LARGE & CLEAN POPUP MODALS ==================== -->
+
+  <!-- 1. MILK ENTRY MODAL (LARGE FULL MOBILE / WIDE DESKTOP) -->
+  <div id="milkEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[96vh]">
+      <div class="bg-emerald-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 id="milkModalHeaderTitle" class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-bottle-droplet text-emerald-400"></i> उत्पाद व दूध बिक्री दर्ज करें
         </h3>
-        <button onclick="closeMilkModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeMilkModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="addMilkEntry(event)" class="p-4 overflow-y-auto space-y-3">
+      <form onsubmit="addMilkEntry(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editMilkRecordId" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label>
-            <input type="date" id="milkDate" onchange="renderMilkSummaryStats()" required class="w-full text-xs border-2 rounded-xl p-2.5 outline-none font-bold" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">तारीख</label>
+            <input type="date" id="milkDate" onchange="renderMilkSummaryStats()" required class="w-full text-sm sm:text-base border-2 rounded-xl p-3 outline-none font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बिक्री सामान / उत्पाद</label>
-            <select id="milkItemSelect" onchange="onSaleItemChanged()" class="w-full text-xs border-2 border-emerald-500 rounded-xl p-2.5 bg-emerald-50 font-bold text-emerald-950">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">बिक्री सामान / उत्पाद (ड्रॉप-डाउन)</label>
+            <select id="milkItemSelect" onchange="onSaleItemChanged()" class="w-full text-sm sm:text-base border-2 border-emerald-500 rounded-xl p-3 bg-emerald-50 font-bold text-emerald-950">
               <option value="दूध (Milk)">दूध (Milk)</option>
               <option value="देशी घी (Ghee)">देशी घी (Ghee)</option>
               <option value="पनीर (Paneer)">पनीर (Paneer)</option>
               <option value="खोया / मावा (Khoya)">खोया / मावा</option>
               <option value="गोबर / जैविक खाद (Dung/Manure)">गोबर / जैविक खाद</option>
               <option value="सूखा / हरा चारा (Fodder)">चारा बिक्री</option>
-              <option value="__custom__">➕ अन्य उत्पाद</option>
+              <option value="__custom__">➕ अन्य उत्पाद टाइप करें</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">समय / शिफ्ट</label>
-            <select id="milkShift" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">समय / शिफ्ट (ड्रॉप-डाउन)</label>
+            <select id="milkShift" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="सुबह (Morning)">सुबह (Morning)</option>
               <option value="शाम (Evening)">शाम (Evening)</option>
               <option value="दिन भर (General)">दिन भर (General)</option>
             </select>
           </div>
           <div id="milkSaleTypeContainer">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बिक्री प्रकार</label>
-            <select id="milkSaleType" onchange="toggleMilkSaleType()" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">बिक्री प्रकार</label>
+            <select id="milkSaleType" onchange="toggleMilkSaleType()" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="retail">ग्राहक (Fixed Rate)</option>
               <option value="plant">डेयरी प्लांट (FAT/SNF)</option>
             </select>
@@ -503,144 +495,142 @@
         </div>
 
         <div id="customItemBox" class="hidden">
-          <label class="block text-[11px] font-bold text-amber-900 uppercase mb-1">नए सामान का नाम</label>
-          <input type="text" id="milkCustomItemName" placeholder="उदा. दही, लस्सी" class="w-full text-xs border-2 border-amber-400 rounded-xl p-2.5 font-bold" />
+          <label class="block text-xs sm:text-sm font-bold text-amber-900 uppercase mb-1.5">नए सामान का नाम</label>
+          <input type="text" id="milkCustomItemName" placeholder="उदा. दही, लस्सी" class="w-full text-sm sm:text-base border-2 border-amber-400 rounded-xl p-3 font-bold" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div class="relative">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">ग्राहक नाम (सर्च / चुनें)</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">ग्राहक नाम (सर्च या ड्रॉप-डाउन से चुनें)</label>
             <div class="relative">
-              <input type="text" id="milkCustomer" autocomplete="off" onfocus="showCustomerDropdown()" oninput="filterCustomerDropdown(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-9 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('milkCustomerSuggestions', 'milkCustomer', filterCustomerDropdown);" class="absolute right-0 top-0 bottom-0 px-3 text-slate-500 hover:text-emerald-700 flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-chevron-down text-xs"></i>
+              <input type="text" id="milkCustomer" autocomplete="off" onfocus="showCustomerDropdown()" oninput="filterCustomerDropdown(this.value)" required placeholder="टाइप करें या ड्रॉप-डाउन खोलें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('milkCustomerSuggestions', 'milkCustomer', filterCustomerDropdown);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-emerald-700 flex items-center justify-center cursor-pointer text-base">
+                <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
-            <div id="milkCustomerSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-emerald-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
+            <div id="milkCustomerSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-emerald-500 rounded-xl shadow-2xl max-h-56 overflow-y-auto z-50 divide-y"></div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-emerald-800 uppercase mb-1">मोबाइल नंबर (WhatsApp)</label>
-            <input type="tel" id="milkCustomerPhone" placeholder="उदा. 9876543210" class="w-full text-xs border-2 border-emerald-300 rounded-xl p-2.5 font-bold text-emerald-950" />
+            <label class="block text-xs sm:text-sm font-bold text-emerald-800 uppercase mb-1.5">मोबाइल नंबर (WhatsApp)</label>
+            <input type="tel" id="milkCustomerPhone" placeholder="उदा. 9876543210" class="w-full text-sm sm:text-base border-2 border-emerald-300 rounded-xl p-3 font-bold text-emerald-950" />
           </div>
         </div>
 
-        <div id="plantFatSnfBlock" class="hidden p-3 bg-rose-50 border-2 border-rose-300 rounded-xl grid grid-cols-3 gap-2">
-          <div><label class="text-[10px] font-bold block uppercase">FAT %</label><input type="number" step="0.1" id="plantFat" oninput="calcPlantMilkRate()" placeholder="6.5" class="w-full text-xs border rounded-lg p-2 font-bold" /></div>
-          <div><label class="text-[10px] font-bold block uppercase">SNF %</label><input type="number" step="0.1" id="plantSnf" oninput="calcPlantMilkRate()" placeholder="9.0" class="w-full text-xs border rounded-lg p-2 font-bold" /></div>
-          <div><label class="text-[10px] font-bold block uppercase">बेस रेट (₹)</label><input type="number" step="0.1" id="plantBaseRate" value="7.5" oninput="calcPlantMilkRate()" class="w-full text-xs border rounded-lg p-2 font-bold" /></div>
+        <div id="plantFatSnfBlock" class="hidden p-3.5 bg-rose-50 border-2 border-rose-300 rounded-xl grid grid-cols-3 gap-3">
+          <div><label class="text-xs font-bold block uppercase mb-1">FAT %</label><input type="number" step="0.1" id="plantFat" oninput="calcPlantMilkRate()" placeholder="6.5" class="w-full text-sm border rounded-lg p-2.5 font-bold" /></div>
+          <div><label class="text-xs font-bold block uppercase mb-1">SNF %</label><input type="number" step="0.1" id="plantSnf" oninput="calcPlantMilkRate()" placeholder="9.0" class="w-full text-sm border rounded-lg p-2.5 font-bold" /></div>
+          <div><label class="text-xs font-bold block uppercase mb-1">बेस रेट (₹)</label><input type="number" step="0.1" id="plantBaseRate" value="7.5" oninput="calcPlantMilkRate()" class="w-full text-sm border rounded-lg p-2.5 font-bold" /></div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मात्रा (<span id="saleUnitLabel">L</span>)</label>
-            <input type="number" step="0.1" id="milkQty" oninput="calcMilkTotal()" required placeholder="0" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold text-emerald-950" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">मात्रा (<span id="saleUnitLabel">L</span>)</label>
+            <input type="number" step="0.1" id="milkQty" oninput="calcMilkTotal()" required placeholder="0" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold text-emerald-950" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">रेट (₹/इकाई)</label>
-            <input type="number" step="0.25" id="milkRate" oninput="calcMilkTotal()" required placeholder="65" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">रेट (₹/इकाई)</label>
+            <input type="number" step="0.25" id="milkRate" oninput="calcMilkTotal()" required placeholder="65" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">कुल बिल (₹)</label>
-            <input type="text" id="milkTotal" readonly placeholder="₹ 0" class="w-full text-xs border-2 border-emerald-300 bg-emerald-50 rounded-xl p-2.5 font-black text-emerald-900" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">कुल बिल (₹)</label>
+            <input type="text" id="milkTotal" readonly placeholder="₹ 0" class="w-full text-sm sm:text-base border-2 border-emerald-300 bg-emerald-50 rounded-xl p-3 font-black text-emerald-900" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-emerald-800 uppercase mb-1">तुरंत प्राप्त ₹</label>
-            <input type="number" step="1" id="milkPaidAmount" oninput="calcDueOnSale()" placeholder="0" class="w-full text-xs border-2 border-emerald-400 rounded-xl p-2.5 font-bold text-emerald-900" />
+            <label class="block text-xs sm:text-sm font-bold text-emerald-800 uppercase mb-1.5">तुरंत प्राप्त ₹</label>
+            <input type="number" step="1" id="milkPaidAmount" oninput="calcDueOnSale()" placeholder="0" class="w-full text-sm sm:text-base border-2 border-emerald-400 rounded-xl p-3 font-bold text-emerald-900" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-rose-800 uppercase mb-1">उधारी ₹</label>
-            <input type="number" step="1" id="milkDueAmount" readonly placeholder="0" class="w-full text-xs border-2 border-rose-300 bg-rose-50 rounded-xl p-2.5 font-bold text-rose-900" />
+            <label class="block text-xs sm:text-sm font-bold text-rose-800 uppercase mb-1.5">उधारी ₹</label>
+            <input type="number" step="1" id="milkDueAmount" readonly placeholder="0" class="w-full text-sm sm:text-base border-2 border-rose-300 bg-rose-50 rounded-xl p-3 font-bold text-rose-900" />
           </div>
         </div>
 
         <!-- Dual Proof Input for Sale -->
-        <div class="p-2.5 bg-slate-50 border rounded-xl">
-          <span class="block text-[11px] font-bold text-slate-700 uppercase mb-1.5"><i class="fa-solid fa-camera text-emerald-700 mr-1"></i> रसीद / तौल पर्ची फोटो (वैकल्पिक)</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+        <div class="p-3.5 bg-slate-50 border rounded-2xl">
+          <span class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-2"><i class="fa-solid fa-camera text-emerald-700 mr-1.5"></i> रसीद / तौल पर्ची फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-camera"></i> <span>कैमरा</span>
               <input type="file" accept="image/*" capture="environment" id="saleProofCam" onchange="handleDualProofFile(event, 'saleProofData', 'saleProofPreview')" class="hidden" />
             </label>
-            <label class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+            <label class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-images"></i> <span>गैलरी</span>
               <input type="file" accept="image/*" id="saleProofGal" onchange="handleDualProofFile(event, 'saleProofData', 'saleProofPreview')" class="hidden" />
             </label>
             <input type="hidden" id="saleProofData" value="" />
-            <div id="saleProofPreview" class="hidden flex items-center gap-2 ml-auto">
-              <img src="" id="saleProofPreviewImg" class="w-8 h-8 object-cover rounded-lg border border-slate-300" />
-              <button type="button" onclick="clearDualProof('saleProofData', 'saleProofPreview', 'saleProofCam', 'saleProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            <div id="saleProofPreview" class="hidden flex items-center gap-2.5 ml-auto">
+              <img src="" id="saleProofPreviewImg" class="w-10 h-10 object-cover rounded-xl border border-slate-300" />
+              <button type="button" onclick="clearDualProof('saleProofData', 'saleProofPreview', 'saleProofCam', 'saleProofGal')" class="text-rose-600 text-xs font-bold hover:underline">हटाएं</button>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeMilkModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" id="saleSubmitBtn" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-6 py-2 rounded-xl text-xs shadow">बिक्री सुरक्षित करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeMilkModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="submit" id="saleSubmitBtn" class="bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold px-8 py-2.5 rounded-xl text-xs sm:text-sm shadow">बिक्री सुरक्षित करें</button>
         </div>
       </form>
     </div>
   </div>
-
-  <!-- 2. EXPENSE ENTRY MODAL (Supports Add & Edit) -->
-  <div id="expenseEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-purple-600 flex flex-col max-h-[92vh]">
-      <div class="bg-purple-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 id="expModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 2. EXPENSE ENTRY MODAL (LARGE SIZE + DROPDOWNS) -->
+  <div id="expenseEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-purple-600 flex flex-col max-h-[96vh]">
+      <div class="bg-purple-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 id="expModalHeaderTitle" class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-wallet text-purple-400"></i> फार्म खरीद व खर्च दर्ज करें
         </h3>
-        <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeExpenseModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="addExpenseEntry(event)" class="p-4 overflow-y-auto space-y-3">
+      <form onsubmit="addExpenseEntry(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editExpRecordId" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label>
-            <input type="date" id="expDate" required class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">तारीख</label>
+            <input type="date" id="expDate" required class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">खर्च / खरीद प्रकार</label>
-            <select id="expCategory" onchange="onExpCategoryChanged()" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">खर्च प्रकार (ड्रॉप-डाउन)</label>
+            <select id="expCategory" onchange="onExpCategoryChanged()" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="चारा / खली / दाना (Feed)">चारा / खली / दाना (Feed)</option>
               <option value="दवाई व डॉक्टर (Medical)">दवाई व डॉक्टर (Medical)</option>
               <option value="डीजल / बिजली बिल">डीजल / बिजली बिल</option>
               <option value="मजदूर एडवांस (Advance)">मजदूर एडवांस</option>
               <option value="मासिक वेतन भुगतान">मासिक वेतन भुगतान</option>
               <option value="उपकरण / रिपेयर">उपकरण / रिपेयर</option>
-              <option value="__custom_exp__">➕ अन्य मद</option>
+              <option value="__custom_exp__">➕ अन्य मद टाइप करें</option>
             </select>
           </div>
           <div class="relative">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">दुकानदार / मजदूर (सर्च / चुनें)</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">दुकानदार / मजदूर (सर्च या ड्रॉप-डाउन)</label>
             <div class="relative">
-              <input type="text" id="expVendorName" autocomplete="off" onfocus="showVendorDropdown()" oninput="filterVendorDropdown(this.value)" placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-9 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorSuggestions', 'expVendorName', filterVendorDropdown);" class="absolute right-0 top-0 bottom-0 px-3 text-slate-500 hover:text-purple-700 flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-chevron-down text-xs"></i>
+              <input type="text" id="expVendorName" autocomplete="off" onfocus="showVendorDropdown()" oninput="filterVendorDropdown(this.value)" placeholder="टाइप करें या चुनें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorSuggestions', 'expVendorName', filterVendorDropdown);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-purple-700 flex items-center justify-center cursor-pointer text-base">
+                <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
-            <div id="vendorSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-purple-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
+            <div id="vendorSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-purple-500 rounded-xl shadow-2xl max-h-56 overflow-y-auto z-50 divide-y"></div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">पशु से लिंक करें (ऑटो हिस्ट्री)</label>
-            <select id="expAnimalTagRef" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">पशु से लिंक करें (ड्रॉप-डाउन)</label>
+            <select id="expAnimalTagRef" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="">-- सामान्य फार्म खर्च --</option>
             </select>
           </div>
         </div>
 
         <div id="customExpBox" class="hidden">
-          <label class="block text-[11px] font-bold text-purple-900 uppercase mb-1">नई मद का नाम</label>
-          <input type="text" id="customExpName" placeholder="उदा. पाइप, सीमेंट" class="w-full text-xs border-2 border-purple-400 rounded-xl p-2.5 font-bold" />
+          <label class="block text-xs sm:text-sm font-bold text-purple-900 uppercase mb-1.5">नई मद का नाम</label>
+          <input type="text" id="customExpName" placeholder="उदा. पाइप, सीमेंट" class="w-full text-sm sm:text-base border-2 border-purple-400 rounded-xl p-3 font-bold" />
         </div>
 
-        <!-- Feed Stock Auto-Sync Row -->
-        <div id="feedStockSyncRow" class="p-2.5 bg-yellow-50/80 border-2 border-yellow-300 rounded-xl grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div id="feedStockSyncRow" class="p-3.5 bg-yellow-50/90 border-2 border-yellow-300 rounded-2xl grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-[10px] font-black text-yellow-900 uppercase mb-1">⚡ स्टॉक में जुड़ने वाली मात्रा (Qty)</label>
-            <input type="number" step="0.5" id="expStockQty" placeholder="उदा. 10 (खाली रखने पर स्टॉक नहीं जुड़ेगा)" class="w-full text-xs border-2 border-yellow-400 rounded-xl p-2 font-black text-yellow-950 bg-white" />
+            <label class="block text-xs font-black text-yellow-950 uppercase mb-1.5">⚡ स्टॉक में जुड़ने वाली मात्रा (Qty)</label>
+            <input type="number" step="0.5" id="expStockQty" placeholder="उदा. 10 (खाली रखने पर स्टॉक नहीं जुड़ेगा)" class="w-full text-sm sm:text-base border-2 border-yellow-400 rounded-xl p-3 font-black text-yellow-950 bg-white" />
           </div>
           <div>
-            <label class="block text-[10px] font-black text-yellow-900 uppercase mb-1">इकाई (Unit)</label>
-            <select id="expStockUnit" class="w-full text-xs border-2 border-yellow-400 rounded-xl p-2 bg-white font-bold text-yellow-950">
+            <label class="block text-xs font-black text-yellow-950 uppercase mb-1.5">इकाई (ड्रॉप-डाउन)</label>
+            <select id="expStockUnit" class="w-full text-sm sm:text-base border-2 border-yellow-400 rounded-xl p-3 bg-white font-bold text-yellow-950">
               <option value="बोरी (Bags)">बोरी (Bags)</option>
               <option value="क्विंटल (Quintal)">क्विंटल (Quintal)</option>
               <option value="किलोग्राम (Kg)">किलोग्राम (Kg)</option>
@@ -648,18 +638,18 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">सामान विवरण (Item Name)</label>
-            <input type="text" id="expDetail" required placeholder="उदा. 5 बोरी सरसों खली" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">सामान विवरण (Item Name)</label>
+            <input type="text" id="expDetail" required placeholder="उदा. 5 बोरी सरसों खली" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">रकम (₹)</label>
-            <input type="number" id="expAmount" required placeholder="0" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">रकम (₹)</label>
+            <input type="number" id="expAmount" required placeholder="0" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">भुगतान स्थिति</label>
-            <select id="expPaymentMode" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">भुगतान स्थिति (ड्रॉप-डाउन)</label>
+            <select id="expPaymentMode" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="नकद (Cash)">तुरंत नकद दिया (Cash)</option>
               <option value="PhonePe / UPI">तुरंत UPI दिया (UPI)</option>
               <option value="दुकानदार उधारी (Vendor Due)">दुकानदार उधारी (Due)</option>
@@ -667,580 +657,580 @@
           </div>
         </div>
 
-        <div class="p-2.5 bg-slate-50 border rounded-xl">
-          <span class="block text-[11px] font-bold text-slate-700 uppercase mb-1.5"><i class="fa-solid fa-camera text-purple-700 mr-1"></i> बिल / पर्ची फोटो (वैकल्पिक)</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+        <div class="p-3.5 bg-slate-50 border rounded-2xl">
+          <span class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-2"><i class="fa-solid fa-camera text-purple-700 mr-1.5"></i> बिल / पर्ची फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="bg-purple-800 hover:bg-purple-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-camera"></i> <span>कैमरा</span>
               <input type="file" accept="image/*" capture="environment" id="expProofCam" onchange="handleDualProofFile(event, 'expProofData', 'expProofPreview')" class="hidden" />
             </label>
-            <label class="bg-slate-800 hover:bg-slate-900 text-purple-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+            <label class="bg-slate-800 hover:bg-slate-900 text-purple-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-images"></i> <span>गैलरी</span>
               <input type="file" accept="image/*" id="expProofGal" onchange="handleDualProofFile(event, 'expProofData', 'expProofPreview')" class="hidden" />
             </label>
             <input type="hidden" id="expProofData" value="" />
-            <div id="expProofPreview" class="hidden flex items-center gap-2 ml-auto">
-              <img src="" id="expProofPreviewImg" class="w-8 h-8 object-cover rounded-lg border border-slate-300" />
-              <button type="button" onclick="clearDualProof('expProofData', 'expProofPreview', 'expProofCam', 'expProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            <div id="expProofPreview" class="hidden flex items-center gap-2.5 ml-auto">
+              <img src="" id="expProofPreviewImg" class="w-10 h-10 object-cover rounded-xl border border-slate-300" />
+              <button type="button" onclick="clearDualProof('expProofData', 'expProofPreview', 'expProofCam', 'expProofGal')" class="text-rose-600 text-xs font-bold hover:underline">हटाएं</button>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" id="expSubmitBtn" class="bg-purple-900 text-white font-bold px-6 py-2 rounded-xl text-xs shadow">खर्च सेव करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeExpenseModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="submit" id="expSubmitBtn" class="bg-purple-900 hover:bg-purple-950 text-white font-extrabold px-8 py-2.5 rounded-xl text-xs sm:text-sm shadow">खर्च सेव करें</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 3. LABOUR PROFILE MODAL (Supports Add & Edit) -->
-  <div id="labourProfileModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-slate-800 flex flex-col">
-      <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 id="labourModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 3. LABOUR PROFILE MODAL (LARGE SIZE) -->
+  <div id="labourProfileModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-slate-800 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 id="labourModalHeaderTitle" class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-user-plus text-cyan-400"></i> नया मजदूर प्रोफाइल जोड़ें
         </h3>
-        <button onclick="closeLabourModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeLabourModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="addLabourProfile(event)" class="p-4 space-y-3">
+      <form onsubmit="addLabourProfile(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editLabourRecordId" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मजदूर का नाम</label><input type="text" id="labourName" required placeholder="उदा. कल्लू राम" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मोबाइल नंबर</label><input type="tel" id="labourPhone" required placeholder="9876543210" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">मजदूर का नाम</label><input type="text" id="labourName" required placeholder="उदा. कल्लू राम" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">मोबाइल नंबर</label><input type="tel" id="labourPhone" required placeholder="9876543210" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div><label class="block text-[11px] font-bold text-emerald-800 uppercase mb-1">मासिक वेतन (₹)</label><input type="number" id="labourSalary" required placeholder="12000" class="w-full text-xs border-2 border-emerald-400 bg-emerald-50 rounded-xl p-2.5 font-black text-emerald-950" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">जॉइनिंग तारीख</label><input type="date" id="labourJoinDate" required class="w-full text-xs border-2 rounded-xl p-2.5 font-semibold" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-emerald-800 uppercase mb-1.5">मासिक वेतन (₹)</label><input type="number" id="labourSalary" required placeholder="12000" class="w-full text-sm sm:text-base border-2 border-emerald-400 bg-emerald-50 rounded-xl p-3 font-black text-emerald-950" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">जॉइनिंग तारीख</label><input type="date" id="labourJoinDate" required class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-semibold" /></div>
           <div>
-            <label class="block text-[11px] font-bold text-rose-800 uppercase mb-1">अलर्ट (दिन पूर्व)</label>
-            <input type="number" id="labourAlertDays" required value="3" min="1" max="15" class="w-full text-xs border-2 border-rose-300 bg-rose-50 rounded-xl p-2.5 font-black text-rose-950" />
+            <label class="block text-xs sm:text-sm font-bold text-rose-800 uppercase mb-1.5">अलर्ट (दिन पूर्व)</label>
+            <input type="number" id="labourAlertDays" required value="3" min="1" max="15" class="w-full text-sm sm:text-base border-2 border-rose-300 bg-rose-50 rounded-xl p-3 font-black text-rose-950" />
           </div>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeLabourModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" id="labourSubmitBtn" class="bg-slate-900 text-white font-bold px-6 py-2 rounded-xl text-xs shadow">मजदूर सुरक्षित करें</button>
+        <div class="flex justify-end gap-3 pt-3">
+          <button type="button" onclick="closeLabourModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="submit" id="labourSubmitBtn" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-8 py-2.5 rounded-xl text-xs sm:text-sm shadow">मजदूर सुरक्षित करें</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 4. ADD CATTLE MODAL (Supports Add & Edit) -->
-  <div id="cattleEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-amber-600 flex flex-col max-h-[92vh]">
-      <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 id="cattleModalHeaderTitle" class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 4. ADD CATTLE MODAL (LARGE SIZE + DROPDOWNS) -->
+  <div id="cattleEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-amber-600 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 id="cattleModalHeaderTitle" class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-cow text-amber-500"></i> नया पशु प्रोफाइल जोड़ें
         </h3>
-        <button onclick="closeCattleModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeCattleModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editCatRecordId" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-amber-950 uppercase mb-1">पशु वर्ग</label>
-            <select id="catCategoryType" onchange="adjustBreedOptions()" class="w-full text-xs border-2 border-amber-300 bg-amber-50 rounded-xl p-2.5 font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-amber-950 uppercase mb-1.5">पशु वर्ग (ड्रॉप-डाउन)</label>
+            <select id="catCategoryType" onchange="adjustBreedOptions()" class="w-full text-sm sm:text-base border-2 border-amber-300 bg-amber-50 rounded-xl p-3 font-bold">
               <option value="भैंस (Buffalo)">भैंस (Buffalo)</option>
               <option value="गाय (Cow)">गाय (Cow)</option>
             </select>
           </div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">टैग संख्या</label><input type="text" id="catTag" placeholder="उदा. 01" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">नस्ल</label><select id="catBreed" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-semibold"></select></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">टैग संख्या</label><input type="text" id="catTag" placeholder="उदा. 01" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">नस्ल (ड्रॉप-डाउन)</label><select id="catBreed" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-semibold"></select></div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">दूध स्थिति</label>
-            <select id="catLactationStatus" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">दूध स्थिति (ड्रॉप-डाउन)</label>
+            <select id="catLactationStatus" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="दूध दे रही है">दूध दे रही है (Milking)</option>
               <option value="ड्राई">ड्राई (Dry - दूध बंद)</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">गर्भ स्थिति</label>
-            <select id="catPregStatus" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">गर्भ स्थिति (ड्रॉप-डाउन)</label>
+            <select id="catPregStatus" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="खाली">खाली (Non-Pregnant)</option>
               <option value="गाभिन">गाभिन (Confirmed Pregnant)</option>
               <option value="सीमन हुआ है">सीमन हुआ है (Check Pending)</option>
             </select>
           </div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">दैनिक दूध (L)</label><input type="number" step="0.5" id="catDailyMilk" placeholder="14" class="w-full text-xs border-2 rounded-xl p-2.5 font-black text-emerald-950" /></div>
-          <div><label class="block text-[11px] font-bold text-amber-900 uppercase mb-1">AI / सीमन तारीख</label><input type="date" id="catAiDate" class="w-full text-xs border-2 border-amber-300 bg-amber-50 rounded-xl p-2.5 font-semibold" /></div>
-          <div><label class="block text-[11px] font-bold text-amber-900 uppercase mb-1">खरीद मूल्य (₹)</label><input type="number" id="catBuyCost" placeholder="70000" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">दैनिक दूध (L)</label><input type="number" step="0.5" id="catDailyMilk" placeholder="14" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-black text-emerald-950" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-amber-900 uppercase mb-1.5">AI / सीमन तारीख</label><input type="date" id="catAiDate" class="w-full text-sm sm:text-base border-2 border-amber-300 bg-amber-50 rounded-xl p-3 font-semibold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-amber-900 uppercase mb-1.5">खरीद मूल्य (₹)</label><input type="number" id="catBuyCost" placeholder="70000" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
         </div>
 
-        <div class="p-2.5 bg-amber-50/60 border rounded-xl">
-          <span class="block text-[11px] font-bold text-amber-950 uppercase mb-1.5"><i class="fa-solid fa-camera text-amber-700 mr-1"></i> पशु फोटो (वैकल्पिक)</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+        <div class="p-3.5 bg-amber-50/70 border rounded-2xl">
+          <span class="block text-xs sm:text-sm font-bold text-amber-950 uppercase mb-2"><i class="fa-solid fa-camera text-amber-700 mr-1.5"></i> पशु फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="bg-amber-800 hover:bg-amber-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-camera"></i> <span>कैमरा</span>
               <input type="file" accept="image/*" capture="environment" id="catPhotoCam" onchange="handleDualProofFile(event, 'catPhotoData', 'catPhotoPreview')" class="hidden" />
             </label>
-            <label class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+            <label class="bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-images"></i> <span>गैलरी</span>
               <input type="file" accept="image/*" id="catPhotoGal" onchange="handleDualProofFile(event, 'catPhotoData', 'catPhotoPreview')" class="hidden" />
             </label>
             <input type="hidden" id="catPhotoData" value="" />
-            <div id="catPhotoPreview" class="hidden flex items-center gap-2 ml-auto">
-              <img src="" id="catPhotoPreviewImg" class="w-8 h-8 object-cover rounded-lg border border-slate-300" />
-              <button type="button" onclick="clearDualProof('catPhotoData', 'catPhotoPreview', 'catPhotoCam', 'catPhotoGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            <div id="catPhotoPreview" class="hidden flex items-center gap-2.5 ml-auto">
+              <img src="" id="catPhotoPreviewImg" class="w-10 h-10 object-cover rounded-xl border border-slate-300" />
+              <button type="button" onclick="clearDualProof('catPhotoData', 'catPhotoPreview', 'catPhotoCam', 'catPhotoGal')" class="text-rose-600 text-xs font-bold hover:underline">हटाएं</button>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeCattleModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="button" id="cattleSaveBtn" onclick="saveDirectCattle()" class="bg-amber-900 text-white font-bold py-2 px-6 rounded-xl text-xs shadow">सुरक्षित करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeCattleModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="button" id="cattleSaveBtn" onclick="saveDirectCattle()" class="bg-amber-900 hover:bg-amber-950 text-white font-extrabold py-2.5 px-8 rounded-xl text-xs sm:text-sm shadow">सुरक्षित करें</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 5. ADD CALF MODAL -->
-  <div id="calfEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-blue-500 flex flex-col max-h-[92vh]">
-      <div class="bg-blue-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-blue-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 5. ADD CALF MODAL (LARGE SIZE + MOTHER DROPDOWN) -->
+  <div id="calfEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-blue-500 flex flex-col max-h-[96vh]">
+      <div class="bg-blue-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 class="font-black text-blue-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-baby text-blue-400"></i> बच्चा जन्म दर्ज करें
         </h3>
-        <button onclick="closeCalfModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeCalfModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-blue-900 uppercase mb-1">वर्ग</label>
-            <select id="calfCategoryType" onchange="adjustCalfGenderOptions()" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-blue-900 uppercase mb-1.5">वर्ग (ड्रॉप-डाउन)</label>
+            <select id="calfCategoryType" onchange="adjustCalfGenderOptions()" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="भैंस का बच्चा (कटड़ा/कटिया)">भैंस का बच्चा</option>
               <option value="गाय का बच्चा (बछड़ा/बछिया)">गाय का बच्चा</option>
             </select>
           </div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बच्चे का टैग</label><input type="text" id="calfTag" placeholder="उदा. C-01" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">बच्चे का टैग</label><input type="text" id="calfTag" placeholder="उदा. C-01" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">माता का चयन</label><select id="calfMotherTagSelect" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold"></select></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">लिंग</label><select id="calfGender" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold"></select></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">जन्म तारीख</label><input type="date" id="calfBirthDate" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">माता का चयन (ड्रॉप-डाउन)</label><select id="calfMotherTagSelect" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold"></select></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">लिंग (ड्रॉप-डाउन)</label><select id="calfGender" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold"></select></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">जन्म तारीख</label><input type="date" id="calfBirthDate" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
         </div>
 
-        <div class="p-2.5 bg-blue-50/60 border rounded-xl">
-          <span class="block text-[11px] font-bold text-blue-950 uppercase mb-1.5"><i class="fa-solid fa-camera text-blue-700 mr-1"></i> बच्चे की फोटो (वैकल्पिक)</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+        <div class="p-3.5 bg-blue-50/70 border rounded-2xl">
+          <span class="block text-xs sm:text-sm font-bold text-blue-950 uppercase mb-2"><i class="fa-solid fa-camera text-blue-700 mr-1.5"></i> बच्चे की फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-camera"></i> <span>कैमरा</span>
               <input type="file" accept="image/*" capture="environment" id="calfPhotoCam" onchange="handleDualProofFile(event, 'calfPhotoData', 'calfPhotoPreview')" class="hidden" />
             </label>
-            <label class="bg-slate-800 hover:bg-slate-900 text-blue-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+            <label class="bg-slate-800 hover:bg-slate-900 text-blue-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-images"></i> <span>गैलरी</span>
               <input type="file" accept="image/*" id="calfPhotoGal" onchange="handleDualProofFile(event, 'calfPhotoData', 'calfPhotoPreview')" class="hidden" />
             </label>
             <input type="hidden" id="calfPhotoData" value="" />
-            <div id="calfPhotoPreview" class="hidden flex items-center gap-2 ml-auto">
-              <img src="" id="calfPhotoPreviewImg" class="w-8 h-8 object-cover rounded-lg border border-slate-300" />
-              <button type="button" onclick="clearDualProof('calfPhotoData', 'calfPhotoPreview', 'calfPhotoCam', 'calfPhotoGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            <div id="calfPhotoPreview" class="hidden flex items-center gap-2.5 ml-auto">
+              <img src="" id="calfPhotoPreviewImg" class="w-10 h-10 object-cover rounded-xl border border-slate-300" />
+              <button type="button" onclick="clearDualProof('calfPhotoData', 'calfPhotoPreview', 'calfPhotoCam', 'calfPhotoGal')" class="text-rose-600 text-xs font-bold hover:underline">हटाएं</button>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeCalfModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="button" onclick="saveDirectCalf()" class="bg-blue-900 text-white font-bold px-6 py-2 rounded-xl text-xs shadow">जन्म सुरक्षित करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeCalfModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="button" onclick="saveDirectCalf()" class="bg-blue-900 hover:bg-blue-950 text-white font-extrabold px-8 py-2.5 rounded-xl text-xs sm:text-sm shadow">जन्म सुरक्षित करें</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 6. SELL ANIMAL MODAL -->
-  <div id="sellAnimalModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[92vh]">
-      <div class="bg-emerald-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 6. SELL ANIMAL MODAL (LARGE SIZE + DROPDOWNS) -->
+  <div id="sellAnimalModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[96vh]">
+      <div class="bg-emerald-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-hand-holding-dollar text-emerald-400"></i> पशु बेचें (ऑटो आमदनी व बहीखाता लिंक)
         </h3>
-        <button onclick="closeSellAnimalModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeSellAnimalModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बिक्री तारीख</label><input type="date" id="saleAnimalDate" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">पशु / बच्चा चुनें</label><select id="saleSelectableAnimal" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold bg-white text-rose-800"></select></div>
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">बिक्री तारीख</label><input type="date" id="saleAnimalDate" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">पशु / बच्चा चुनें (ड्रॉप-डाउन)</label><select id="saleSelectableAnimal" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold bg-white text-rose-800"></select></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div class="relative">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">खरीदार नाम (सर्च / चुनें)</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">खरीदार नाम (सर्च या ड्रॉप-डाउन)</label>
             <div class="relative">
-              <input type="text" id="saleBuyerName" autocomplete="off" onfocus="showBuyerDropdown()" oninput="filterBuyerDropdown(this.value)" placeholder="उदा. रमेश व्यापारी" class="w-full text-xs border-2 rounded-xl p-2.5 pr-9 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('saleBuyerSuggestions', 'saleBuyerName', filterBuyerDropdown);" class="absolute right-0 top-0 bottom-0 px-3 text-slate-500 hover:text-emerald-700 flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-chevron-down text-xs"></i>
+              <input type="text" id="saleBuyerName" autocomplete="off" onfocus="showBuyerDropdown()" oninput="filterBuyerDropdown(this.value)" placeholder="उदा. रमेश व्यापारी" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('saleBuyerSuggestions', 'saleBuyerName', filterBuyerDropdown);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-emerald-700 flex items-center justify-center cursor-pointer text-base">
+                <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
-            <div id="saleBuyerSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-emerald-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
+            <div id="saleBuyerSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-emerald-500 rounded-xl shadow-2xl max-h-56 overflow-y-auto z-50 divide-y"></div>
           </div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">खरीदार फोन (WhatsApp)</label><input type="tel" id="saleBuyerPhone" placeholder="उदा. 9876543210" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">खरीदार फोन (WhatsApp)</label><input type="tel" id="saleBuyerPhone" placeholder="उदा. 9876543210" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
         </div>
-        <div class="grid grid-cols-3 gap-3">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">कुल रकम (₹)</label><input type="number" id="saleAnimalAmount" oninput="calcSellAnimalDue()" placeholder="75000" class="w-full text-xs border-2 rounded-xl p-2.5 font-black text-emerald-950" /></div>
-          <div><label class="block text-[11px] font-bold text-emerald-800 uppercase mb-1">प्राप्त रकम (₹)</label><input type="number" id="saleAnimalPaid" oninput="calcSellAnimalDue()" placeholder="75000" class="w-full text-xs border-2 border-emerald-400 bg-emerald-50 rounded-xl p-2.5 font-bold text-emerald-950" /></div>
-          <div><label class="block text-[11px] font-bold text-rose-800 uppercase mb-1">बकाया (Due ₹)</label><input type="number" id="saleAnimalDue" readonly placeholder="0" class="w-full text-xs border-2 border-rose-300 bg-rose-50 rounded-xl p-2.5 font-bold text-rose-900" /></div>
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">कुल रकम (₹)</label><input type="number" id="saleAnimalAmount" oninput="calcSellAnimalDue()" placeholder="75000" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-black text-emerald-950" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-emerald-800 uppercase mb-1.5">प्राप्त रकम (₹)</label><input type="number" id="saleAnimalPaid" oninput="calcSellAnimalDue()" placeholder="75000" class="w-full text-sm sm:text-base border-2 border-emerald-400 bg-emerald-50 rounded-xl p-3 font-bold text-emerald-950" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-rose-800 uppercase mb-1.5">बकाया (Due ₹)</label><input type="number" id="saleAnimalDue" readonly placeholder="0" class="w-full text-sm sm:text-base border-2 border-rose-300 bg-rose-50 rounded-xl p-3 font-bold text-rose-900" /></div>
         </div>
 
-        <div class="p-2.5 bg-emerald-50/60 border rounded-xl">
-          <span class="block text-[11px] font-bold text-emerald-950 uppercase mb-1.5"><i class="fa-solid fa-camera text-emerald-700 mr-1"></i> बिक्री रसीद / फोटो (वैकल्पिक)</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+        <div class="p-3.5 bg-emerald-50/70 border rounded-2xl">
+          <span class="block text-xs sm:text-sm font-bold text-emerald-950 uppercase mb-2"><i class="fa-solid fa-camera text-emerald-700 mr-1.5"></i> बिक्री रसीद / फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-camera"></i> <span>कैमरा</span>
               <input type="file" accept="image/*" capture="environment" id="sellAnimalPhotoCam" onchange="handleDualProofFile(event, 'sellAnimalPhotoData', 'sellAnimalPhotoPreview')" class="hidden" />
             </label>
-            <label class="bg-slate-800 hover:bg-slate-900 text-emerald-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+            <label class="bg-slate-800 hover:bg-slate-900 text-emerald-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-images"></i> <span>गैलरी</span>
               <input type="file" accept="image/*" id="sellAnimalPhotoGal" onchange="handleDualProofFile(event, 'sellAnimalPhotoData', 'sellAnimalPhotoPreview')" class="hidden" />
             </label>
             <input type="hidden" id="sellAnimalPhotoData" value="" />
-            <div id="sellAnimalPhotoPreview" class="hidden flex items-center gap-2 ml-auto">
-              <img src="" id="sellAnimalPhotoPreviewImg" class="w-8 h-8 object-cover rounded-lg border border-slate-300" />
-              <button type="button" onclick="clearDualProof('sellAnimalPhotoData', 'sellAnimalPhotoPreview', 'sellAnimalPhotoCam', 'sellAnimalPhotoGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            <div id="sellAnimalPhotoPreview" class="hidden flex items-center gap-2.5 ml-auto">
+              <img src="" id="sellAnimalPhotoPreviewImg" class="w-10 h-10 object-cover rounded-xl border border-slate-300" />
+              <button type="button" onclick="clearDualProof('sellAnimalPhotoData', 'sellAnimalPhotoPreview', 'sellAnimalPhotoCam', 'sellAnimalPhotoGal')" class="text-rose-600 text-xs font-bold hover:underline">हटाएं</button>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeSellAnimalModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="button" onclick="saveDirectSellAnimal()" class="bg-emerald-800 text-white font-bold px-6 py-2 rounded-xl text-xs shadow">पशु बेचें व सेव करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeSellAnimalModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="button" onclick="saveDirectSellAnimal()" class="bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold px-8 py-2.5 rounded-xl text-xs sm:text-sm shadow">पशु बेचें व सेव करें</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 7. STOCK ENTRY MODAL (Supports Add & Edit) -->
-  <div id="stockEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-yellow-600 flex flex-col">
-      <div class="bg-yellow-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 id="stockModalHeaderTitle" class="font-black text-yellow-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 7. STOCK ENTRY MODAL (LARGE SIZE) -->
+  <div id="stockEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-yellow-600 flex flex-col max-h-[96vh]">
+      <div class="bg-yellow-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 id="stockModalHeaderTitle" class="font-black text-yellow-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-wheat-awn text-yellow-400"></i> चारा / दाना स्टॉक जोड़ें
         </h3>
-        <button onclick="closeStockModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeStockModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="addStockItem(event)" class="p-4 space-y-3">
+      <form onsubmit="addStockItem(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editStockRecordId" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">सामान नाम</label><input type="text" id="stockName" required placeholder="उदा. सरसों खली" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मात्रा</label><input type="number" step="0.5" id="stockQty" required placeholder="20" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">सामान नाम</label><input type="text" id="stockName" required placeholder="उदा. सरसों खली" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">मात्रा</label><input type="number" step="0.5" id="stockQty" required placeholder="20" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">इकाई</label><select id="stockUnit" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold"><option value="बोरी (Bags)">बोरी</option><option value="क्विंटल (Quintal)">क्विंटल</option><option value="किलोग्राम (Kg)">Kg</option></select></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">दैनिक खपत</label><input type="number" step="0.1" id="stockDailyUse" required placeholder="1.5" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">इकाई (ड्रॉप-डाउन)</label><select id="stockUnit" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold"><option value="बोरी (Bags)">बोरी (Bags)</option><option value="क्विंटल (Quintal)">क्विंटल (Quintal)</option><option value="किलोग्राम (Kg)">किलोग्राम (Kg)</option></select></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">दैनिक खपत</label><input type="number" step="0.1" id="stockDailyUse" required placeholder="1.5" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeStockModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" id="stockSubmitBtn" class="bg-yellow-900 text-white font-bold py-2 px-6 rounded-xl text-xs shadow">स्टॉक सुरक्षित करें</button>
+        <div class="flex justify-end gap-3 pt-3">
+          <button type="button" onclick="closeStockModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="submit" id="stockSubmitBtn" class="bg-yellow-900 hover:bg-yellow-950 text-white font-extrabold py-2.5 px-8 rounded-xl text-xs sm:text-sm shadow">स्टॉक सुरक्षित करें</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 8. CUSTOMER PAYMENT MODAL -->
-  <div id="customerPaymentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-indigo-600">
-      <div class="bg-indigo-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 8. CUSTOMER PAYMENT MODAL (LARGE SIZE + DROPDOWNS) -->
+  <div id="customerPaymentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-indigo-600 flex flex-col max-h-[96vh]">
+      <div class="bg-indigo-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-hand-holding-dollar"></i> ग्राहक से रुपया जमा दर्ज करें
         </h3>
-        <button onclick="closeCustomerPaymentModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeCustomerPaymentModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="addCustomerPayment(event)" class="p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label><input type="date" id="custPayDate" required class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+      <form onsubmit="addCustomerPayment(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">तारीख</label><input type="date" id="custPayDate" required class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
           <div class="relative">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बकाया ग्राहक (सर्च / चुनें)</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">बकाया ग्राहक (सर्च या ड्रॉप-डाउन)</label>
             <div class="relative">
-              <input type="text" id="custPayName" autocomplete="off" onfocus="showCustomerDropdown2()" oninput="filterCustomerDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-8 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('custPaySuggestions', 'custPayName', filterCustomerDropdown2);" class="absolute right-0 top-0 bottom-0 px-2.5 text-slate-500 hover:text-indigo-700 flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-chevron-down text-xs"></i>
+              <input type="text" id="custPayName" autocomplete="off" onfocus="showCustomerDropdown2()" oninput="filterCustomerDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('custPaySuggestions', 'custPayName', filterCustomerDropdown2);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-indigo-700 flex items-center justify-center cursor-pointer text-base">
+                <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
-            <div id="custPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-indigo-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
+            <div id="custPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-indigo-500 rounded-xl shadow-2xl max-h-56 overflow-y-auto z-50 divide-y"></div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">जमा रकम (₹)</label><input type="number" id="custPayAmount" required placeholder="उदा. 700" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold text-emerald-950" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">जमा रकम (₹)</label><input type="number" id="custPayAmount" required placeholder="उदा. 700" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold text-emerald-950" /></div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">भुगतान माध्यम</label>
-            <select id="custPayMode" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">भुगतान माध्यम (ड्रॉप-डाउन)</label>
+            <select id="custPayMode" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="PhonePe / UPI">PhonePe / UPI</option>
               <option value="नकद (Cash)">नकद (Cash)</option>
-              <option value="बैंक ट्रांसफर (NEFT/IMPS)">बैंक ट्रांसफर</option>
+              <option value="बैंक ट्रांसफर (NEFT/IMPS)">बैंक ट्रांसफर (NEFT/IMPS)</option>
             </select>
           </div>
         </div>
 
-        <div class="p-2.5 bg-slate-50 border rounded-xl">
-          <span class="block text-[11px] font-bold text-indigo-900 uppercase mb-1.5"><i class="fa-solid fa-camera mr-1"></i> रसीद / स्क्रीनशॉट प्रूफ फोटो (वैकल्पिक)</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+        <div class="p-3.5 bg-slate-50 border rounded-2xl">
+          <span class="block text-xs sm:text-sm font-bold text-indigo-900 uppercase mb-2"><i class="fa-solid fa-camera mr-1.5"></i> रसीद / स्क्रीनशॉट प्रूफ फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-camera"></i> <span>कैमरा</span>
               <input type="file" accept="image/*" capture="environment" id="custPayProofCam" onchange="handleDualProofFile(event, 'custPayProofData', 'custPayProofPreview')" class="hidden" />
             </label>
-            <label class="bg-slate-800 hover:bg-slate-900 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+            <label class="bg-slate-800 hover:bg-slate-900 text-indigo-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-images"></i> <span>गैलरी</span>
               <input type="file" accept="image/*" id="custPayProofGal" onchange="handleDualProofFile(event, 'custPayProofData', 'custPayProofPreview')" class="hidden" />
             </label>
             <input type="hidden" id="custPayProofData" value="" />
-            <div id="custPayProofPreview" class="hidden flex items-center gap-2 ml-auto">
-              <img src="" id="custPayProofPreviewImg" class="w-8 h-8 object-cover rounded-lg border border-slate-300" />
-              <button type="button" onclick="clearDualProof('custPayProofData', 'custPayProofPreview', 'custPayProofCam', 'custPayProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            <div id="custPayProofPreview" class="hidden flex items-center gap-2.5 ml-auto">
+              <img src="" id="custPayProofPreviewImg" class="w-10 h-10 object-cover rounded-xl border border-slate-300" />
+              <button type="button" onclick="clearDualProof('custPayProofData', 'custPayProofPreview', 'custPayProofCam', 'custPayProofGal')" class="text-rose-600 text-xs font-bold hover:underline">हटाएं</button>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeCustomerPaymentModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" id="custPaySubmitBtn" class="bg-indigo-900 hover:bg-indigo-950 text-white font-bold py-2 px-5 rounded-xl text-xs shadow">ग्राहक जमा सुरक्षित करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeCustomerPaymentModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="submit" id="custPaySubmitBtn" class="bg-indigo-900 hover:bg-indigo-950 text-white font-extrabold py-2.5 px-8 rounded-xl text-xs sm:text-sm shadow">ग्राहक जमा सुरक्षित करें</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 9. VENDOR PAYMENT MODAL -->
-  <div id="vendorPaymentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border-4 border-rose-600">
-      <div class="bg-rose-950 text-white p-4 flex items-center justify-between border-b">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+  <!-- 9. VENDOR PAYMENT MODAL (LARGE SIZE + DROPDOWNS) -->
+  <div id="vendorPaymentModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-rose-600 flex flex-col max-h-[96vh]">
+      <div class="bg-rose-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
+        <h3 class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
           <i class="fa-solid fa-money-bill-transfer"></i> दुकानदार को उधारी चुकाई दर्ज करें
         </h3>
-        <button onclick="closeVendorPaymentModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closeVendorPaymentModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="addVendorPaymentSettlement(event)" class="p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">तारीख</label><input type="date" id="vendorPayDate" required class="w-full text-xs border-2 rounded-xl p-2.5 font-bold" /></div>
+      <form onsubmit="addVendorPaymentSettlement(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">तारीख</label><input type="date" id="vendorPayDate" required class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
           <div class="relative">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">बकाया दुकानदार (सर्च / चुनें)</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">बकाया दुकानदार (सर्च या ड्रॉप-डाउन)</label>
             <div class="relative">
-              <input type="text" id="vendorPayName" autocomplete="off" onfocus="showVendorDropdown2()" oninput="filterVendorDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-xs border-2 rounded-xl p-2.5 pr-8 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorPaySuggestions', 'vendorPayName', filterVendorDropdown2);" class="absolute right-0 top-0 bottom-0 px-2.5 text-slate-500 hover:text-rose-700 flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-chevron-down text-xs"></i>
+              <input type="text" id="vendorPayName" autocomplete="off" onfocus="showVendorDropdown2()" oninput="filterVendorDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorPaySuggestions', 'vendorPayName', filterVendorDropdown2);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-rose-700 flex items-center justify-center cursor-pointer text-base">
+                <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
-            <div id="vendorPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-rose-500 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y"></div>
+            <div id="vendorPaySuggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border-2 border-rose-500 rounded-xl shadow-2xl max-h-56 overflow-y-auto z-50 divide-y"></div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">चुकाई रकम (₹)</label><input type="number" id="vendorPayAmount" required placeholder="उदा. 1500" class="w-full text-xs border-2 rounded-xl p-2.5 font-bold text-rose-950" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">चुकाई रकम (₹)</label><input type="number" id="vendorPayAmount" required placeholder="उदा. 1500" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold text-rose-950" /></div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">भुगतान माध्यम</label>
-            <select id="vendorPayMode" class="w-full text-xs border-2 rounded-xl p-2.5 bg-white font-bold">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">भुगतान माध्यम (ड्रॉप-डाउन)</label>
+            <select id="vendorPayMode" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 bg-white font-bold">
               <option value="PhonePe / UPI">PhonePe / UPI</option>
               <option value="नकद (Cash)">नकद (Cash)</option>
               <option value="बैंक ट्रांसफर">बैंक ट्रांसफर</option>
             </select>
           </div>
-          <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">विवरण</label><input type="text" id="vendorPayDetail" placeholder="उदा. पुरानी उधारी चुकता की" class="w-full text-xs border-2 rounded-xl p-2.5" /></div>
+          <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">विवरण</label><input type="text" id="vendorPayDetail" placeholder="उदा. पुरानी उधारी चुकता की" class="w-full text-sm sm:text-base border-2 rounded-xl p-3" /></div>
         </div>
 
-        <div class="p-2.5 bg-slate-50 border rounded-xl">
-          <span class="block text-[11px] font-bold text-rose-900 uppercase mb-1.5"><i class="fa-solid fa-camera mr-1"></i> रसीद / पर्ची फोटो (वैकल्पिक)</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+        <div class="p-3.5 bg-slate-50 border rounded-2xl">
+          <span class="block text-xs sm:text-sm font-bold text-rose-900 uppercase mb-2"><i class="fa-solid fa-camera mr-1.5"></i> रसीद / पर्ची फोटो (वैकल्पिक)</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-camera"></i> <span>कैमरा</span>
               <input type="file" accept="image/*" capture="environment" id="vendorPayProofCam" onchange="handleDualProofFile(event, 'vendorPayProofData', 'vendorPayProofPreview')" class="hidden" />
             </label>
-            <label class="bg-slate-800 hover:bg-slate-900 text-rose-300 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1.5 shadow">
+            <label class="bg-slate-800 hover:bg-slate-900 text-rose-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer flex items-center gap-2 shadow">
               <i class="fa-solid fa-images"></i> <span>गैलरी</span>
               <input type="file" accept="image/*" id="vendorPayProofGal" onchange="handleDualProofFile(event, 'vendorPayProofData', 'vendorPayProofPreview')" class="hidden" />
             </label>
             <input type="hidden" id="vendorPayProofData" value="" />
-            <div id="vendorPayProofPreview" class="hidden flex items-center gap-2 ml-auto">
-              <img src="" id="vendorPayProofPreviewImg" class="w-8 h-8 object-cover rounded-lg border border-slate-300" />
-              <button type="button" onclick="clearDualProof('vendorPayProofData', 'vendorPayProofPreview', 'vendorPayProofCam', 'vendorPayProofGal')" class="text-rose-600 text-xs font-bold">हटाएं</button>
+            <div id="vendorPayProofPreview" class="hidden flex items-center gap-2.5 ml-auto">
+              <img src="" id="vendorPayProofPreviewImg" class="w-10 h-10 object-cover rounded-xl border border-slate-300" />
+              <button type="button" onclick="clearDualProof('vendorPayProofData', 'vendorPayProofPreview', 'vendorPayProofCam', 'vendorPayProofGal')" class="text-rose-600 text-xs font-bold hover:underline">हटाएं</button>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeVendorPaymentModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" id="vendorPaySubmitBtn" class="bg-rose-800 hover:bg-rose-900 text-white font-bold py-2 px-5 rounded-xl text-xs shadow">दुकानदार भुगतान सुरक्षित करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeVendorPaymentModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="submit" id="vendorPaySubmitBtn" class="bg-rose-800 hover:bg-rose-900 text-white font-extrabold py-2.5 px-8 rounded-xl text-xs sm:text-sm shadow">दुकानदार भुगतान सुरक्षित करें</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 10. PROMOTE CALF MODAL -->
-  <div id="promoteCalfModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border-4 border-amber-500">
-      <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b">
+  <!-- 10. PROMOTE CALF MODAL (LARGE SIZE) -->
+  <div id="promoteCalfModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden border-4 border-amber-500 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
         <div>
-          <h3 class="font-black text-amber-300 text-sm sm:text-base flex items-center gap-2">
+          <h3 class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
             <i class="fa-solid fa-arrow-up-right-dots"></i> बछड़े को मुख्य दुधारू पशु बनाएं
           </h3>
-          <p class="text-[10px] text-slate-400" id="promoteCalfSubtitle">Calf to Adult Promotion</p>
+          <p class="text-xs text-slate-400" id="promoteCalfSubtitle">Calf to Adult Promotion</p>
         </div>
-        <button onclick="closePromoteCalfModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-xs">✕</button>
+        <button onclick="closePromoteCalfModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="handlePromoteCalfSubmit(event)" class="p-4 space-y-3">
+      <form onsubmit="handlePromoteCalfSubmit(event)" class="p-4 sm:p-6 space-y-4 overflow-y-auto">
         <input type="hidden" id="promoteCalfId" value="" />
         <div>
-          <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">मुख्य पशु वर्ग</label>
-          <select id="promoteNewCategoryType" onchange="adjustPromoteBreedOptions()" class="w-full text-xs font-bold border-2 border-amber-300 bg-amber-50 rounded-xl p-2.5">
+          <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">मुख्य पशु वर्ग (ड्रॉप-डाउन)</label>
+          <select id="promoteNewCategoryType" onchange="adjustPromoteBreedOptions()" class="w-full text-sm sm:text-base font-bold border-2 border-amber-300 bg-amber-50 rounded-xl p-3">
             <option value="भैंस (Buffalo)">भैंस (Buffalo)</option>
             <option value="गाय (Cow)">गाय (Cow)</option>
           </select>
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">पशु टैग संख्या</label>
-            <input type="text" id="promoteNewTag" required class="w-full text-xs font-black border-2 rounded-xl p-2.5" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">पशु टैग संख्या</label>
+            <input type="text" id="promoteNewTag" required class="w-full text-sm sm:text-base font-black border-2 rounded-xl p-3" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">नस्ल</label>
-            <select id="promoteNewBreed" class="w-full text-xs font-semibold border-2 rounded-xl p-2.5 bg-white"></select>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">नस्ल (ड्रॉप-डाउन)</label>
+            <select id="promoteNewBreed" class="w-full text-sm sm:text-base font-semibold border-2 rounded-xl p-3 bg-white"></select>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">दूध स्थिति</label>
-            <select id="promoteNewStatus" class="w-full text-xs font-bold border-2 rounded-xl p-2.5 bg-white">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">दूध स्थिति (ड्रॉप-डाउन)</label>
+            <select id="promoteNewStatus" class="w-full text-sm sm:text-base font-bold border-2 rounded-xl p-3 bg-white">
               <option value="दूध दे रही है">दूध दे रही है (Milking)</option>
               <option value="ड्राई">ड्राई (Dry - खाली)</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-emerald-800 uppercase mb-1">दैनिक दूध (L)</label>
-            <input type="number" step="0.5" id="promoteNewMilk" value="12" class="w-full text-xs font-black border-2 border-emerald-300 bg-emerald-50 rounded-xl p-2.5 text-emerald-950" />
+            <label class="block text-xs sm:text-sm font-bold text-emerald-800 uppercase mb-1.5">दैनिक दूध (L)</label>
+            <input type="number" step="0.5" id="promoteNewMilk" value="12" class="w-full text-sm sm:text-base font-black border-2 border-emerald-300 bg-emerald-50 rounded-xl p-3 text-emerald-950" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">गर्भ स्थिति</label>
-            <select id="promoteNewPregStatus" class="w-full text-xs font-bold border-2 rounded-xl p-2.5 bg-white">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">गर्भ स्थिति (ड्रॉप-डाउन)</label>
+            <select id="promoteNewPregStatus" class="w-full text-sm sm:text-base font-bold border-2 rounded-xl p-3 bg-white">
               <option value="गाभिन">गाभिन (Pregnant)</option>
               <option value="खाली">खाली (Non-Pregnant)</option>
               <option value="सीमन हुआ है">सीमन हुआ है</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">AI / सीमन तारीख</label>
-            <input type="date" id="promoteNewAiDate" class="w-full text-xs border-2 rounded-xl p-2.5" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">AI / सीमन तारीख</label>
+            <input type="date" id="promoteNewAiDate" class="w-full text-sm sm:text-base border-2 rounded-xl p-3" />
           </div>
         </div>
-        <div class="p-2.5 bg-slate-50 border rounded-xl text-[10px] text-slate-600">
+        <div class="p-3 bg-slate-50 border rounded-xl text-xs text-slate-600">
           💡 <span class="font-bold">नोट:</span> इस बछड़े की जन्म तारीख, फोटो और माता का टैग इस नए पशु के लाइफटाइम इतिहास में हमेशा के लिए सुरक्षित रहेगा।
         </div>
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closePromoteCalfModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">रद्द करें</button>
-          <button type="submit" class="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-slate-950 font-black rounded-xl text-xs shadow">मुख्य पशु में अपग्रेड करें</button>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closePromoteCalfModal()" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm">रद्द करें</button>
+          <button type="submit" class="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-slate-950 font-black rounded-xl text-xs sm:text-sm shadow">मुख्य पशु में अपग्रेड करें</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- 11. CHUKTA / SETTLED ARCHIVE MODAL -->
-  <div id="settledKhataModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[90vh]">
-      <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b shrink-0">
+  <div id="settledKhataModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-emerald-600 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b shrink-0">
         <div>
-          <h3 class="font-black text-emerald-400 text-sm sm:text-base flex items-center gap-2">
+          <h3 class="font-black text-emerald-400 text-base sm:text-lg flex items-center gap-2">
             <i class="fa-solid fa-circle-check"></i> चुकता खाते का फोल्डर (Settled Records)
           </h3>
-          <p class="text-[11px] text-slate-400">जिनका हिसाब पूर्ण रूप से शून्य (Clear) हो चुका है</p>
+          <p class="text-xs text-slate-400">जिनका हिसाब पूर्ण रूप से शून्य (Clear) हो चुका है</p>
         </div>
-        <button onclick="closeSettledKhataModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black">✕</button>
+        <button onclick="closeSettledKhataModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3" id="settledKhataListContainer"></div>
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-3" id="settledKhataListContainer"></div>
     </div>
   </div>
 
   <!-- 12. PROOF IMAGE PREVIEW MODAL -->
   <div id="proofImageModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4 no-print">
-    <div class="relative bg-white rounded-3xl p-4 max-w-md w-full shadow-2xl border-4 border-amber-400 text-center">
-      <button onclick="closeProofImageModal()" class="absolute -top-3 -right-3 w-8 h-8 bg-rose-600 text-white rounded-full flex items-center justify-center font-black">✕</button>
-      <h3 class="font-extrabold text-slate-900 text-sm mb-2" id="proofModalTitle">रसीद / भुगतान प्रमाण</h3>
-      <div class="w-full max-h-[70vh] rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center border">
-        <img id="proofModalImg" src="" alt="Payment Proof" class="w-full h-auto object-contain max-h-[65vh]" />
+    <div class="relative bg-white rounded-3xl p-5 max-w-lg w-full shadow-2xl border-4 border-amber-400 text-center">
+      <button onclick="closeProofImageModal()" class="absolute -top-3 -right-3 w-9 h-9 bg-rose-600 text-white rounded-full flex items-center justify-center font-black">✕</button>
+      <h3 class="font-extrabold text-slate-900 text-base mb-3" id="proofModalTitle">रसीद / भुगतान प्रमाण</h3>
+      <div class="w-full max-h-[75vh] rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center border">
+        <img id="proofModalImg" src="" alt="Payment Proof" class="w-full h-auto object-contain max-h-[70vh]" />
       </div>
     </div>
   </div>
 
   <!-- 13. RATION CALCULATOR MODAL -->
-  <div id="rationCalculatorModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden border-4 border-yellow-500 flex flex-col max-h-[92vh]">
-      <div class="bg-gradient-to-r from-yellow-950 via-slate-950 to-amber-950 text-white p-4 flex items-center justify-between border-b border-yellow-600 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-yellow-500 text-slate-950 flex items-center justify-center text-lg font-black shadow"><i class="fa-solid fa-wheat-awn"></i></div>
-          <div><h3 class="font-extrabold text-yellow-300 text-sm sm:text-base">स्मार्ट राशन व चारा कैलकुलेटर</h3><p class="text-[10px] text-yellow-200">वैज्ञानिक दैनिक संतुलित आहार विश्लेषण</p></div>
+  <div id="rationCalculatorModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-yellow-500 flex flex-col max-h-[96vh]">
+      <div class="bg-gradient-to-r from-yellow-950 via-slate-950 to-amber-950 text-white p-4 sm:p-5 flex items-center justify-between border-b border-yellow-600 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-yellow-500 text-slate-950 flex items-center justify-center text-xl font-black shadow"><i class="fa-solid fa-wheat-awn"></i></div>
+          <div><h3 class="font-extrabold text-yellow-300 text-base sm:text-lg">स्मार्ट राशन व चारा कैलकुलेटर</h3><p class="text-xs text-yellow-200">वैज्ञानिक दैनिक संतुलित आहार विश्लेषण</p></div>
         </div>
-        <button onclick="closeRationModal()" class="w-8 h-8 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">✕</button>
+        <button onclick="closeRationModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3.5">
-        <div class="p-3.5 bg-yellow-50/70 border-2 border-yellow-300 rounded-2xl space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="p-4 bg-yellow-50/80 border-2 border-yellow-300 rounded-2xl space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-3">
-              <label class="block text-[11px] font-bold text-yellow-950 uppercase mb-1">पशु चुनें</label>
-              <select id="rationAnimalSelect" onchange="onRationAnimalSelected()" class="w-full text-xs font-bold border-2 border-yellow-400 bg-white rounded-xl p-2.5 text-slate-800">
+              <label class="block text-xs sm:text-sm font-bold text-yellow-950 uppercase mb-1.5">पशु चुनें (ड्रॉप-डाउन)</label>
+              <select id="rationAnimalSelect" onchange="onRationAnimalSelected()" class="w-full text-sm sm:text-base font-bold border-2 border-yellow-400 bg-white rounded-xl p-3 text-slate-800">
                 <option value="">-- मैनुअल गणना या पशु चुनें --</option>
               </select>
             </div>
-            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">पशु वर्ग</label><select id="rationAnimalType" onchange="calcRationDiet()" class="w-full text-xs font-bold border rounded-xl p-2 bg-white"><option value="buffalo">भैंस</option><option value="cow">गाय</option></select></div>
-            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">वजन (kg)</label><input type="number" id="rationAnimalWeight" value="500" oninput="calcRationDiet()" class="w-full text-xs font-black border rounded-xl p-2" /></div>
-            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">दैनिक दूध (L)</label><input type="number" step="0.5" id="rationAnimalMilk" value="14" oninput="calcRationDiet()" class="w-full text-xs font-black border rounded-xl p-2 text-emerald-950" /></div>
+            <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">पशु वर्ग (ड्रॉप-डाउन)</label><select id="rationAnimalType" onchange="calcRationDiet()" class="w-full text-sm sm:text-base font-bold border-2 rounded-xl p-3 bg-white"><option value="buffalo">भैंस</option><option value="cow">गाय</option></select></div>
+            <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">वजन (kg)</label><input type="number" id="rationAnimalWeight" value="500" oninput="calcRationDiet()" class="w-full text-sm sm:text-base font-black border-2 rounded-xl p-3" /></div>
+            <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">दैनिक दूध (L)</label><input type="number" step="0.5" id="rationAnimalMilk" value="14" oninput="calcRationDiet()" class="w-full text-sm sm:text-base font-black border-2 rounded-xl p-3 text-emerald-950" /></div>
           </div>
         </div>
         <div class="p-4 bg-slate-900 text-white rounded-2xl border-2 border-yellow-400 space-y-3 shadow-md">
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 bg-slate-800 rounded-xl border border-slate-700"><span class="text-[10px] text-slate-400 font-bold block">1. सूखा भूसा</span><div class="text-base font-black text-amber-300 mt-0.5" id="rationDryFodder">5.0 kg</div></div>
-            <div class="p-2.5 bg-slate-800 rounded-xl border border-slate-700"><span class="text-[10px] text-slate-400 font-bold block">2. हरा चारा</span><div class="text-base font-black text-emerald-400 mt-0.5" id="rationGreenFodder">22.0 kg</div></div>
-            <div class="p-2.5 bg-slate-800 rounded-xl border border-slate-700 col-span-2">
-              <span class="text-[10px] text-slate-400 font-bold block">3. संतुलित दाना / खली</span>
-              <div class="text-lg font-black text-yellow-300 mt-0.5" id="rationConcentrate">8.5 kg / दिन</div>
-              <span class="text-[10px] text-slate-300 mt-1 block" id="rationShiftSplit">सुबह: 4.25 kg • शाम: 4.25 kg</span>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700"><span class="text-xs text-slate-400 font-bold block">1. सूखा भूसा</span><div class="text-lg font-black text-amber-300 mt-1" id="rationDryFodder">5.0 kg</div></div>
+            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700"><span class="text-xs text-slate-400 font-bold block">2. हरा चारा</span><div class="text-lg font-black text-emerald-400 mt-1" id="rationGreenFodder">22.0 kg</div></div>
+            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700 col-span-2">
+              <span class="text-xs text-slate-400 font-bold block">3. संतुलित दाना / खली</span>
+              <div class="text-xl font-black text-yellow-300 mt-1" id="rationConcentrate">8.5 kg / दिन</div>
+              <span class="text-xs text-slate-300 mt-1 block" id="rationShiftSplit">सुबह: 4.25 kg • शाम: 4.25 kg</span>
             </div>
           </div>
-          <div class="pt-2 border-t border-slate-700 flex justify-between items-center text-xs">
-            <div><span class="text-[10px] text-slate-400 uppercase block font-bold">दैनिक फीड लागत</span><span class="text-base font-black text-rose-400" id="rationDailyFeedCost">₹ 280 / दिन</span></div>
-            <div class="text-right"><span class="text-[10px] text-slate-400 uppercase block font-bold">दूध शुद्ध बचत</span><span class="text-base font-black text-emerald-400" id="rationDailyNetMargin">₹ 630 / दिन</span></div>
+          <div class="pt-2 border-t border-slate-700 flex justify-between items-center text-sm">
+            <div><span class="text-xs text-slate-400 uppercase block font-bold">दैनिक फीड लागत</span><span class="text-lg font-black text-rose-400" id="rationDailyFeedCost">₹ 280 / दिन</span></div>
+            <div class="text-right"><span class="text-xs text-slate-400 uppercase block font-bold">दूध शुद्ध बचत</span><span class="text-lg font-black text-emerald-400" id="rationDailyNetMargin">₹ 630 / दिन</span></div>
           </div>
         </div>
-        <button onclick="closeRationModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs">बंद करें</button>
+        <button onclick="closeRationModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm">बंद करें</button>
       </div>
     </div>
   </div>
 
   <!-- 14. UNIVERSAL DETAIL MODAL -->
-  <div id="universalDetailModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden border-4 border-slate-800 flex flex-col max-h-[90vh]">
-      <div class="bg-slate-900 text-white p-4 flex items-center justify-between border-b shrink-0">
-        <div><h3 class="font-black text-amber-300" id="universalModalTitle">विवरण</h3><p class="text-[11px] text-slate-400" id="universalModalSub">प्रजापति डेयरी फॉर्म</p></div>
-        <button onclick="closeUniversalModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-sm">✕</button>
+  <div id="universalDetailModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-slate-800 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-900 text-white p-4 sm:p-5 flex items-center justify-between border-b shrink-0">
+        <div><h3 class="font-black text-amber-300 text-base sm:text-lg" id="universalModalTitle">विवरण</h3><p class="text-xs text-slate-400" id="universalModalSub">प्रजापति डेयरी फॉर्म</p></div>
+        <button onclick="closeUniversalModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div id="universalModalContent" class="p-4 overflow-y-auto space-y-3"></div>
+      <div id="universalModalContent" class="p-4 sm:p-6 overflow-y-auto space-y-4"></div>
     </div>
   </div>
 
   <!-- 15. SOLD ANIMALS MODAL -->
-  <div id="soldAnimalsFolderModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden border-4 border-amber-500 flex flex-col max-h-[90vh]">
-      <div class="bg-slate-950 text-white p-4 flex items-center justify-between border-b shrink-0">
-        <h3 class="font-black text-amber-300 text-sm sm:text-base">बेचे गए पशुओं का संपूर्ण रिकॉर्ड</h3>
-        <button onclick="closeSoldAnimalsFolderModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black">✕</button>
+  <div id="soldAnimalsFolderModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-amber-500 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b shrink-0">
+        <h3 class="font-black text-amber-300 text-base sm:text-lg">बेचे गए पशुओं का संपूर्ण रिकॉर्ड</h3>
+        <button onclick="closeSoldAnimalsFolderModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3" id="soldAnimalsListContainer"></div>
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-3" id="soldAnimalsListContainer"></div>
     </div>
   </div>
 
   <!-- 16. VET DOCTOR DIRECTORY MODAL -->
-  <div id="vetDoctorModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-4 border-rose-500 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-black text-slate-900 text-sm sm:text-base"><i class="fa-solid fa-user-doctor text-rose-600"></i> पशु डॉक्टर संपर्क डायरेक्टरी</h3>
-        <button onclick="closeVetDoctorModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black">✕</button>
+  <div id="vetDoctorModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl border-4 border-rose-500 space-y-4 max-h-[96vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-black text-slate-900 text-base"><i class="fa-solid fa-user-doctor text-rose-600"></i> पशु डॉक्टर संपर्क डायरेक्टरी</h3>
+        <button onclick="closeVetDoctorModal()" class="w-9 h-9 rounded-full bg-rose-600 text-white font-black">✕</button>
       </div>
-      <div id="vetDoctorList" class="space-y-2"></div>
+      <div id="vetDoctorList" class="space-y-2.5"></div>
       <div class="pt-2 border-t">
-        <button type="button" onclick="toggleVetAddForm()" id="vetToggleAddBtn" class="w-full bg-rose-50 text-rose-800 font-extrabold py-2 px-4 rounded-xl text-xs border border-rose-300">+ नया डॉक्टर जोड़ें</button>
+        <button type="button" onclick="toggleVetAddForm()" id="vetToggleAddBtn" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-800 font-extrabold py-2.5 px-4 rounded-xl text-sm border border-rose-300">+ नया डॉक्टर जोड़ें</button>
       </div>
-      <div id="vetAdminAddForm" class="hidden p-3 bg-rose-50 rounded-xl space-y-2">
-        <form onsubmit="saveVetDoctor(event)" class="space-y-2">
-          <input type="text" id="vetDocName" required placeholder="डॉक्टर का नाम" class="w-full text-xs border rounded-xl p-2 bg-white" />
-          <input type="tel" id="vetDocPhone" required placeholder="मोबाइल नंबर" class="w-full text-xs border rounded-xl p-2 bg-white" />
-          <input type="text" id="vetDocClinic" placeholder="अस्पताल / पता" class="w-full text-xs border rounded-xl p-2 bg-white" />
+      <div id="vetAdminAddForm" class="hidden p-3.5 bg-rose-50 rounded-2xl space-y-3">
+        <form onsubmit="saveVetDoctor(event)" class="space-y-3">
+          <input type="text" id="vetDocName" required placeholder="डॉक्टर का नाम" class="w-full text-sm border rounded-xl p-3 bg-white" />
+          <input type="tel" id="vetDocPhone" required placeholder="मोबाइल नंबर" class="w-full text-sm border rounded-xl p-3 bg-white" />
+          <input type="text" id="vetDocClinic" placeholder="अस्पताल / पता" class="w-full text-sm border rounded-xl p-3 bg-white" />
           <div class="flex gap-2">
-            <button type="button" onclick="toggleVetAddForm()" class="w-1/3 bg-slate-200 text-slate-700 font-bold text-xs py-2 rounded-xl">रद्द</button>
-            <button type="submit" class="w-2/3 bg-rose-700 text-white text-xs font-bold py-2 rounded-xl">सुरक्षित करें</button>
+            <button type="button" onclick="toggleVetAddForm()" class="w-1/3 bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl">रद्द</button>
+            <button type="submit" class="w-2/3 bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl">सुरक्षित करें</button>
           </div>
         </form>
       </div>
@@ -1248,76 +1238,85 @@
   </div>
 
   <!-- 17. PAYMENT SETTINGS MODAL -->
-  <div id="paymentSettingsModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-4 border-sky-500 space-y-3">
-      <div class="flex justify-between items-center border-b pb-2"><h3 class="font-black text-slate-900 text-base">बैंक व UPI सेटिंग्स</h3><button onclick="closePaymentSettingsModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black">✕</button></div>
-      <form onsubmit="savePaymentSettings(event)" class="space-y-2">
-        <div><label class="block text-[10px] font-bold text-slate-700 uppercase">बैंक का नाम</label><input type="text" id="settingBankName" class="w-full border rounded-xl p-2 text-xs font-bold" /></div>
-        <div><label class="block text-[10px] font-bold text-slate-700 uppercase">UPI ID</label><input type="text" id="settingUpiId" class="w-full border rounded-xl p-2 text-xs font-bold" /></div>
-        <div><label class="block text-[10px] font-bold text-slate-700 uppercase">PhonePe / GPay नंबर</label><input type="tel" id="settingUpiPhone" class="w-full border rounded-xl p-2 text-xs font-bold" /></div>
-        <div><label class="block text-[10px] font-bold text-slate-700 uppercase">खाता संख्या</label><input type="text" id="settingBankAcc" class="w-full border rounded-xl p-2 text-xs" /></div>
-        <div><label class="block text-[10px] font-bold text-slate-700 uppercase">IFSC कोड</label><input type="text" id="settingBankIfsc" class="w-full border rounded-xl p-2 text-xs uppercase" /></div>
-        <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2 rounded-xl text-xs">सेटिंग्स सेव करें</button>
+  <div id="paymentSettingsModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl border-4 border-sky-500 space-y-4 max-h-[96vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-black text-slate-900 text-base">बैंक व UPI सेटिंग्स</h3>
+        <button onclick="closePaymentSettingsModal()" class="w-9 h-9 rounded-full bg-rose-600 text-white font-black">✕</button>
+      </div>
+      <form onsubmit="savePaymentSettings(event)" class="space-y-3">
+        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">बैंक का नाम</label><input type="text" id="settingBankName" class="w-full border-2 rounded-xl p-2.5 text-sm font-bold" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">UPI ID</label><input type="text" id="settingUpiId" class="w-full border-2 rounded-xl p-2.5 text-sm font-bold" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">PhonePe / GPay नंबर</label><input type="tel" id="settingUpiPhone" class="w-full border-2 rounded-xl p-2.5 text-sm font-bold" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">खाता संख्या</label><input type="text" id="settingBankAcc" class="w-full border-2 rounded-xl p-2.5 text-sm" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">IFSC कोड</label><input type="text" id="settingBankIfsc" class="w-full border-2 rounded-xl p-2.5 text-sm uppercase" /></div>
+        <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-3 rounded-xl text-sm">सेटिंग्स सेव करें</button>
       </form>
     </div>
   </div>
 
   <!-- 18. SUMMARY MODAL -->
-  <div id="summaryModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden border-2 border-emerald-500">
-      <div class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-900 text-white p-4 flex items-center justify-between border-b border-emerald-700">
-        <h3 class="font-extrabold text-amber-300 text-sm sm:text-base">हाई-टेक कुल हिसाब व विश्लेषण</h3>
-        <button onclick="closeSummaryModal()" class="w-8 h-8 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">✕</button>
+  <div id="summaryModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-2 border-emerald-500">
+      <div class="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-900 text-white p-4 sm:p-5 flex items-center justify-between border-b border-emerald-700">
+        <h3 class="font-extrabold text-amber-300 text-base">हाई-टेक कुल हिसाब व विश्लेषण</h3>
+        <button onclick="closeSummaryModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
       </div>
-      <div class="p-4 space-y-3.5 max-h-[85vh] overflow-y-auto">
-        <div class="p-3 bg-gradient-to-r from-amber-50 to-emerald-50 rounded-2xl border-2 border-emerald-400 grid grid-cols-2 gap-2 text-center">
-          <div><span class="text-[10px] text-slate-600 font-bold block uppercase">1L उत्पादन लागत</span><span class="text-xl font-black text-rose-700 mt-0.5 block" id="dispCostPerLiter">₹0 / L</span></div>
-          <div><span class="text-[10px] text-slate-600 font-bold block uppercase">1L शुद्ध मुनाफा</span><span class="text-xl font-black text-emerald-800 mt-0.5 block" id="dispProfitPerLiter">₹0 / L</span></div>
+      <div class="p-4 sm:p-6 space-y-4 max-h-[88vh] overflow-y-auto">
+        <div class="p-4 bg-gradient-to-r from-amber-50 to-emerald-50 rounded-2xl border-2 border-emerald-400 grid grid-cols-2 gap-3 text-center">
+          <div><span class="text-xs text-slate-600 font-bold block uppercase">1L उत्पादन लागत</span><span class="text-xl sm:text-2xl font-black text-rose-700 mt-1 block" id="dispCostPerLiter">₹0 / L</span></div>
+          <div><span class="text-xs text-slate-600 font-bold block uppercase">1L शुद्ध मुनाफा</span><span class="text-xl sm:text-2xl font-black text-emerald-800 mt-1 block" id="dispProfitPerLiter">₹0 / L</span></div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"><span class="text-[9px] font-bold text-emerald-900 uppercase block">कुल बिक्री दूध</span><div class="text-lg font-black text-emerald-950 mt-1" id="modalMilkQty">0 L</div></div>
-          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200"><span class="text-[9px] font-bold text-slate-700 uppercase block">उत्पाद आमदनी</span><div class="text-lg font-black text-slate-950 mt-1" id="modalMilkRev">₹0</div></div>
-          <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-200"><span class="text-[9px] font-bold text-purple-900 uppercase block">कुल खर्च</span><div class="text-lg font-black text-purple-950 mt-1" id="modalExpenses">₹0</div></div>
-          <div class="bg-blue-50 p-2.5 rounded-xl border border-blue-200"><span class="text-[9px] font-bold text-blue-900 uppercase block">शुद्ध बचत</span><div class="text-lg font-black text-blue-950 mt-1" id="modalNetProfit">₹0</div></div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200"><span class="text-[10px] font-bold text-emerald-900 uppercase block">कुल बिक्री दूध</span><div class="text-lg font-black text-emerald-950 mt-1" id="modalMilkQty">0 L</div></div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><span class="text-[10px] font-bold text-slate-700 uppercase block">उत्पाद आमदनी</span><div class="text-lg font-black text-slate-950 mt-1" id="modalMilkRev">₹0</div></div>
+          <div class="bg-purple-50 p-3 rounded-xl border border-purple-200"><span class="text-[10px] font-bold text-purple-900 uppercase block">कुल खर्च</span><div class="text-lg font-black text-purple-950 mt-1" id="modalExpenses">₹0</div></div>
+          <div class="bg-blue-50 p-3 rounded-xl border border-blue-200"><span class="text-[10px] font-bold text-blue-900 uppercase block">शुद्ध बचत</span><div class="text-lg font-black text-blue-950 mt-1" id="modalNetProfit">₹0</div></div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 19. SETUP COST MODAL -->
-  <div id="setupCostModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden border-4 border-amber-400 flex flex-col max-h-[90vh]">
-      <div class="bg-slate-900 text-white p-4 flex items-center justify-between border-b shrink-0"><h3 class="font-extrabold text-amber-300 text-sm">फार्म स्थापना व लागत रिकवरी</h3><button onclick="closeSetupCostModal()" class="w-8 h-8 rounded-full bg-rose-600 text-white font-black text-sm">✕</button></div>
-      <div class="p-4 overflow-y-auto space-y-3.5">
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-slate-900 text-white p-3 rounded-2xl"><span class="text-[10px] text-slate-400 font-bold uppercase block">कुल स्थापना लागत</span><div class="text-xl font-black text-amber-300 mt-0.5" id="dispTotalSetupCost">₹0</div></div>
-          <div class="bg-emerald-950 text-white p-3 rounded-2xl"><span class="text-[10px] text-emerald-300 font-bold uppercase block">कुल शुद्ध बचत (रिकवर)</span><div class="text-xl font-black text-emerald-300 mt-0.5" id="dispNetRecovered">₹0</div></div>
+  <div id="setupCostModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-4 border-amber-400 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-900 text-white p-4 sm:p-5 flex items-center justify-between border-b shrink-0">
+        <h3 class="font-extrabold text-amber-300 text-base">फार्म स्थापना व लागत रिकवरी</h3>
+        <button onclick="closeSetupCostModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-900 text-white p-3.5 rounded-2xl"><span class="text-xs text-slate-400 font-bold uppercase block">कुल स्थापना लागत</span><div class="text-xl sm:text-2xl font-black text-amber-300 mt-1" id="dispTotalSetupCost">₹0</div></div>
+          <div class="bg-emerald-950 text-white p-3.5 rounded-2xl"><span class="text-xs text-emerald-300 font-bold uppercase block">कुल शुद्ध बचत (रिकवर)</span><div class="text-xl sm:text-2xl font-black text-emerald-300 mt-1" id="dispNetRecovered">₹0</div></div>
         </div>
-        <div class="p-3 bg-amber-50 rounded-2xl border space-y-1">
-          <div class="flex justify-between items-center"><span class="text-xs font-bold text-amber-950">शेष बची लागत:</span><span class="text-lg font-black text-rose-700" id="dispRemainingCost">₹0</span></div>
-          <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden"><div id="recoveryProgressBar" class="bg-emerald-600 h-full transition-all duration-500" style="width: 0%"></div></div>
-          <span class="text-[10px] font-bold text-slate-500 block text-right" id="recoveryPercentText">0.0% कवर</span>
+        <div class="p-3.5 bg-amber-50 rounded-2xl border space-y-1.5">
+          <div class="flex justify-between items-center"><span class="text-xs sm:text-sm font-bold text-amber-950">शेष बची लागत:</span><span class="text-lg sm:text-xl font-black text-rose-700" id="dispRemainingCost">₹0</span></div>
+          <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden"><div id="recoveryProgressBar" class="bg-emerald-600 h-full transition-all duration-500" style="width: 0%"></div></div>
+          <span class="text-xs font-bold text-slate-500 block text-right" id="recoveryPercentText">0.0% कवर</span>
         </div>
-        <div id="setupCostAdminForm" class="hidden bg-slate-50 p-3 rounded-2xl border">
-          <form onsubmit="addSetupCostItem(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" id="setupItemName" required placeholder="सामान का नाम" class="text-xs border rounded-xl p-2 bg-white" />
-            <input type="number" id="setupItemAmount" required placeholder="रकम (₹)" class="text-xs border rounded-xl p-2 bg-white font-bold" />
-            <button type="submit" class="bg-emerald-800 text-white font-bold text-xs py-2 rounded-xl">+ लागत जोड़ें</button>
+        <div id="setupCostAdminForm" class="hidden bg-slate-50 p-3.5 rounded-2xl border">
+          <form onsubmit="addSetupCostItem(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="setupItemName" required placeholder="सामान का नाम" class="text-sm border-2 rounded-xl p-2.5 bg-white" />
+            <input type="number" id="setupItemAmount" required placeholder="रकम (₹)" class="text-sm border-2 rounded-xl p-2.5 bg-white font-bold" />
+            <button type="submit" class="bg-emerald-800 text-white font-bold text-sm py-2.5 rounded-xl">+ लागत जोड़ें</button>
           </form>
         </div>
-        <div id="setupCostListContainer" class="space-y-1 max-h-48 overflow-y-auto"></div>
+        <div id="setupCostListContainer" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
       </div>
     </div>
   </div>
 
   <!-- 20. CHANGE PASSWORD MODAL -->
   <div id="changePassModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl p-5 max-w-xs w-full shadow-2xl border-4 border-amber-400">
-      <div class="flex justify-between items-center mb-3"><h3 class="font-bold text-slate-900 text-sm">पासवर्ड बदलें</h3><button onclick="closeChangePasswordModal()" class="w-7 h-7 bg-rose-600 text-white rounded-full font-black text-xs">✕</button></div>
-      <form onsubmit="handlePasswordChangeSubmit(event)" class="space-y-2.5">
-        <input type="password" id="oldPassInput" required placeholder="वर्तमान पिन" class="w-full text-xs border rounded-xl p-2.5" />
-        <input type="password" id="newPassInput" required placeholder="नया पिन" class="w-full text-xs border rounded-xl p-2.5 font-bold" />
-        <button type="submit" class="w-full bg-slate-900 text-amber-300 font-extrabold py-2.5 rounded-xl text-xs">सेव करें</button>
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-4 border-amber-400">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-slate-900 text-base">पासवर्ड बदलें</h3>
+        <button onclick="closeChangePasswordModal()" class="w-8 h-8 bg-rose-600 text-white rounded-full font-black text-sm">✕</button>
+      </div>
+      <form onsubmit="handlePasswordChangeSubmit(event)" class="space-y-3">
+        <input type="password" id="oldPassInput" required placeholder="वर्तमान पिन" class="w-full text-sm border-2 rounded-xl p-3" />
+        <input type="password" id="newPassInput" required placeholder="नया पिन" class="w-full text-sm border-2 rounded-xl p-3 font-bold" />
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold py-3 rounded-xl text-sm">सेव करें</button>
       </form>
     </div>
   </div>
@@ -1364,7 +1363,6 @@
       bankIfsc: ''
     };
 
-    // --- IN-BUILT CLIENT-SIDE TRANSLATOR (NO GOOGLE TRANSLATE NEEDED) ---
     let currentLang = localStorage.getItem('prajapati_current_lang') || 'hi';
 
     const translations = {
@@ -1513,7 +1511,6 @@
     document.getElementById('calfBirthDate').value = today;
     document.getElementById('saleAnimalDate').value = today;
 
-    // 3-Hour Smart Snooze Mechanism for Alerts
     const SNOOZE_MS = 3 * 60 * 60 * 1000;
 
     function isAlertSnoozed(alertKey) {
@@ -1558,7 +1555,6 @@
       return `${d.toLocaleDateString('en-GB')}, ${d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}`;
     }
 
-    // Modal Opening Helpers
     function openMilkModal() {
       if (!isAdmin) { alert("केवल एडमिन ही बिक्री दर्ज कर सकते हैं!"); return; }
       cancelMilkEdit();
@@ -1619,7 +1615,6 @@
     }
     function closeVendorPaymentModal() { document.getElementById('vendorPaymentModal').classList.add('hidden'); }
 
-    // WhatsApp Receipt Dispatcher for Milk/Product Sale
     function sendSaleReceiptWhatsApp(entry) {
       const bankDetails = paymentSettings.upiId ? `\n💳 UPI: ${paymentSettings.upiId}\n📱 PhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
       const msg = `*🥛 प्रजापति डेयरी फॉर्म - बिल रसीद 🧾*\n` +
@@ -1637,7 +1632,6 @@
       sendWhatsAppText(entry.customerPhone, msg);
     }
 
-    // WhatsApp Receipt for Khata Customer
     function sendKhataBalanceReceipt(custName, balance, phone, lastDate) {
       const bankDetails = paymentSettings.upiId ? `\n\n💳 *ऑनलाइन भुगतान हेतु:*\nUPI: ${paymentSettings.upiId}\nPhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
       const msg = `*🥛 प्रजापति डेयरी फॉर्म - उधारी खाता विवरण 📜*\n` +
@@ -1651,7 +1645,6 @@
       sendWhatsAppText(phone, msg);
     }
 
-    // Admin WhatsApp Daily Summary Report
     function sendDailyWhatsAppReportToAdmin() {
       const targetDate = document.getElementById('milkDate')?.value || today;
 
@@ -1712,7 +1705,7 @@
         const isDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
         const isPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
         if (isDue) vendMap[k] = (vendMap[k] || 0) + (parseFloat(e.amount) || 0);
-        if (isPaid) vendMap[k] = (vendMap[k] || 0) - (parseFloat(e.amount) || 0);
+        if (isPaid) vendMap[v] = (vendMap[k] || 0) - (parseFloat(e.amount) || 0);
       });
       Object.keys(vendMap).forEach(k => { if (vendMap[k] > 0) totalShopDue += vendMap[k]; });
 
@@ -1737,7 +1730,6 @@
       sendWhatsAppText(adminPhone, msg);
     }
 
-    // Photo Compression and Dual Proof Upload Helper
     function readFileAsCompressedBase64(file, callback) {
       if (!file) { callback(null); return; }
       const reader = new FileReader();
@@ -1852,7 +1844,7 @@
       const box = document.getElementById('vendorSuggestions');
       if (!box || !labourProfiles || labourProfiles.length === 0) return;
       box.innerHTML = labourProfiles.map(l => `
-        <div onclick="selectVendorName('${l.name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
+        <div onclick="selectVendorName('${l.name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
           <i class="fa-solid fa-user-gear text-cyan-600 mr-2"></i> ${l.name} (मजदूर)
         </div>
       `).join('');
@@ -1939,7 +1931,7 @@
       const filtered = getUniqueVendors().filter(n => cleanKey(n).includes(cleanKey(val)));
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
-        <div onclick="selectVendorName('${name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
+        <div onclick="selectVendorName('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
           <i class="fa-solid fa-shop text-purple-600 mr-2"></i> ${name}
         </div>
       `).join('');
@@ -1956,7 +1948,7 @@
       const filtered = getDueVendors().filter(n => cleanKey(n).includes(cleanKey(val)));
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
-        <div onclick="selectVendorName2('${name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-rose-100 cursor-pointer">
+        <div onclick="selectVendorName2('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-rose-100 cursor-pointer">
           <i class="fa-solid fa-shop text-rose-600 mr-2"></i> ${name}
         </div>
       `).join('');
@@ -1973,7 +1965,7 @@
       const filtered = getUniqueCustomers().filter(n => cleanKey(n).includes(cleanKey(val)));
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
-        <div onclick="selectCustomerName('${name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-emerald-100 cursor-pointer">
+        <div onclick="selectCustomerName('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-emerald-100 cursor-pointer">
           <i class="fa-solid fa-user text-emerald-600 mr-2"></i> ${name}
         </div>
       `).join('');
@@ -1990,7 +1982,7 @@
       const filtered = getDueCustomers().filter(n => cleanKey(n).includes(cleanKey(val)));
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
-        <div onclick="selectCustomerName2('${name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-indigo-100 cursor-pointer">
+        <div onclick="selectCustomerName2('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-indigo-100 cursor-pointer">
           <i class="fa-solid fa-user text-indigo-600 mr-2"></i> ${name}
         </div>
       `).join('');
@@ -2007,7 +1999,7 @@
       const filtered = getUniqueBuyers().filter(n => cleanKey(n).includes(cleanKey(val)));
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
-        <div onclick="selectBuyerName('${name.replace(/'/g, "\\'")}')" class="p-2.5 text-xs font-bold text-slate-800 hover:bg-emerald-100 cursor-pointer">
+        <div onclick="selectBuyerName('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-emerald-100 cursor-pointer">
           <i class="fa-solid fa-user-tag text-emerald-600 mr-2"></i> ${name}
         </div>
       `).join('');
@@ -2099,9 +2091,7 @@
     function openChangePasswordModal() { document.getElementById('sideMenuDropdown').classList.add('hidden'); document.getElementById('changePassModal').classList.remove('hidden'); }
     function closeChangePasswordModal() { document.getElementById('changePassModal').classList.add('hidden'); }
 
-    // ==================== EDIT & DELETE HANDLERS ====================
-
-    // 1. MILK SALE EDIT & DELETE
+    // EDIT & DELETE ACTIONS
     function editMilkEntry(id) {
       if (!isAdmin) { alert("केवल एडमिन ही बदलाव कर सकते हैं!"); return; }
       const item = milkData.find(x => x.id === id);
@@ -2170,7 +2160,6 @@
       }
     }
 
-    // 2. EXPENSE EDIT & DELETE
     function editExpenseEntry(id) {
       if (!isAdmin) { alert("केवल एडमिन!"); return; }
       const item = expenseData.find(x => x.id === id);
@@ -2232,7 +2221,6 @@
       }
     }
 
-    // 3. LABOUR EDIT & DELETE
     function editLabourProfile(id) {
       if (!isAdmin) { alert("केवल एडमिन!"); return; }
       const item = labourProfiles.find(x => x.id === id);
@@ -2266,7 +2254,6 @@
       }
     }
 
-    // 4. CATTLE EDIT & DELETE
     function editCattleProfile(id) {
       if (!isAdmin) { alert("केवल एडमिन!"); return; }
       const c = cattleData.find(x => x.id === id);
@@ -2321,7 +2308,6 @@
       }
     }
 
-    // 5. STOCK EDIT & DELETE
     function editStockItem(id) {
       if (!isAdmin) { alert("केवल एडमिन!"); return; }
       const item = stockData.find(x => x.id === id);
@@ -2353,7 +2339,6 @@
       }
     }
 
-    // CALF TO COW / BUFFALO PROMOTION SYSTEM
     function openPromoteCalfModal(calfId) {
       if (!isAdmin) { alert("केवल एडमिन ही बछड़ा अपग्रेड कर सकते हैं!"); return; }
       const calf = calfData.find(c => c.id === calfId);
@@ -2425,7 +2410,6 @@
       });
     }
 
-    // Settled Khata (Archive of Clear Balance Customers & Vendors)
     function openSettledKhataModal() {
       renderSettledKhata();
       document.getElementById('settledKhataModal').classList.remove('hidden');
@@ -2485,20 +2469,20 @@
       }
 
       if (settledCustKeys.length > 0) {
-        container.innerHTML += `<h4 class="text-xs font-black text-emerald-900 uppercase bg-emerald-100 p-2 rounded-xl mb-2">👤 चुकता ग्राहक खाते (${settledCustKeys.length})</h4>`;
+        container.innerHTML += `<h4 class="text-xs font-black text-emerald-900 uppercase bg-emerald-100 p-2.5 rounded-xl mb-2">👤 चुकता ग्राहक खाते (${settledCustKeys.length})</h4>`;
         settledCustKeys.forEach(k => {
           const rec = custLastRecord[k] || {};
-          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origCustName[k]} - अंतिम चुकता प्रमाण')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[10px] font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम रसीद फोटो</button>` : '';
+          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origCustName[k]} - अंतिम चुकता प्रमाण')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम रसीद फोटो</button>` : '';
           container.innerHTML += `
-            <div class="p-3 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs">
+            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm">
               <div>
                 <h5 class="font-extrabold text-slate-900">${origCustName[k]}</h5>
-                <p class="text-[10px] text-slate-500 font-semibold">अंतिम लेन-देन: ${formatDateTime(rec.timestamp, rec.date)}</p>
+                <p class="text-xs text-slate-500 font-semibold">अंतिम लेन-देन: ${formatDateTime(rec.timestamp, rec.date)}</p>
                 ${photoBtn}
               </div>
               <div class="text-right">
-                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> हिसाब चुकता</span>
-                <p class="text-[9px] text-slate-400 mt-1">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} | जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
+                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> हिसाब चुकता</span>
+                <p class="text-[10px] text-slate-400 mt-1">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} | जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
               </div>
             </div>
           `;
@@ -2506,20 +2490,20 @@
       }
 
       if (settledVendKeys.length > 0) {
-        container.innerHTML += `<h4 class="text-xs font-black text-rose-900 uppercase bg-rose-100 p-2 rounded-xl mt-4 mb-2">🏪 चुकता दुकानदार / सप्लायर खाते (${settledVendKeys.length})</h4>`;
+        container.innerHTML += `<h4 class="text-xs font-black text-rose-900 uppercase bg-rose-100 p-2.5 rounded-xl mt-4 mb-2">🏪 चुकता दुकानदार / सप्लायर खाते (${settledVendKeys.length})</h4>`;
         settledVendKeys.forEach(k => {
           const rec = vendLastRecord[k] || {};
-          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origVendName[k]} - अंतिम पर्ची')" class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-[10px] font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम पर्ची फोटो</button>` : '';
+          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origVendName[k]} - अंतिम पर्ची')" class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम पर्ची फोटो</button>` : '';
           container.innerHTML += `
-            <div class="p-3 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs">
+            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm">
               <div>
                 <h5 class="font-extrabold text-slate-900">${origVendName[k]}</h5>
-                <p class="text-[10px] text-slate-500 font-semibold">अंतिम भुगतान: ${formatDateTime(rec.timestamp, rec.date)}</p>
+                <p class="text-xs text-slate-500 font-semibold">अंतिम भुगतान: ${formatDateTime(rec.timestamp, rec.date)}</p>
                 ${photoBtn}
               </div>
               <div class="text-right">
-                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> पूर्ण चुकता</span>
-                <p class="text-[9px] text-slate-400 mt-1">उधारी: ₹${vendorMap[k].totalDue.toFixed(0)} | दिया: ₹${vendorMap[k].totalPaid.toFixed(0)}</p>
+                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> पूर्ण चुकता</span>
+                <p class="text-[10px] text-slate-400 mt-1">उधारी: ₹${vendorMap[k].totalDue.toFixed(0)} | दिया: ₹${vendorMap[k].totalPaid.toFixed(0)}</p>
               </div>
             </div>
           `;
@@ -2527,7 +2511,6 @@
       }
     }
 
-    // Individual Animal Life History Popup & PDF Generator
     function openAnimalLifeHistory(animalId, isCalf = false) {
       const animal = isCalf ? calfData.find(c => c.id === animalId) : cattleData.find(c => c.id === animalId);
       if (!animal) return;
@@ -2540,37 +2523,37 @@
       const soldRecord = soldArchiveData.find(s => s.tag === tag);
 
       const photoHtml = animal.photo 
-        ? `<div class="w-full h-44 rounded-2xl overflow-hidden bg-slate-950/5 border mb-3 flex items-center justify-center">
+        ? `<div class="w-full h-48 rounded-2xl overflow-hidden bg-slate-950/5 border mb-3 flex items-center justify-center">
              <img src="${animal.photo}" class="w-full h-full object-contain" />
            </div>`
         : '';
 
       const lifeHtml = `
-        <div class="space-y-3.5 text-xs">
+        <div class="space-y-4 text-xs sm:text-sm">
           ${photoHtml}
-          <div class="grid grid-cols-2 gap-2 text-slate-700">
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>पशु वर्ग:</b> ${type}</div>
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>नस्ल / लिंग:</b> ${animal.breed || animal.gender || '-'}</div>
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>दूध स्थिति:</b> ${animal.status || 'दूध नहीं'}</div>
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>दैनिक दूध क्षमता:</b> ${animal.milk || 0} L</div>
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>गर्भ स्थिति:</b> ${animal.pregStatus || 'खाली'}</div>
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>AI / सीमन तारीख:</b> ${animal.aiDate || '-'}</div>
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>खरीद मूल्य:</b> ₹${animal.buyCost || 0}</div>
-            <div class="p-2.5 bg-slate-50 rounded-xl border"><b>माता का टैग:</b> ${animal.motherTag || 'मूल खरीद'}</div>
+          <div class="grid grid-cols-2 gap-2.5 text-slate-700">
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>पशु वर्ग:</b> ${type}</div>
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>नस्ल / लिंग:</b> ${animal.breed || animal.gender || '-'}</div>
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>दूध स्थिति:</b> ${animal.status || 'दूध नहीं'}</div>
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>दैनिक दूध क्षमता:</b> ${animal.milk || 0} L</div>
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>गर्भ स्थिति:</b> ${animal.pregStatus || 'खाली'}</div>
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>AI / सीमन तारीख:</b> ${animal.aiDate || '-'}</div>
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>खरीद मूल्य:</b> ₹${animal.buyCost || 0}</div>
+            <div class="p-3 bg-slate-50 rounded-xl border"><b>माता का टैग:</b> ${animal.motherTag || 'मूल खरीद'}</div>
           </div>
 
           ${animal.promotedFromCalfTag ? `
-            <div class="p-2.5 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 text-[11px]">
+            <div class="p-3 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 text-xs">
               🚀 <b>अपग्रेड इतिहास:</b> यह पशु पहले बछड़ा/कटिया था (मूल टैग #${animal.promotedFromCalfTag}), जन्म दिनांक: ${animal.originalBirthDate || '-'}, प्रमोट दिनांक: ${animal.promotedDate || '-'}
             </div>
           ` : ''}
 
           <div class="pt-2 border-t">
-            <h5 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-baby text-blue-600"></i> जन्म दिए गए बच्चे (${children.length})</h5>
-            ${children.length === 0 ? '<p class="text-[10px] text-slate-400">कोई बच्चा जन्म रिकॉर्ड नहीं है।</p>' : `
-              <div class="space-y-1">
+            <h5 class="font-extrabold text-slate-900 mb-2 flex items-center gap-1.5"><i class="fa-solid fa-baby text-blue-600"></i> जन्म दिए गए बच्चे (${children.length})</h5>
+            ${children.length === 0 ? '<p class="text-xs text-slate-400">कोई बच्चा जन्म रिकॉर्ड नहीं है।</p>' : `
+              <div class="space-y-1.5">
                 ${children.map(ch => `
-                  <div class="p-2 bg-blue-50/70 border border-blue-200 rounded-xl flex justify-between items-center text-[11px]">
+                  <div class="p-2.5 bg-blue-50/70 border border-blue-200 rounded-xl flex justify-between items-center text-xs">
                     <span>👶 <b>#${ch.tag}</b> (${ch.gender})</span>
                     <span class="text-slate-500">जन्म: ${ch.birthDate || '-'}</span>
                   </div>
@@ -2580,12 +2563,12 @@
           </div>
 
           <div class="pt-2 border-t">
-            <h5 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-syringe text-purple-600"></i> मेडिकल व उपचार इतिहास (${medHistory.length})</h5>
-            ${medHistory.length === 0 ? '<p class="text-[10px] text-slate-400">कोई बीमारी या दवा खर्च लिंक नहीं है।</p>' : `
-              <div class="space-y-1 max-h-36 overflow-y-auto">
+            <h5 class="font-extrabold text-slate-900 mb-2 flex items-center gap-1.5"><i class="fa-solid fa-syringe text-purple-600"></i> मेडिकल व उपचार इतिहास (${medHistory.length})</h5>
+            ${medHistory.length === 0 ? '<p class="text-xs text-slate-400">कोई बीमारी या दवा खर्च लिंक नहीं है।</p>' : `
+              <div class="space-y-1.5 max-h-40 overflow-y-auto">
                 ${medHistory.map(m => `
-                  <div class="p-2 bg-purple-50/60 border border-purple-200 rounded-xl flex justify-between items-center text-[11px]">
-                    <div><b>${m.detail}</b><p class="text-[9px] text-slate-500">${m.date} • ${m.vendorName || '-'}</p></div>
+                  <div class="p-2.5 bg-purple-50/60 border border-purple-200 rounded-xl flex justify-between items-center text-xs">
+                    <div><b>${m.detail}</b><p class="text-[10px] text-slate-500">${m.date} • ${m.vendorName || '-'}</p></div>
                     <span class="font-bold text-purple-900">₹${m.amount}</span>
                   </div>
                 `).join('')}
@@ -2594,13 +2577,13 @@
           </div>
 
           ${soldRecord ? `
-            <div class="p-3 bg-rose-50 border-2 border-rose-300 rounded-2xl text-[11px] text-rose-900">
+            <div class="p-3 bg-rose-50 border-2 border-rose-300 rounded-2xl text-xs text-rose-900">
               <b>⚠️ यह पशु बेचा जा चुका है:</b> बिक्री दिनांक: ${soldRecord.date} • खरीदार: ${soldRecord.buyer} • बिक्री रकम: ₹${soldRecord.amount}
             </div>
           ` : ''}
 
-          <div class="pt-2 flex justify-end gap-2">
-            <button onclick="printIndividualAnimalHistory('${animal.id}', ${isCalf})" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow">
+          <div class="pt-3 flex justify-end gap-2">
+            <button onclick="printIndividualAnimalHistory('${animal.id}', ${isCalf})" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
               <i class="fa-solid fa-print"></i> जीवन इतिहास PDF प्रिंट
             </button>
           </div>
@@ -2761,7 +2744,7 @@
       document.getElementById('rationDailyFeedCost').innerText = `₹ ${feedCost.toFixed(0)} / दिन`;
       const marginElem = document.getElementById('rationDailyNetMargin');
       marginElem.innerText = (netMargin >= 0 ? '+ ₹ ' : '- ₹ ') + Math.abs(netMargin).toFixed(0) + ' / दिन';
-      marginElem.className = `text-base font-black ${netMargin >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      marginElem.className = `text-lg font-black ${netMargin >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
     }
 
     function adjustBreedOptions() {
@@ -2945,10 +2928,10 @@
       c.innerHTML = '';
       if (soldArchiveData.length === 0) { c.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">कोई बेचा गया पशु रिकॉर्ड नहीं है।</div>'; return; }
       soldArchiveData.forEach(item => {
-        const photoBtn = item.photo ? `<button onclick="openProofImageModal('${item.photo}', 'टैग #${item.tag}')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[10px] font-bold mt-1 inline-flex items-center gap-1"><i class="fa-solid fa-image"></i> फोटो</button>` : '';
+        const photoBtn = item.photo ? `<button onclick="openProofImageModal('${item.photo}', 'टैग #${item.tag}')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-bold mt-1 inline-flex items-center gap-1"><i class="fa-solid fa-image"></i> फोटो</button>` : '';
         c.innerHTML += `
-          <div class="p-3 bg-slate-50 rounded-2xl border text-xs flex justify-between items-center">
-            <div><b>${item.categoryType} #${item.tag}</b><p class="text-[10px] text-slate-500">${item.date} • खरीदार: ${item.buyer}</p>${photoBtn}</div>
+          <div class="p-3.5 bg-slate-50 rounded-2xl border text-xs sm:text-sm flex justify-between items-center">
+            <div><b>${item.categoryType} #${item.tag}</b><p class="text-xs text-slate-500">${item.date} • खरीदार: ${item.buyer}</p>${photoBtn}</div>
             <span class="font-black text-emerald-800">₹ ${item.amount}</span>
           </div>
         `;
@@ -2982,11 +2965,11 @@
       if (vetDoctors.length === 0) { c.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">कोई डॉक्टर नहीं है।</div>'; return; }
       vetDoctors.forEach(d => {
         c.innerHTML += `
-          <div class="p-2.5 bg-slate-50 border rounded-xl flex items-center justify-between text-xs">
-            <div><b>${d.name}</b><p class="text-[10px] text-slate-500">${d.clinic} • ${d.phone}</p></div>
-            <div class="flex gap-1">
-              <a href="tel:${d.phone}" class="w-7 h-7 bg-emerald-700 text-white rounded-lg flex items-center justify-center text-xs"><i class="fa-solid fa-phone"></i></a>
-              <a href="https://wa.me/91${d.phone.replace(/\D/g,'')}" target="_blank" class="w-7 h-7 bg-emerald-500 text-white rounded-lg flex items-center justify-center text-xs"><i class="fa-brands fa-whatsapp"></i></a>
+          <div class="p-3 bg-slate-50 border rounded-xl flex items-center justify-between text-xs sm:text-sm">
+            <div><b>${d.name}</b><p class="text-xs text-slate-500">${d.clinic} • ${d.phone}</p></div>
+            <div class="flex gap-1.5">
+              <a href="tel:${d.phone}" class="w-8 h-8 bg-emerald-700 text-white rounded-lg flex items-center justify-center text-xs"><i class="fa-solid fa-phone"></i></a>
+              <a href="https://wa.me/91${d.phone.replace(/\D/g,'')}" target="_blank" class="w-8 h-8 bg-emerald-500 text-white rounded-lg flex items-center justify-center text-xs"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
           </div>
         `;
@@ -3120,50 +3103,50 @@
       c.innerHTML = '';
       milkData.forEach(x => {
         const itm = x.itemName || 'दूध';
-        const proofHtml = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.customer} - रसीद')" class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-image"></i> रसीद फोटो</button>` : '';
+        const proofHtml = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.customer} - रसीद')" class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-xs font-bold"><i class="fa-solid fa-image"></i> रसीद फोटो</button>` : '';
         const pop = `
-          <div class="space-y-2.5 text-xs">
-            <div class="p-2.5 bg-slate-50 border rounded-xl flex justify-between items-start">
-              <div><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${itm}</span><h4 class="font-black text-slate-900 text-sm mt-1">${x.customer}</h4></div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${x.dueAmount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${x.dueAmount > 0 ? 'उधारी: ₹' + x.dueAmount : 'पूर्ण भुगतान'}</span>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3 bg-slate-50 border rounded-xl flex justify-between items-start">
+              <div><span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${itm}</span><h4 class="font-black text-slate-900 text-base mt-1">${x.customer}</h4></div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded ${x.dueAmount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${x.dueAmount > 0 ? 'उधारी: ₹' + x.dueAmount : 'पूर्ण भुगतान'}</span>
             </div>
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="p-2 bg-slate-50 rounded-lg border"><b>तारीख:</b> ${x.date} (${x.shift})</div>
-              <div class="p-2 bg-slate-50 rounded-lg border"><b>रेट:</b> ₹${x.rate}</div>
-              <div class="p-2 bg-slate-50 rounded-lg border"><b>मात्रा:</b> ${x.qty}</div>
-              <div class="p-2 bg-emerald-50 rounded-lg border text-emerald-900 font-bold"><b>कुल:</b> ₹${x.total}</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-2.5 bg-slate-50 rounded-lg border"><b>तारीख:</b> ${x.date} (${x.shift})</div>
+              <div class="p-2.5 bg-slate-50 rounded-lg border"><b>रेट:</b> ₹${x.rate}</div>
+              <div class="p-2.5 bg-slate-50 rounded-lg border"><b>मात्रा:</b> ${x.qty}</div>
+              <div class="p-2.5 bg-emerald-50 rounded-lg border text-emerald-900 font-bold"><b>कुल:</b> ₹${x.total}</div>
             </div>
             <div class="pt-2 flex items-center justify-between gap-2">
-              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
-                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp रसीद भेजें
+              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow">
+                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp रसीद भेजें
               </button>
             </div>
             ${proofHtml ? `<div class="text-center pt-1">${proofHtml}</div>` : ''}
             ${isAdmin ? `
               <div class="flex gap-2 pt-2 border-t">
-                <button onclick="closeUniversalModal(); editMilkEntry('${x.id}');" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-1.5 rounded-xl text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-pen"></i> एडिट</button>
-                <button onclick="closeUniversalModal(); deleteMilkEntry('${x.id}');" class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold py-1.5 rounded-xl text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-trash"></i> डिलीट</button>
+                <button onclick="closeUniversalModal(); editMilkEntry('${x.id}');" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-pen"></i> एडिट</button>
+                <button onclick="closeUniversalModal(); deleteMilkEntry('${x.id}');" class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-trash"></i> डिलीट</button>
               </div>
             ` : ''}
           </div>
         `;
 
         c.innerHTML += `
-          <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs hover:border-emerald-600 transition">
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm hover:border-emerald-600 transition">
             <div onclick="openUniversalModal('${x.customer}', '${itm} • ${x.date}', \`${pop.replace(/"/g, '&quot;')}\`)" class="truncate cursor-pointer flex-1">
-              <div class="flex items-center gap-1.5"><span class="text-[9px] font-black bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded">${itm}</span><h4 class="font-bold text-slate-900 truncate">${x.customer} ${x.proofPic ? '📸' : ''}</h4></div>
-              <p class="text-[10px] text-slate-500 mt-0.5">${x.date} • ${x.shift} • <b>₹${x.total}</b></p>
+              <div class="flex items-center gap-2"><span class="text-[10px] font-black bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">${itm}</span><h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.customer} ${x.proofPic ? '📸' : ''}</h4></div>
+              <p class="text-xs text-slate-500 mt-1">${x.date} • ${x.shift} • <b>₹${x.total}</b></p>
             </div>
-            <div class="flex items-center gap-1 shrink-0 ml-2">
-              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
-                <i class="fa-brands fa-whatsapp text-xs"></i>
+            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
               </button>
               ${isAdmin ? `
-                <button onclick="editMilkEntry('${x.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-pen text-[10px]"></i>
+                <button onclick="editMilkEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteMilkEntry('${x.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-[10px]"></i>
+                <button onclick="deleteMilkEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
             </div>
@@ -3236,21 +3219,21 @@
       const c = document.getElementById('expenseHeadingList');
       c.innerHTML = '';
       expenseData.forEach(x => {
-        const proofBadge = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.detail}')" class="text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded text-[10px] font-bold ml-1">📸 पर्ची</button>` : '';
+        const proofBadge = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.detail}')" class="text-purple-700 bg-purple-100 px-2 py-0.5 rounded text-xs font-bold ml-1">📸 पर्ची</button>` : '';
         c.innerHTML += `
-          <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs">
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
             <div class="truncate flex-1">
-              <h4 class="font-bold text-slate-900 truncate">${x.detail} ${proofBadge}</h4>
-              <p class="text-[10px] text-slate-500">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
+              <h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.detail} ${proofBadge}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0 ml-2">
-              <span class="font-bold text-purple-950">₹${x.amount}</span>
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+              <span class="font-bold text-purple-950 text-sm sm:text-base">₹${x.amount}</span>
               ${isAdmin ? `
-                <button onclick="editExpenseEntry('${x.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-pen text-[10px]"></i>
+                <button onclick="editExpenseEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteExpenseEntry('${x.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-[10px]"></i>
+                <button onclick="deleteExpenseEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
             </div>
@@ -3290,16 +3273,16 @@
         if (d <= 3 && s.qty > 0) low.push(`${s.name} मात्र ${d} दिन बाकी!`);
 
         c.innerHTML += `
-          <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs">
-            <div><h4 class="font-bold text-slate-900">${s.name}</h4><p class="text-[10px] text-slate-500">${d} दिन शेष</p></div>
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
+            <div><h4 class="font-bold text-slate-900 text-sm sm:text-base">${s.name}</h4><p class="text-xs text-slate-500">${d} दिन शेष</p></div>
             <div class="flex items-center gap-2">
-              <span class="font-black text-amber-950">${s.qty} ${s.unit}</span>
+              <span class="font-black text-amber-950 text-sm sm:text-base">${s.qty} ${s.unit}</span>
               ${isAdmin ? `
-                <button onclick="editStockItem('${s.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-pen text-[10px]"></i>
+                <button onclick="editStockItem('${s.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteStockItem('${s.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-[10px]"></i>
+                <button onclick="deleteStockItem('${s.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
             </div>
@@ -3313,7 +3296,7 @@
         document.getElementById('stockNotificationList').innerHTML = `
           <div class="flex items-center justify-between gap-3">
             <span>${low.join(' | ')}</span>
-            <button onclick="openStockModal()" class="bg-white text-rose-900 font-black px-2.5 py-1 rounded-lg text-[10px]">स्टॉक भरें</button>
+            <button onclick="openStockModal()" class="bg-white text-rose-900 font-black px-3 py-1 rounded-lg text-xs">स्टॉक भरें</button>
           </div>
         `;
         b.classList.remove('hidden');
@@ -3329,26 +3312,26 @@
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
         target.innerHTML += `
-          <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs hover:border-amber-600 transition shadow-sm">
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm hover:border-amber-600 transition shadow-sm">
             <div onclick="openAnimalLifeHistory('${c.id}', false)" class="cursor-pointer flex-1">
-              <div class="flex items-center gap-1.5">
-                <h4 class="font-black text-slate-900">टैग: ${c.tag}</h4>
-                ${c.photo ? '<span class="text-[9px] bg-amber-100 text-amber-900 font-bold px-1 rounded">📸</span>' : ''}
-                ${c.promotedFromCalfTag ? '<span class="text-[8px] bg-emerald-100 text-emerald-800 font-extrabold px-1 py-0.5 rounded">घर की बछिया</span>' : ''}
+              <div class="flex items-center gap-2">
+                <h4 class="font-black text-slate-900 text-sm sm:text-base">टैग: ${c.tag}</h4>
+                ${c.photo ? '<span class="text-xs bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded">📸</span>' : ''}
+                ${c.promotedFromCalfTag ? '<span class="text-[10px] bg-emerald-100 text-emerald-800 font-extrabold px-1.5 py-0.5 rounded">घर की बछिया</span>' : ''}
               </div>
-              <p class="text-[10px] text-slate-500 mt-0.5">${c.breed} • ${c.milk}L दूध</p>
+              <p class="text-xs text-slate-500 mt-1">${c.breed} • ${c.milk}L दूध</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+            <div class="flex items-center gap-2 shrink-0 ml-2">
               <div class="text-right">
-                <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">${c.status}</span>
-                <p class="text-[9px] text-slate-400 mt-0.5 font-bold">${c.pregStatus || 'खाली'}</p>
+                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded">${c.status}</span>
+                <p class="text-[10px] text-slate-400 mt-0.5 font-bold">${c.pregStatus || 'खाली'}</p>
               </div>
               ${isAdmin ? `
-                <button onclick="editCattleProfile('${c.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-pen text-[10px]"></i>
+                <button onclick="editCattleProfile('${c.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteCattleRecord('${c.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-[10px]"></i>
+                <button onclick="deleteCattleRecord('${c.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
             </div>
@@ -3360,19 +3343,19 @@
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
         target.innerHTML += `
-          <div class="bg-blue-50/50 p-3 rounded-2xl border-2 border-blue-200 flex justify-between items-center text-xs hover:border-blue-600 transition shadow-sm">
+          <div class="bg-blue-50/50 p-3.5 rounded-2xl border-2 border-blue-200 flex justify-between items-center text-xs sm:text-sm hover:border-blue-600 transition shadow-sm">
             <div onclick="openAnimalLifeHistory('${c.id}', true)" class="cursor-pointer flex-1">
-              <div class="flex items-center gap-1.5"><h4 class="font-black text-blue-950">👶 टैग: ${c.tag}</h4>${c.photo ? '<span class="text-[9px] bg-blue-100 text-blue-900 font-bold px-1 rounded">📸</span>' : ''}</div>
-              <p class="text-[10px] text-blue-800 mt-0.5">माता: #${c.motherTag} • जन्म: ${c.birthDate || '-'}</p>
+              <div class="flex items-center gap-2"><h4 class="font-black text-blue-950 text-sm sm:text-base">👶 टैग: ${c.tag}</h4>${c.photo ? '<span class="text-xs bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded">📸</span>' : ''}</div>
+              <p class="text-xs text-blue-800 mt-1">माता: #${c.motherTag} • जन्म: ${c.birthDate || '-'}</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0 ml-2">
-              <span class="text-[10px] font-bold text-blue-900 bg-blue-100 px-2 py-0.5 rounded">${c.gender}</span>
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+              <span class="text-xs font-bold text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded">${c.gender}</span>
               ${isAdmin ? `
-                <button onclick="openPromoteCalfModal('${c.id}')" title="मुख्य पशु (गाय/भैंस) में बदलें" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-[10px] px-2 py-1 rounded-xl shadow border border-amber-500 flex items-center gap-1 transition">
+                <button onclick="openPromoteCalfModal('${c.id}')" title="मुख्य पशु में बदलें" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1.5 rounded-xl shadow border border-amber-500 flex items-center gap-1 transition">
                   <i class="fa-solid fa-arrow-up-right-dots"></i> प्रमोट
                 </button>
-                <button onclick="deleteCalfRecord('${c.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-[10px]"></i>
+                <button onclick="deleteCalfRecord('${c.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
             </div>
@@ -3455,9 +3438,9 @@
         const diffDays = Math.ceil((targetSalaryDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
         if (diffDays >= 0 && diffDays <= thresholdDays) {
           salaryAlerts.push(`
-            <div class="flex items-center justify-between gap-3 py-1">
+            <div class="flex items-center justify-between gap-3 py-1.5">
               <span>💰 <b>${labour.name}</b> का वेतन <b>₹${labour.salary.toLocaleString('en-IN')}</b> देय है (${diffDays === 0 ? 'आज देय!' : diffDays + ' दिन शेष'})</span>
-              <button onclick="quickPaySalary('${labour.name.replace(/'/g, "\\'")}', ${labour.salary})" class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded text-[10px]">वेतन दें</button>
+              <button onclick="quickPaySalary('${labour.name.replace(/'/g, "\\'")}', ${labour.salary})" class="bg-amber-400 text-slate-950 font-black px-2.5 py-1 rounded text-xs">वेतन दें</button>
             </div>
           `);
         }
@@ -3476,16 +3459,16 @@
       c.innerHTML = '';
       labourProfiles.forEach(l => {
         c.innerHTML += `
-          <div class="bg-white p-3 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs">
-            <div><h4 class="font-bold text-slate-900">${l.name}</h4><p class="text-[10px] text-slate-500">${l.phone}</p></div>
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
+            <div><h4 class="font-bold text-slate-900 text-sm sm:text-base">${l.name}</h4><p class="text-xs text-slate-500">${l.phone}</p></div>
             <div class="flex items-center gap-2">
-              <span class="font-bold text-emerald-950">₹${l.salary}/माह</span>
+              <span class="font-bold text-emerald-950 text-sm sm:text-base">₹${l.salary}/माह</span>
               ${isAdmin ? `
-                <button onclick="editLabourProfile('${l.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-pen text-[10px]"></i>
+                <button onclick="editLabourProfile('${l.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteLabourProfile('${l.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-[10px]"></i>
+                <button onclick="deleteLabourProfile('${l.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
             </div>
@@ -3612,34 +3595,34 @@
           const phone = custMap[k].phone || '';
           const name = origCustName[k];
           const popHtml = `
-            <div class="space-y-3 text-xs">
-              <div class="p-3 bg-emerald-50 border rounded-xl">
-                <h4 class="font-black text-slate-900 text-sm">${name}</h4>
-                <p class="text-[10px] text-slate-500 font-semibold">फोन: ${phone || 'उपलब्ध नहीं'}</p>
-                <div class="mt-2 flex justify-between items-center text-xs">
+            <div class="space-y-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 bg-emerald-50 border rounded-2xl">
+                <h4 class="font-black text-slate-900 text-base">${name}</h4>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">फोन: ${phone || 'उपलब्ध नहीं'}</p>
+                <div class="mt-3 flex justify-between items-center text-xs sm:text-sm">
                   <span>कुल बिल: <b>₹${custMap[k].totalBill.toFixed(0)}</b></span>
                   <span>जमा: <b>₹${custMap[k].totalPaid.toFixed(0)}</b></span>
                 </div>
-                <div class="mt-2 pt-2 border-t flex justify-between items-center">
+                <div class="mt-3 pt-3 border-t flex justify-between items-center">
                   <span class="font-bold text-rose-800">बकाया रकम:</span>
-                  <span class="font-black text-rose-700 text-base">₹${bal.toFixed(0)}</span>
+                  <span class="font-black text-rose-700 text-lg">₹${bal.toFixed(0)}</span>
                 </div>
               </div>
-              <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
-                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp पर बकाया तकादा / रसीद भेजें
+              <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow">
+                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp पर बकाया तकादा / रसीद भेजें
               </button>
             </div>
           `;
 
           cList.innerHTML += `
-            <div class="p-3 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-emerald-500 transition shadow-sm">
+            <div class="p-3.5 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-emerald-500 transition shadow-sm">
               <div onclick="openUniversalModal('${name}', 'ग्राहक बकाया विवरण', \`${popHtml.replace(/"/g, '&quot;')}\`)" class="cursor-pointer flex-1">
-                <h4 class="font-extrabold text-slate-900 text-sm">${name}</h4>
-                <p class="text-[10px] text-slate-500 font-semibold">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} • जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${name}</h4>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} • जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
               </div>
               <div class="flex items-center gap-2 shrink-0 ml-2">
-                <span class="text-xs font-black px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">लेना: ₹${bal.toFixed(0)}</span>
-                <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" title="WhatsApp रसीद" class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
+                <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800">लेना: ₹${bal.toFixed(0)}</span>
+                <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
                   <i class="fa-brands fa-whatsapp text-sm"></i>
                 </button>
               </div>
@@ -3660,12 +3643,12 @@
           const bal = vendorMap[k].totalDue - vendorMap[k].totalPaid;
           const name = origVendName[k];
           vList.innerHTML += `
-            <div class="p-3 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-rose-400 transition shadow-sm">
+            <div class="p-3.5 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-rose-400 transition shadow-sm">
               <div>
-                <h4 class="font-extrabold text-slate-900 text-sm">${name}</h4>
-                <p class="text-[10px] text-slate-500 font-semibold">उधारी: ₹${vendorMap[k].totalDue} | चुकाया: ₹${vendorMap[k].totalPaid}</p>
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${name}</h4>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">उधारी: ₹${vendorMap[k].totalDue} | चुकाया: ₹${vendorMap[k].totalPaid}</p>
               </div>
-              <span class="text-xs font-black px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">देना: ₹${bal.toFixed(0)}</span>
+              <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800">देना: ₹${bal.toFixed(0)}</span>
             </div>
           `;
         });
@@ -3693,7 +3676,7 @@
       setupCostData.forEach(item => {
         total += (parseFloat(item.amount) || 0);
         container.innerHTML += `
-          <div class="flex justify-between p-2 bg-slate-50 border rounded-xl text-xs">
+          <div class="flex justify-between p-2.5 bg-slate-50 border rounded-xl text-xs sm:text-sm">
             <span>${item.name}</span><b>₹ ${item.amount}</b>
           </div>
         `;
