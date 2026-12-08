@@ -101,6 +101,11 @@
               <i class="fa-solid fa-file-excel text-emerald-400 text-sm"></i>
               <span data-i18n="csvBackup">Excel / CSV बैकअप</span>
             </button>
+            <!-- EMAIL / DRIVE AUTO BACKUP BUTTON -->
+            <button onclick="sendWeeklyEmailBackup()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-cyan-300 transition border-t border-slate-800">
+              <i class="fa-solid fa-cloud-arrow-up text-cyan-400 text-sm"></i>
+              <span>ईमेल / ड्राइव बैकअप शीट</span>
+            </button>
             <button onclick="exportAllDataToJSON()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 transition border-t border-slate-800">
               <i class="fa-solid fa-file-code text-amber-400 text-sm"></i>
               <span data-i18n="jsonBackup">JSON बैकअप डाउनलोड</span>
@@ -469,6 +474,21 @@
       </div>
       <form onsubmit="addMilkEntry(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editMilkRecordId" value="" />
+
+        <!-- VOICE INPUT BAR ADDED HERE -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 flex items-center justify-between gap-2 shadow-sm">
+          <div class="flex items-center gap-3">
+            <button type="button" id="voiceMicBtn" onclick="startVoiceMilkEntry()" class="w-11 h-11 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 flex items-center justify-center text-lg shadow border border-amber-400 transition">
+              <i class="fa-solid fa-microphone" id="voiceMicIcon"></i>
+            </button>
+            <div>
+              <span class="text-xs font-black text-amber-950 block">बोलकर एंट्री करें (Voice Input)</span>
+              <span class="text-[10px] text-amber-800 font-medium" id="voiceStatusText">माइक दबाकर बोलें: "रमेश 5 लीटर 65 रेट सुबह"</span>
+            </div>
+          </div>
+          <span class="text-[9px] bg-amber-200 text-amber-900 font-bold px-2 py-1 rounded-md shrink-0">Hindi / Eng</span>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5">तारीख</label>
@@ -1608,6 +1628,151 @@
         img.src = '';
         img.classList.add('hidden');
         icon.classList.remove('hidden');
+      }
+    }
+
+    // ==================== VOICE TYPING LOGIC ====================
+    function startVoiceMilkEntry() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("आपके ब्राउज़र में वॉइस टाइपिंग सपोर्ट नहीं है। कृपया Google Chrome का उपयोग करें।");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'hi-IN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const micBtn = document.getElementById('voiceMicBtn');
+      const micIcon = document.getElementById('voiceMicIcon');
+      const statusTxt = document.getElementById('voiceStatusText');
+
+      if (micBtn) micBtn.classList.add('bg-rose-600', 'animate-pulse', 'text-white');
+      if (micIcon) micIcon.className = "fa-solid fa-wave-square";
+      if (statusTxt) statusTxt.innerText = "सुन रहा हूँ... बोलिए (उदा. रमेश 5 लीटर 65 रेट शाम)";
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const speechResult = event.results[0][0].transcript.toLowerCase();
+        if (statusTxt) statusTxt.innerText = `सुना: "${speechResult}"`;
+
+        // 1. मात्रा (Liters)
+        const qtyMatch = speechResult.match(/(\d+(\.\d+)?)\s*(लीटर|लिटर|liter|l|ltr)/i) || speechResult.match(/(\d+(\.\d+)?)/);
+        if (qtyMatch) {
+          const qtyEl = document.getElementById('milkQty');
+          if (qtyEl) qtyEl.value = qtyMatch[1];
+        }
+
+        // 2. रेट (Rate)
+        const rateMatch = speechResult.match(/(रेट|भाव|रुपये|रुपया|rate)\s*(\d+(\.\d+)?)/i) || speechResult.match(/(\d+(\.\d+)?)\s*(रेट|रुपये|रुपया)/i);
+        if (rateMatch) {
+          const foundRate = rateMatch[2] || rateMatch[1];
+          const rateEl = document.getElementById('milkRate');
+          if (rateEl) rateEl.value = foundRate;
+        }
+
+        // 3. शिफ्ट (Morning / Evening)
+        const shiftSelect = document.getElementById('milkShift');
+        if (shiftSelect) {
+          if (speechResult.includes('शाम') || speechResult.includes('evening')) {
+            shiftSelect.value = "शाम (Evening)";
+          } else if (speechResult.includes('सुबह') || speechResult.includes('morning')) {
+            shiftSelect.value = "सुबह (Morning)";
+          }
+        }
+
+        // 4. ग्राहक का नाम निकालना
+        let cleanName = speechResult
+          .replace(/(\d+(\.\d+)?)\s*(लीटर|लिटर|liter|l|ltr)/gi, '')
+          .replace(/(रेट|भाव|रुपये|रुपया|rate)\s*(\d+(\.\d+)?)/gi, '')
+          .replace(/(\d+(\.\d+)?)\s*(रेट|रुपये|रुपया)/gi, '')
+          .replace(/(\d+(\.\d+)?)/g, '')
+          .replace(/(सुबह|शाम|मॉर्निंग|इवनिंग|दूध|का|को|लीटर|रेट)/gi, '')
+          .trim();
+
+        if (cleanName.length > 1) {
+          cleanName = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+          const custEl = document.getElementById('milkCustomer');
+          if (custEl) custEl.value = cleanName;
+        }
+
+        calcMilkTotal();
+      };
+
+      recognition.onspeechend = function() {
+        recognition.stop();
+        resetMicUI();
+      };
+
+      recognition.onerror = function(event) {
+        recognition.stop();
+        resetMicUI();
+        if (statusTxt) statusTxt.innerText = "आवाज स्पष्ट नहीं आई, दोबारा माइक दबाकर बोलें।";
+      };
+
+      function resetMicUI() {
+        if (micBtn) micBtn.classList.remove('bg-rose-600', 'animate-pulse', 'text-white');
+        if (micIcon) micIcon.className = "fa-solid fa-microphone";
+      }
+    }
+
+    // ==================== AUTO EMAIL / DRIVE BACKUP ====================
+    function sendWeeklyEmailBackup() {
+      if (!isAdmin) {
+        alert("बैकअप भेजने के लिए पहले Admin Mode चालू करें!");
+        return;
+      }
+
+      let csvContent = "प्रजापति डेयरी फॉर्म - बैकअप रिपोर्ट\n";
+      csvContent += `दिनांक: ${today}\n\n`;
+
+      csvContent += "--- दूध व उत्पाद बिक्री ---\n";
+      csvContent += "तारीख,उत्पाद,शिफ्ट,ग्राहक,मात्रा,रेट,कुल,जमा,उधारी\n";
+      milkData.forEach(m => {
+        csvContent += `"${m.date}","${m.itemName || 'दूध'}","${m.shift || '-'}","${m.customer}","${m.qty}","${m.rate}","${m.total}","${m.paidAmount || 0}","${m.dueAmount || 0}"\n`;
+      });
+
+      csvContent += "\n--- फार्म खर्च ---\n";
+      csvContent += "तारीख,मद,सप्लायर,विवरण,रकम,माध्यम\n";
+      expenseData.forEach(e => {
+        csvContent += `"${e.date}","${e.category}","${e.vendorName || '-'}","${e.detail}","${e.amount}","${e.paymentMode}"\n`;
+      });
+
+      const encodedUri = "data:text/csv;charset=utf-8,\uFEFF" + encodeURIComponent(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Prajapati_Dairy_Backup_${today}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const recipientEmail = prompt("जिस ईमेल पर बैकअप सुरक्षित करना है, दर्ज करें (या खाली छोड़ें):", "");
+      const subject = encodeURIComponent(`डेयरी बैकअप शीट (${today}) - प्रजापति डेयरी फॉर्म`);
+      const body = encodeURIComponent(
+        `नमस्ते,\n\nप्रजापति डेयरी फॉर्म की बैकअप फाइल डाउनलोड हो चुकी है।\nकृपया डाउनलोड हुई 'Prajapati_Dairy_Backup_${today}.csv' फाइल को इस ईमेल के साथ अटैच करके सुरक्षित रखें या अपनी Google Drive में सेव करें।\n\nदिनांक: ${today}`
+      );
+
+      if (recipientEmail) {
+        window.open(`mailto:${recipientEmail}?subject=${subject}&body=${body}`, '_blank');
+      }
+    }
+
+    function checkWeeklyAutoBackupAlert() {
+      const lastBackup = localStorage.getItem('prajapati_last_backup_date');
+      if (!lastBackup) {
+        localStorage.setItem('prajapati_last_backup_date', today);
+        return;
+      }
+      const diffTime = Math.abs(new Date(today) - new Date(lastBackup));
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays >= 7 && isAdmin) {
+        if (confirm("⚠️ 7 दिन पूरे हो चुके हैं! क्या आप इस हफ्ते का सुरक्षित बैकअप डाउनलोड करना चाहते हैं?")) {
+          sendWeeklyEmailBackup();
+          localStorage.setItem('prajapati_last_backup_date', today);
+        }
       }
     }
 
@@ -4282,6 +4447,7 @@
     updateAdminUI();
     const savedTab = localStorage.getItem('prajapati_active_tab') || 'milk';
     switchTab(savedTab);
+    checkWeeklyAutoBackupAlert();
   </script>
 </body>
 </html>
