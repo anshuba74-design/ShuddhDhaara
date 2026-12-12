@@ -13,27 +13,33 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
 
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+    }
 
-    /* Premium Button Border Styling */
+    /* Refined Premium Button Borders & Tactile Depth */
     button,
     a.rounded-lg,
     label.cursor-pointer {
       border-width: 1.5px !important;
-      box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
-      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+      transition: all 0.18s ease;
     }
     button:hover,
     a.rounded-lg:hover,
     label.cursor-pointer:hover {
-      box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.22), 0 0 0 2px rgba(251, 191, 36, 0.22);
+      box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.2), 0 0 0 2px rgba(251, 191, 36, 0.22);
       transform: translateY(-1px);
     }
     button:active,
     a.rounded-lg:active,
     label.cursor-pointer:active {
-      transform: translateY(0) scale(0.98);
+      transform: translateY(0) scale(0.985);
     }
+
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
 
     @media print {
       body * { visibility: hidden !important; }
@@ -45,12 +51,12 @@
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen pb-20 relative">
 
-  <!-- Header -->
-  <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-40 border-b-4 border-amber-400/80 no-print">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <!-- Clickable Farm Logo Container (Opens Large Logo Modal) -->
-        <div onclick="openLogoModal()" title="फार्म लोगो देखें या बदलें" class="w-11 h-11 sm:w-12 sm:h-12 bg-amber-400 text-slate-950 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-lg font-black shrink-0 overflow-hidden border-2 border-amber-200 ring-2 ring-amber-400/30 cursor-pointer relative group transition active:scale-95">
+  <!-- Polished Top Header -->
+  <header class="bg-emerald-950 text-white shadow-lg sticky top-0 z-40 border-b-2 border-amber-400/80 no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Clickable Farm Logo Container -->
+        <div onclick="openLogoModal()" title="फार्म लोगो देखें या बदलें" class="w-11 h-11 sm:w-12 sm:h-12 bg-amber-400 text-slate-950 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-md font-black shrink-0 overflow-hidden border border-amber-200 ring-2 ring-amber-400/25 cursor-pointer relative group">
           <img id="farmHeaderLogoImg" src="" class="w-full h-full object-cover hidden" alt="Logo" />
           <i id="farmHeaderLogoIcon" class="fa-solid fa-cow"></i>
           <div class="absolute inset-0 bg-black/45 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition text-[11px] font-bold">
@@ -59,41 +65,40 @@
         </div>
         <input type="file" id="farmLogoFileInput" accept="image/*" class="hidden" onchange="handleLogoUploadFile(event)" />
 
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-2xl font-black tracking-tight text-amber-300" data-i18n="appTitle">प्रजापति डेयरी फॉर्म</h1>
-            <span id="roleBadge" class="text-[9px] sm:text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full font-bold border border-slate-500/80">User Mode</span>
+        <div class="truncate">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-black tracking-tight text-amber-300 truncate" data-i18n="appTitle">प्रजापति डेयरी फॉर्म</h1>
+            <span id="roleBadge" class="text-[9px] sm:text-[10px] bg-slate-900/90 text-slate-200 px-2.5 py-0.5 rounded-full font-bold border border-slate-600/80 shrink-0">User Mode</span>
           </div>
-          <p class="text-[10px] sm:text-xs text-emerald-200 font-medium" data-i18n="appSubtitle">लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम</p>
+          <p class="text-[10px] sm:text-xs text-emerald-200/90 font-medium truncate" data-i18n="appSubtitle">लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम</p>
         </div>
       </div>
 
-      <!-- Right Header Actions -->
-      <div class="flex items-center gap-2 relative">
-        <button onclick="sendDailyWhatsAppReportToAdmin()" title="एडमिन दैनिक रिपोर्ट WhatsApp पर" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border border-emerald-300/80 ring-1 ring-white/20 flex items-center gap-1.5 transition active:scale-95">
+      <!-- Balanced Right Header Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
+        <button onclick="sendDailyWhatsAppReportToAdmin()" title="एडमिन दैनिक रिपोर्ट WhatsApp पर" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold px-2.5 sm:px-3 py-2 rounded-xl border border-emerald-300/70 flex items-center gap-1.5">
           <i class="fa-brands fa-whatsapp text-amber-300 text-sm"></i>
-          <span class="hidden md:inline" data-i18n="dailyReport">दैनिक रिपोर्ट</span>
+          <span class="hidden lg:inline" data-i18n="dailyReport">दैनिक रिपोर्ट</span>
         </button>
 
-        <button onclick="openSetupCostModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border border-amber-200 ring-1 ring-amber-950/15 flex items-center gap-1.5 transition active:scale-95">
+        <button onclick="openSetupCostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-2.5 sm:px-3 py-2 rounded-xl border border-amber-200 flex items-center gap-1.5">
           <i class="fa-solid fa-calculator"></i>
           <span class="hidden sm:inline" data-i18n="setupCost">लागत हिसाब</span>
         </button>
 
-        <button onclick="printOverallMasterReport()" id="pdfReportBtn" title="संपूर्ण PDF रिपोर्ट" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow border border-sky-300/80 ring-1 ring-white/20 flex items-center gap-1.5 transition active:scale-95">
+        <button onclick="printOverallMasterReport()" id="pdfReportBtn" title="संपूर्ण PDF रिपोर्ट" class="bg-sky-700 hover:bg-sky-600 text-white text-xs font-extrabold px-2.5 sm:px-3 py-2 rounded-xl border border-sky-300/70 flex items-center gap-1.5">
           <i class="fa-solid fa-file-pdf text-amber-300"></i>
-          <span class="hidden sm:inline" data-i18n="masterPdf">संपूर्ण PDF</span>
-          <span class="sm:hidden">PDF</span>
-          <i class="fa-solid fa-lock text-[10px] text-amber-300 ml-0.5" id="pdfLockIcon"></i>
+          <span class="hidden md:inline" data-i18n="masterPdf">संपूर्ण PDF</span>
+          <i class="fa-solid fa-lock text-[10px] text-amber-300" id="pdfLockIcon"></i>
         </button>
 
-        <button onclick="openSummaryModal()" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-2.5 py-2 rounded-xl shadow border border-emerald-400/70 ring-1 ring-white/15 flex items-center gap-1 transition">
+        <button onclick="openSummaryModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold px-2.5 py-2 rounded-xl border border-emerald-400/60 flex items-center gap-1.5">
           <i class="fa-solid fa-chart-pie text-amber-300"></i>
-          <span class="hidden md:inline" data-i18n="totalSummary">कुल हिसाब</span>
+          <span class="hidden lg:inline" data-i18n="totalSummary">कुल हिसाब</span>
         </button>
 
         <!-- Menu Toggle Button -->
-        <button onclick="toggleSideMenu(event)" id="menuToggleBtn" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 flex items-center justify-center text-lg border border-amber-400/70 ring-1 ring-amber-300/20 shadow transition active:scale-95">
+        <button onclick="toggleSideMenu(event)" id="menuToggleBtn" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 flex items-center justify-center text-base border border-amber-400/70">
           <i class="fa-solid fa-bars"></i>
         </button>
 
@@ -106,38 +111,31 @@
             </div>
           </div>
           <div class="p-2 space-y-1">
-            <!-- Language Toggle -->
-            <button onclick="toggleLanguage()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center justify-between text-cyan-300 transition border border-cyan-500/30">
+            <button onclick="toggleLanguage()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center justify-between text-cyan-300 border border-cyan-500/30">
               <span class="flex items-center gap-2.5"><i class="fa-solid fa-language text-sm"></i> <span id="langSwitchLabel">Language: English</span></span>
               <span class="text-[9px] bg-cyan-950 px-2 py-0.5 rounded border border-cyan-400 font-bold" id="currentLangTag">HI</span>
             </button>
-            <!-- Admin Toggle -->
-            <button onclick="toggleAdminLogin()" id="menuAdminBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 transition border border-amber-400/30">
+            <button onclick="toggleAdminLogin()" id="menuAdminBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 border border-amber-400/30">
               <i class="fa-solid fa-user-shield text-sm"></i>
               <span id="menuAdminBtnText">Admin Mode On</span>
             </button>
-            <!-- CSV Backup -->
-            <button onclick="exportAllDataToCSV()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-emerald-300 transition border border-emerald-500/30">
+            <button onclick="exportAllDataToCSV()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-emerald-300 border border-emerald-500/30">
               <i class="fa-solid fa-file-excel text-emerald-400 text-sm"></i>
               <span data-i18n="csvBackup">Excel / CSV बैकअप</span>
             </button>
-            <!-- JSON Backup -->
-            <button onclick="exportAllDataToJSON()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 transition border border-amber-400/30">
+            <button onclick="exportAllDataToJSON()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 border border-amber-400/30">
               <i class="fa-solid fa-file-code text-amber-400 text-sm"></i>
               <span data-i18n="jsonBackup">JSON बैकअप डाउनलोड</span>
             </button>
-            <!-- Bank & UPI -->
-            <button onclick="openPaymentSettingsModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-sky-300 transition border border-sky-400/30">
+            <button onclick="openPaymentSettingsModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-sky-300 border border-sky-400/30">
               <i class="fa-solid fa-qrcode text-sky-400 text-sm"></i>
               <span data-i18n="bankUpi">बैंक व UPI सेटिंग्स</span>
             </button>
-            <!-- Change PIN -->
-            <button onclick="openChangePasswordModal()" id="menuChangePassBtn" class="hidden w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-slate-200 transition border border-slate-600/50">
+            <button onclick="openChangePasswordModal()" id="menuChangePassBtn" class="hidden w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-slate-200 border border-slate-600/50">
               <i class="fa-solid fa-key text-amber-400 text-sm"></i>
               <span data-i18n="changePin">पासवर्ड बदलें</span>
             </button>
-            <!-- Factory Reset -->
-            <button onclick="triggerFactoryReset()" id="menuResetBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-rose-950/80 flex items-center gap-2.5 text-rose-400 transition border border-rose-500/40">
+            <button onclick="triggerFactoryReset()" id="menuResetBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-rose-950/80 flex items-center gap-2.5 text-rose-400 border border-rose-500/40">
               <i class="fa-solid fa-triangle-exclamation text-rose-500 text-sm"></i>
               <span data-i18n="factoryReset">फैक्ट्री रीसेट</span>
             </button>
@@ -157,7 +155,7 @@
         <p class="text-xs text-slate-500 font-semibold mt-0.5" data-i18n="logoModalSub">फार्म ब्रांड पहचान व लोगो प्रबंधन</p>
       </div>
 
-      <div class="w-56 h-56 sm:w-64 sm:h-64 mx-auto rounded-3xl bg-gradient-to-br from-amber-50 to-emerald-50 border-2 border-amber-300 shadow-inner flex items-center justify-center overflow-hidden">
+      <div class="w-56 h-56 sm:w-64 sm:h-64 mx-auto rounded-3xl bg-gradient-to-br from-amber-50 to-emerald-50 border border-amber-300 shadow-inner flex items-center justify-center overflow-hidden">
         <img id="largeLogoPreviewImg" src="" alt="Farm Logo Large" class="w-full h-full object-contain hidden p-2" />
         <i id="largeLogoPreviewIcon" class="fa-solid fa-cow text-7xl text-amber-500"></i>
       </div>
@@ -177,8 +175,8 @@
   </div>
 
   <!-- Notification Banners -->
-  <div id="breedingNotificationBanner" class="max-w-6xl mx-auto px-3 sm:px-4 mt-3 hidden relative z-10">
-    <div class="bg-amber-900 text-white p-3 rounded-2xl shadow border-2 border-amber-400 flex items-center justify-between gap-3">
+  <div id="breedingNotificationBanner" class="max-w-6xl mx-auto px-3 sm:px-5 mt-3 hidden relative z-10">
+    <div class="bg-amber-900 text-white p-3 rounded-2xl shadow border border-amber-400 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <i class="fa-solid fa-heart-pulse text-amber-300 text-xl"></i>
         <div>
@@ -186,12 +184,12 @@
           <div id="breedingNotificationList" class="text-xs text-amber-100 font-semibold space-y-1"></div>
         </div>
       </div>
-      <button onclick="dismissBreedingAlert()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs shrink-0 shadow border border-amber-200" data-i18n="snooze3h">OK (3 घंटे बंद)</button>
+      <button onclick="dismissBreedingAlert()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs shrink-0 border border-amber-200" data-i18n="snooze3h">OK (3 घंटे बंद)</button>
     </div>
   </div>
 
-  <div id="salaryNotificationBanner" class="max-w-6xl mx-auto px-3 sm:px-4 mt-3 hidden relative z-10">
-    <div class="bg-indigo-900 text-white p-3.5 rounded-2xl shadow border-2 border-indigo-400 flex items-center justify-between gap-3">
+  <div id="salaryNotificationBanner" class="max-w-6xl mx-auto px-3 sm:px-5 mt-3 hidden relative z-10">
+    <div class="bg-indigo-900 text-white p-3.5 rounded-2xl shadow border border-indigo-400 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <i class="fa-solid fa-bell text-amber-300 text-xl"></i>
         <div>
@@ -203,8 +201,8 @@
     </div>
   </div>
 
-  <div id="stockNotificationBanner" class="max-w-6xl mx-auto px-3 sm:px-4 mt-3 hidden relative z-10">
-    <div class="bg-rose-600 text-white p-3 rounded-2xl shadow border-2 border-rose-400 flex items-center justify-between gap-3">
+  <div id="stockNotificationBanner" class="max-w-6xl mx-auto px-3 sm:px-5 mt-3 hidden relative z-10">
+    <div class="bg-rose-600 text-white p-3 rounded-2xl shadow border border-rose-400 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <i class="fa-solid fa-triangle-exclamation text-amber-300 text-xl"></i>
         <div>
@@ -217,204 +215,217 @@
   </div>
 
   <!-- Navigation Tabs -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-4 mt-3 no-print relative z-10">
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 mt-3 no-print relative z-10">
     <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none justify-between sm:justify-start">
       <div class="flex items-center gap-2">
-        <button onclick="switchTab('milk')" id="tabMilkBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-bottle-droplet text-base"></i><span data-i18n="tabMilk">उत्पाद व दूध बिक्री</span>
+        <button onclick="switchTab('milk')" id="tabMilkBtn" class="px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 border">
+          <i class="fa-solid fa-bottle-droplet"></i><span data-i18n="tabMilk">उत्पाद व दूध बिक्री</span>
         </button>
-        <button onclick="switchTab('expense')" id="tabExpenseBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-wallet text-base"></i><span data-i18n="tabExpense">खर्च / खरीद</span>
+        <button onclick="switchTab('expense')" id="tabExpenseBtn" class="px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 border">
+          <i class="fa-solid fa-wallet"></i><span data-i18n="tabExpense">खर्च / खरीद</span>
         </button>
-        <button onclick="switchTab('labour')" id="tabLabourBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-user-group text-base"></i><span data-i18n="tabLabour">मजदूर</span>
+        <button onclick="switchTab('labour')" id="tabLabourBtn" class="px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 border">
+          <i class="fa-solid fa-user-group"></i><span data-i18n="tabLabour">मजदूर</span>
         </button>
-        <button onclick="switchTab('cattle')" id="tabCattleBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-cow text-base"></i><span data-i18n="tabCattle">पशु व बछड़ा</span>
+        <button onclick="switchTab('cattle')" id="tabCattleBtn" class="px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 border">
+          <i class="fa-solid fa-cow"></i><span data-i18n="tabCattle">पशु व बछड़ा</span>
         </button>
-        <button onclick="switchTab('stock')" id="tabStockBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2">
-          <i class="fa-solid fa-wheat-awn text-base"></i><span data-i18n="tabStock">चारा स्टॉक</span>
+        <button onclick="switchTab('stock')" id="tabStockBtn" class="px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 border">
+          <i class="fa-solid fa-wheat-awn"></i><span data-i18n="tabStock">चारा स्टॉक</span>
         </button>
       </div>
-      <button onclick="switchTab('khata')" id="tabKhataBtn" class="px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 ml-auto sm:ml-4 shadow-sm border-2">
-        <i class="fa-solid fa-book-bookmark text-base"></i><span data-i18n="tabKhata">उधारी बहीखाता</span>
+      <button onclick="switchTab('khata')" id="tabKhataBtn" class="px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 ml-auto sm:ml-4 border">
+        <i class="fa-solid fa-book-bookmark"></i><span data-i18n="tabKhata">उधारी बहीखाता</span>
       </button>
     </div>
 
     <!-- TAB 1: MILK & PRODUCT SALE -->
     <section id="tabMilk" class="mt-4 space-y-4">
-      <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white p-3.5 rounded-2xl shadow border-2 border-emerald-600 grid grid-cols-3 gap-2 text-center">
-        <div>
-          <span class="text-[10px] text-emerald-300 font-bold block uppercase" data-i18n="statTodayProduced">आज दूध निकला</span>
-          <span class="text-lg sm:text-2xl font-black text-amber-300" id="dispTodayProduced">0 L</span>
+      <!-- Enhanced Stats Banner + Quick Revenue Chip -->
+      <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white p-4 rounded-2xl shadow-md border border-emerald-600/70 space-y-3">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div>
+            <span class="text-[10px] sm:text-xs text-emerald-300 font-bold block uppercase" data-i18n="statTodayProduced">आज दूध निकला</span>
+            <span class="text-lg sm:text-2xl font-black text-amber-300" id="dispTodayProduced">0.0 L</span>
+          </div>
+          <div class="border-x border-slate-700/80">
+            <span class="text-[10px] sm:text-xs text-emerald-300 font-bold block uppercase" data-i18n="statTodaySold">आज बिका दूध</span>
+            <span class="text-lg sm:text-2xl font-black text-white" id="dispTodaySold">0.0 L</span>
+          </div>
+          <div>
+            <span class="text-[10px] sm:text-xs text-emerald-300 font-bold block uppercase" data-i18n="statTodayBalance">बचा / उपयोग</span>
+            <span class="text-lg sm:text-2xl font-black text-emerald-400" id="dispTodayBalance">0.0 L</span>
+          </div>
         </div>
-        <div class="border-x border-slate-700">
-          <span class="text-[10px] text-emerald-300 font-bold block uppercase" data-i18n="statTodaySold">आज बिका दूध</span>
-          <span class="text-lg sm:text-2xl font-black text-white" id="dispTodaySold">0 L</span>
-        </div>
-        <div>
-          <span class="text-[10px] text-emerald-300 font-bold block uppercase" data-i18n="statTodayBalance">बचा / उपयोग</span>
-          <span class="text-lg sm:text-2xl font-black text-emerald-400" id="dispTodayBalance">0 L</span>
+        <div class="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-emerald-200/90 font-semibold">
+            <i class="fa-solid fa-coins text-amber-300 mr-1"></i> <span data-i18n="statTodaySaleAmt">चुनी तिथि बिक्री:</span> <strong class="text-amber-300 text-sm" id="dispTodaySaleRevenue">₹0</strong>
+          </span>
+          <span class="text-slate-300 font-semibold">
+            <span data-i18n="statTodayCashDue">जमा:</span> <strong class="text-emerald-300" id="dispTodayPaidSum">₹0</strong> •
+            <span data-i18n="lblDueAmount">उधारी ₹:</span> <strong class="text-rose-300" id="dispTodayDueSum">₹0</strong>
+          </span>
         </div>
       </div>
 
       <!-- BIG RECTANGLE CLICKABLE CARD: MILK ENTRY -->
-      <div onclick="openMilkModal()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white p-4 rounded-2xl border-2 border-emerald-400/90 ring-1 ring-amber-300/20 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center text-xl font-black shadow border border-amber-200 group-hover:rotate-6 transition">
+      <div onclick="openMilkModal()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white p-4 rounded-2xl border border-emerald-400/80 ring-1 ring-amber-300/15 shadow-sm cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center text-lg sm:text-xl font-black shadow border border-amber-200 shrink-0 group-hover:rotate-6 transition">
             <i class="fa-solid fa-bottle-droplet"></i>
           </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-1.5" data-i18n="addMilkCardTitle">
+          <div class="truncate">
+            <h3 class="text-sm sm:text-base font-extrabold text-white truncate" data-i18n="addMilkCardTitle">
               + नया दूध व डेयरी उत्पाद बिक्री दर्ज करें
             </h3>
-            <p class="text-[11px] text-emerald-200" data-i18n="addMilkCardSub">यहाँ क्लिक करके तुरंत दूध, घी, पनीर या प्लांट बिक्री का बिल बनाएं</p>
+            <p class="text-[11px] text-emerald-100/90 truncate" data-i18n="addMilkCardSub">यहाँ क्लिक करके तुरंत दूध, घी, पनीर या प्लांट बिक्री का बिल बनाएं</p>
           </div>
         </div>
-        <span class="bg-emerald-950/90 border border-amber-300/80 text-amber-300 text-xs font-black px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1">
+        <span class="bg-emerald-950/90 border border-amber-300/80 text-amber-300 text-xs font-black px-3 sm:px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1 ml-2">
           <span class="hidden sm:inline" data-i18n="openForm">फॉर्म खोलें</span> <i class="fa-solid fa-arrow-right"></i>
         </span>
       </div>
 
-      <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b flex flex-wrap justify-between items-center gap-2">
+      <!-- Clean Sales List Container -->
+      <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-3.5 bg-slate-50/90 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2.5">
           <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="salesRecords">बिक्री रिकॉर्ड्स</span>
+            <span class="font-extrabold text-slate-800 text-xs sm:text-sm" data-i18n="salesRecords">बिक्री रिकॉर्ड्स</span>
             <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full border border-emerald-300" id="milkRecordCount">0</span>
           </div>
-          <!-- Date & Month Filter Bar for Sales -->
+
+          <!-- Compact Date & Month Filter Bar -->
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <button type="button" onclick="setQuickFilter('milk', 'all')" id="milkFilterAllBtn" class="px-2.5 py-1 rounded-lg font-extrabold bg-emerald-800 text-white border border-emerald-400">All</button>
-            <button type="button" onclick="setQuickFilter('milk', 'today')" id="milkFilterTodayBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
-            <button type="button" onclick="setQuickFilter('milk', 'month')" id="milkFilterMonthBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltMonth">महीना</button>
-            <input type="date" id="milkFilterDate" onchange="onCustomFilterInput('milk', 'date')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
-            <input type="month" id="milkFilterMonth" onchange="onCustomFilterInput('milk', 'month')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
-            <button type="button" onclick="clearRecordFilter('milk')" title="फ़िल्टर हटाएं" class="px-2 py-1 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-300">✕</button>
+            <button type="button" onclick="setQuickFilter('milk', 'all')" id="milkFilterAllBtn" class="px-2.5 py-1.5 rounded-xl font-extrabold bg-emerald-800 text-white border border-emerald-400">All</button>
+            <button type="button" onclick="setQuickFilter('milk', 'today')" id="milkFilterTodayBtn" class="px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
+            <button type="button" onclick="setQuickFilter('milk', 'month')" id="milkFilterMonthBtn" class="px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltMonth">महीना</button>
+            <input type="date" id="milkFilterDate" onchange="onCustomFilterInput('milk', 'date')" class="w-32 sm:w-36 border border-slate-300 rounded-xl px-2 py-1 text-xs font-bold bg-white text-slate-800" />
+            <input type="month" id="milkFilterMonth" onchange="onCustomFilterInput('milk', 'month')" class="w-32 sm:w-36 border border-slate-300 rounded-xl px-2 py-1 text-xs font-bold bg-white text-slate-800" />
+            <button type="button" onclick="clearRecordFilter('milk')" title="फ़िल्टर हटाएं" class="px-2.5 py-1.5 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-300">✕</button>
           </div>
         </div>
-        <div id="milkHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="milkHeadingList" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
     <!-- TAB 2: EXPENSES -->
     <section id="tabExpense" class="mt-4 hidden space-y-4">
-      <div onclick="openExpenseModal()" class="w-full bg-purple-900 hover:bg-purple-800 text-white p-4 rounded-2xl border-2 border-purple-400/90 ring-1 ring-amber-300/20 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 bg-amber-400 text-purple-950 rounded-xl flex items-center justify-center text-xl font-black shadow border border-amber-200 group-hover:rotate-6 transition">
+      <div onclick="openExpenseModal()" class="w-full bg-purple-900 hover:bg-purple-800 text-white p-4 rounded-2xl border border-purple-400/80 ring-1 ring-amber-300/15 shadow-sm cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 bg-amber-400 text-purple-950 rounded-xl flex items-center justify-center text-lg sm:text-xl font-black shadow border border-amber-200 shrink-0 group-hover:rotate-6 transition">
             <i class="fa-solid fa-wallet"></i>
           </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-1.5" data-i18n="addExpenseCardTitle">
+          <div class="truncate">
+            <h3 class="text-sm sm:text-base font-extrabold text-white truncate" data-i18n="addExpenseCardTitle">
               + नया फार्म खरीद व दैनिक खर्च दर्ज करें
             </h3>
-            <p class="text-[11px] text-purple-200" data-i18n="addExpenseCardSub">यहाँ क्लिक करके चारा, दवा, बिजली, मजदूर या अन्य खर्च जोड़ें</p>
+            <p class="text-[11px] text-purple-100/90 truncate" data-i18n="addExpenseCardSub">यहाँ क्लिक करके चारा, दवा, बिजली, मजदूर या अन्य खर्च जोड़ें</p>
           </div>
         </div>
-        <span class="bg-purple-950 border border-amber-300/80 text-amber-300 text-xs font-black px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1">
+        <span class="bg-purple-950 border border-amber-300/80 text-amber-300 text-xs font-black px-3 sm:px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1 ml-2">
           <span class="hidden sm:inline" data-i18n="openForm">फॉर्म खोलें</span> <i class="fa-solid fa-arrow-right"></i>
         </span>
       </div>
 
-      <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b flex flex-wrap justify-between items-center gap-2">
+      <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-3.5 bg-slate-50/90 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2.5">
           <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="expenseList">खर्च सूची</span>
+            <span class="font-extrabold text-slate-800 text-xs sm:text-sm" data-i18n="expenseList">खर्च सूची</span>
             <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full border border-purple-300" id="expRecordCount">0</span>
           </div>
-          <!-- Date & Month Filter Bar for Expenses -->
+
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <button type="button" onclick="setQuickFilter('expense', 'all')" id="expFilterAllBtn" class="px-2.5 py-1 rounded-lg font-extrabold bg-purple-900 text-white border border-purple-400">All</button>
-            <button type="button" onclick="setQuickFilter('expense', 'today')" id="expFilterTodayBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
-            <button type="button" onclick="setQuickFilter('expense', 'month')" id="expFilterMonthBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltMonth">महीना</button>
-            <input type="date" id="expFilterDate" onchange="onCustomFilterInput('expense', 'date')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
-            <input type="month" id="expFilterMonth" onchange="onCustomFilterInput('expense', 'month')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
-            <button type="button" onclick="clearRecordFilter('expense')" title="फ़िल्टर हटाएं" class="px-2 py-1 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-300">✕</button>
+            <button type="button" onclick="setQuickFilter('expense', 'all')" id="expFilterAllBtn" class="px-2.5 py-1.5 rounded-xl font-extrabold bg-purple-900 text-white border border-purple-400">All</button>
+            <button type="button" onclick="setQuickFilter('expense', 'today')" id="expFilterTodayBtn" class="px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
+            <button type="button" onclick="setQuickFilter('expense', 'month')" id="expFilterMonthBtn" class="px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltMonth">महीना</button>
+            <input type="date" id="expFilterDate" onchange="onCustomFilterInput('expense', 'date')" class="w-32 sm:w-36 border border-slate-300 rounded-xl px-2 py-1 text-xs font-bold bg-white text-slate-800" />
+            <input type="month" id="expFilterMonth" onchange="onCustomFilterInput('expense', 'month')" class="w-32 sm:w-36 border border-slate-300 rounded-xl px-2 py-1 text-xs font-bold bg-white text-slate-800" />
+            <button type="button" onclick="clearRecordFilter('expense')" title="फ़िल्टर हटाएं" class="px-2.5 py-1.5 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-300">✕</button>
           </div>
         </div>
-        <div id="expenseHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="expenseHeadingList" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
     <!-- TAB 3: LABOUR -->
     <section id="tabLabour" class="mt-4 hidden space-y-4">
-      <div onclick="openLabourModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-2xl border-2 border-cyan-400/90 ring-1 ring-cyan-300/20 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 bg-cyan-400 text-slate-950 rounded-xl flex items-center justify-center text-xl font-black shadow border border-cyan-200 group-hover:rotate-6 transition">
+      <div onclick="openLabourModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-2xl border border-cyan-400/80 ring-1 ring-cyan-300/15 shadow-sm cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 bg-cyan-400 text-slate-950 rounded-xl flex items-center justify-center text-lg sm:text-xl font-black shadow border border-cyan-200 shrink-0 group-hover:rotate-6 transition">
             <i class="fa-solid fa-user-plus"></i>
           </div>
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-1.5" data-i18n="addLabourCardTitle">
+          <div class="truncate">
+            <h3 class="text-sm sm:text-base font-extrabold text-white truncate" data-i18n="addLabourCardTitle">
               + नया मजदूर / कर्मचारी प्रोफाइल जोड़ें
             </h3>
-            <p class="text-[11px] text-cyan-200" data-i18n="addLabourCardSub">यहाँ क्लिक करके कर्मचारी का नाम, सैलरी, जॉइनिंग व वेतन अलर्ट सेट करें</p>
+            <p class="text-[11px] text-cyan-100/90 truncate" data-i18n="addLabourCardSub">यहाँ क्लिक करके कर्मचारी का नाम, सैलरी, जॉइनिंग व वेतन अलर्ट सेट करें</p>
           </div>
         </div>
-        <span class="bg-slate-950 border border-cyan-300/80 text-cyan-300 text-xs font-black px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1">
+        <span class="bg-slate-950 border border-cyan-300/80 text-cyan-300 text-xs font-black px-3 sm:px-3.5 py-2 rounded-xl shadow shrink-0 flex items-center gap-1 ml-2">
           <span class="hidden sm:inline" data-i18n="openForm">फॉर्म खोलें</span> <i class="fa-solid fa-arrow-right"></i>
         </span>
       </div>
 
-      <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="registeredLabour">पंजीकृत मजदूर</span>
-          <span class="text-xs bg-slate-200 text-slate-800 font-bold px-2.5 py-0.5 rounded-full border border-slate-400" id="labourRecordCount">0</span>
+      <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-3.5 bg-slate-50/90 border-b border-slate-200 flex justify-between items-center">
+          <span class="font-extrabold text-slate-800 text-xs sm:text-sm" data-i18n="registeredLabour">पंजीकृत मजदूर</span>
+          <span class="text-xs bg-slate-200 text-slate-800 font-bold px-2.5 py-0.5 rounded-full border border-slate-300" id="labourRecordCount">0</span>
         </div>
-        <div id="labourHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="labourHeadingList" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
     <!-- TAB 4: CATTLE MANAGEMENT -->
     <section id="tabCattle" class="mt-4 space-y-4 hidden">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div onclick="openCattleModal()" class="bg-amber-900 hover:bg-amber-800 text-white p-3.5 rounded-2xl border-2 border-amber-400/90 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+        <div onclick="openCattleModal()" class="bg-amber-900 hover:bg-amber-800 text-white p-3.5 rounded-2xl border border-amber-400/80 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg font-black shrink-0 border border-amber-200">
             <i class="fa-solid fa-cow"></i>
           </div>
           <div class="truncate">
             <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnCattleAdd">+ नया पशु जोड़ें</h4>
-            <p class="text-[10px] text-amber-300/80 truncate" data-i18n="btnCattleSub">गाय/भैंस प्रोफाइल, AI व दूध क्षमता</p>
+            <p class="text-[10px] text-amber-200/80 truncate" data-i18n="btnCattleSub">गाय/भैंस प्रोफाइल, AI व दूध क्षमता</p>
           </div>
         </div>
 
-        <div onclick="openCalfModal()" class="bg-blue-900 hover:bg-blue-800 text-white p-3.5 rounded-2xl border-2 border-blue-400/90 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+        <div onclick="openCalfModal()" class="bg-blue-900 hover:bg-blue-800 text-white p-3.5 rounded-2xl border border-blue-400/80 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-blue-300 text-blue-950 flex items-center justify-center text-lg font-black shrink-0 border border-blue-100">
             <i class="fa-solid fa-baby"></i>
           </div>
           <div class="truncate">
             <h4 class="text-xs sm:text-sm font-black text-blue-200" data-i18n="btnCalfAdd">+ बच्चा जन्म दर्ज करें</h4>
-            <p class="text-[10px] text-blue-300/80 truncate" data-i18n="btnCalfSub">कटड़ा/कटिया/बछड़ा व माँ लिंक</p>
+            <p class="text-[10px] text-blue-200/80 truncate" data-i18n="btnCalfSub">कटड़ा/कटिया/बछड़ा व माँ लिंक</p>
           </div>
         </div>
 
-        <div onclick="openSellAnimalModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border-2 border-emerald-400/90 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+        <div onclick="openSellAnimalModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border border-emerald-400/80 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-emerald-400 text-slate-950 flex items-center justify-center text-lg font-black shrink-0 border border-emerald-200">
             <i class="fa-solid fa-hand-holding-dollar"></i>
           </div>
           <div class="truncate">
             <h4 class="text-xs sm:text-sm font-black text-emerald-200" data-i18n="btnSellAnimal">+ पशु बेचें</h4>
-            <p class="text-[10px] text-emerald-300/80 truncate" data-i18n="btnSellSub">खरीदार बिल व उधारी सिंक</p>
+            <p class="text-[10px] text-emerald-200/80 truncate" data-i18n="btnSellSub">खरीदार बिल व उधारी सिंक</p>
           </div>
         </div>
       </div>
 
       <div class="flex items-center justify-between gap-2">
-        <button onclick="openSoldAnimalsFolderModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-400 shadow-sm flex items-center gap-1.5 transition">
+        <button onclick="openSoldAnimalsFolderModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 shadow-sm flex items-center gap-1.5">
           <i class="fa-solid fa-folder-closed text-amber-600"></i> <span data-i18n="soldAnimalsBtn">बेचे गए पशु</span>
         </button>
-        <button onclick="openVetDoctorModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-400 shadow-sm flex items-center gap-1.5 transition">
+        <button onclick="openVetDoctorModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 shadow-sm flex items-center gap-1.5">
           <i class="fa-solid fa-user-doctor text-rose-600"></i> <span data-i18n="vetDirectoryBtn">डॉक्टर संपर्क</span>
         </button>
       </div>
 
-      <!-- Cattle Lists -->
-      <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden p-4 space-y-4">
+      <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 overflow-hidden p-4 space-y-4">
         <div>
-          <h3 class="text-xs font-black uppercase text-amber-950 bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-300 inline-block mb-2" data-i18n="buffaloCategoryHeading">🐃 भैंस व कटड़ा/कटिया</h3>
-          <div id="buffaloHeadingList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          <h3 class="text-xs font-black uppercase text-amber-950 bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-300 inline-block mb-2.5" data-i18n="buffaloCategoryHeading">🐃 भैंस व कटड़ा/कटिया</h3>
+          <div id="buffaloHeadingList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
-        <div class="pt-3 border-t">
-          <h3 class="text-xs font-black uppercase text-emerald-950 bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-300 inline-block mb-2" data-i18n="cowCategoryHeading">🐄 गाय व बछड़ा/बछिया</h3>
-          <div id="cowHeadingList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div class="pt-3 border-t border-slate-200">
+          <h3 class="text-xs font-black uppercase text-emerald-950 bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-300 inline-block mb-2.5" data-i18n="cowCategoryHeading">🐄 गाय व बछड़ा/बछिया</h3>
+          <div id="cowHeadingList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </div>
     </section>
@@ -422,110 +433,110 @@
     <!-- TAB 5: FEED STOCK -->
     <section id="tabStock" class="mt-4 hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div onclick="openStockModal()" class="bg-yellow-900 hover:bg-yellow-800 text-white p-4 rounded-2xl border-2 border-yellow-400/90 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 bg-amber-400 text-yellow-950 rounded-xl flex items-center justify-center text-xl font-black shadow border border-amber-200 group-hover:rotate-6 transition">
+        <div onclick="openStockModal()" class="bg-yellow-900 hover:bg-yellow-800 text-white p-4 rounded-2xl border border-yellow-400/80 shadow-sm cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 bg-amber-400 text-yellow-950 rounded-xl flex items-center justify-center text-xl font-black shadow border border-amber-200 shrink-0 group-hover:rotate-6 transition">
               <i class="fa-solid fa-plus"></i>
             </div>
-            <div>
-              <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="addStockCardTitle">+ चारा / दाना नया स्टॉक जोड़ें</h4>
-              <p class="text-[10px] text-yellow-200" data-i18n="addStockCardSub">भूसा, खली, चोकर व दैनिक खपत सेट करें</p>
+            <div class="truncate">
+              <h4 class="text-xs sm:text-sm font-black text-amber-200 truncate" data-i18n="addStockCardTitle">+ चारा / दाना नया स्टॉक जोड़ें</h4>
+              <p class="text-[10px] text-yellow-200/85 truncate" data-i18n="addStockCardSub">भूसा, खली, चोकर व दैनिक खपत सेट करें</p>
             </div>
           </div>
-          <span class="bg-yellow-950 border border-amber-300/80 text-amber-300 text-xs font-black px-3 py-1.5 rounded-xl shadow flex items-center gap-1">
+          <span class="bg-yellow-950 border border-amber-300/80 text-amber-300 text-xs font-black px-3 py-1.5 rounded-xl shadow flex items-center gap-1 ml-2 shrink-0">
             <span class="hidden sm:inline" data-i18n="openForm">खोलें</span> <i class="fa-solid fa-arrow-right"></i>
           </span>
         </div>
 
-        <div onclick="openRationModal()" class="bg-amber-950 hover:bg-amber-900 text-white p-4 rounded-2xl border-2 border-amber-400/90 shadow-md cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 bg-amber-300 text-slate-950 rounded-xl flex items-center justify-center text-xl font-black shadow border border-amber-100 group-hover:rotate-6 transition">
+        <div onclick="openRationModal()" class="bg-amber-950 hover:bg-amber-900 text-white p-4 rounded-2xl border border-amber-400/80 shadow-sm cursor-pointer flex items-center justify-between transition-all active:scale-[0.99] group">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 bg-amber-300 text-slate-950 rounded-xl flex items-center justify-center text-xl font-black shadow border border-amber-100 shrink-0 group-hover:rotate-6 transition">
               <i class="fa-solid fa-calculator"></i>
             </div>
-            <div>
-              <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="rationCalcCardTitle">स्मार्ट राशन व आहार कैलकुलेटर</h4>
-              <p class="text-[10px] text-amber-200" data-i18n="rationCalcCardSub">वजन व दूध अनुसार संतुलित दाना व भूसा निकालें</p>
+            <div class="truncate">
+              <h4 class="text-xs sm:text-sm font-black text-amber-200 truncate" data-i18n="rationCalcCardTitle">स्मार्ट राशन व आहार कैलकुलेटर</h4>
+              <p class="text-[10px] text-amber-200/85 truncate" data-i18n="rationCalcCardSub">वजन व दूध अनुसार संतुलित दाना व भूसा निकालें</p>
             </div>
           </div>
-          <span class="bg-slate-950 border border-amber-300/80 text-amber-300 text-xs font-black px-3 py-1.5 rounded-xl shadow flex items-center gap-1">
+          <span class="bg-slate-950 border border-amber-300/80 text-amber-300 text-xs font-black px-3 py-1.5 rounded-xl shadow flex items-center gap-1 ml-2 shrink-0">
             <span class="hidden sm:inline" data-i18n="openForm">खोलें</span> <i class="fa-solid fa-arrow-right"></i>
           </span>
         </div>
       </div>
 
-      <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="feedStockHeading">चारा व दाना स्टॉक</span>
-          <span class="text-xs bg-yellow-100 text-yellow-950 font-bold px-2.5 py-0.5 rounded-full border border-yellow-400" id="stockRecordCount">0</span>
+      <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-3.5 bg-slate-50/90 border-b border-slate-200 flex justify-between items-center">
+          <span class="font-extrabold text-slate-800 text-xs sm:text-sm" data-i18n="feedStockHeading">चारा व दाना स्टॉक</span>
+          <span class="text-xs bg-yellow-100 text-yellow-950 font-bold px-2.5 py-0.5 rounded-full border border-yellow-300" id="stockRecordCount">0</span>
         </div>
-        <div id="stockHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="stockHeadingList" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
     <!-- TAB 6: ADVANCED BAHIKHATA -->
     <section id="tabKhata" class="mt-4 hidden space-y-4">
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="bg-emerald-950 text-white p-3 rounded-2xl border-2 border-emerald-500 shadow">
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-emerald-950 text-white p-3.5 rounded-2xl border border-emerald-500/70 shadow-sm">
           <span class="text-[10px] text-emerald-300 font-bold block uppercase" data-i18n="khataReceivableTitle">कुल लेना है (मार्केट)</span>
           <span class="text-base sm:text-xl font-black text-amber-300 mt-1 block" id="khataTotalReceivable">₹0</span>
         </div>
-        <div class="bg-rose-950 text-white p-3 rounded-2xl border-2 border-rose-500 shadow">
+        <div class="bg-rose-950 text-white p-3.5 rounded-2xl border border-rose-500/70 shadow-sm">
           <span class="text-[10px] text-rose-300 font-bold block uppercase" data-i18n="khataPayableTitle">कुल देना है (उधारी)</span>
           <span class="text-base sm:text-xl font-black text-rose-200 mt-1 block" id="khataTotalPayable">₹0</span>
         </div>
-        <div class="bg-slate-900 text-white p-3 rounded-2xl border-2 border-slate-700 shadow">
+        <div class="bg-slate-900 text-white p-3.5 rounded-2xl border border-slate-700 shadow-sm">
           <span class="text-[10px] text-slate-400 font-bold block uppercase" data-i18n="khataNetTitle">नेट संतुलन (Net)</span>
           <span class="text-base sm:text-xl font-black mt-1 block" id="khataNetBalance">₹0</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div onclick="openCustomerPaymentModal()" class="bg-indigo-900 hover:bg-indigo-800 text-white p-3.5 rounded-2xl border-2 border-indigo-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+        <div onclick="openCustomerPaymentModal()" class="bg-indigo-900 hover:bg-indigo-800 text-white p-3.5 rounded-2xl border border-indigo-400/80 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 bg-amber-400 text-indigo-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0 border border-amber-200">
             <i class="fa-solid fa-hand-holding-dollar"></i>
           </div>
           <div class="truncate">
             <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnCustomerPay">+ ग्राहक जमा दर्ज करें</h4>
-            <p class="text-[10px] text-indigo-200 truncate" data-i18n="btnCustomerPaySub">मार्केट से आया रुपया बहीखाते में घटाएं</p>
+            <p class="text-[10px] text-indigo-200/85 truncate" data-i18n="btnCustomerPaySub">मार्केट से आया रुपया बहीखाते में घटाएं</p>
           </div>
         </div>
 
-        <div onclick="openVendorPaymentModal()" class="bg-rose-900 hover:bg-rose-800 text-white p-3.5 rounded-2xl border-2 border-rose-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+        <div onclick="openVendorPaymentModal()" class="bg-rose-900 hover:bg-rose-800 text-white p-3.5 rounded-2xl border border-rose-400/80 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 bg-amber-400 text-rose-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0 border border-amber-200">
             <i class="fa-solid fa-money-bill-transfer"></i>
           </div>
           <div class="truncate">
             <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnVendorPay">+ दुकानदार उधारी चुकाई दर्ज</h4>
-            <p class="text-[10px] text-rose-200 truncate" data-i18n="btnVendorPaySub">दुकानदार को दिया पैसा बहीखाते में घटाएं</p>
+            <p class="text-[10px] text-rose-200/85 truncate" data-i18n="btnVendorPaySub">दुकानदार को दिया पैसा बहीखाते में घटाएं</p>
           </div>
         </div>
 
-        <div onclick="openSettledKhataModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border-2 border-emerald-400 shadow-md cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
+        <div onclick="openSettledKhataModal()" class="bg-emerald-900 hover:bg-emerald-800 text-white p-3.5 rounded-2xl border border-emerald-400/80 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 bg-emerald-400 text-slate-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0 border border-emerald-200">
             <i class="fa-solid fa-circle-check"></i>
           </div>
           <div class="truncate">
             <h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnSettledKhata">चुकता खाते (Settled)</h4>
-            <p class="text-[10px] text-emerald-200 truncate" data-i18n="btnSettledSub">जिनका बैलेंस शून्य हो चुका है</p>
+            <p class="text-[10px] text-emerald-200/85 truncate" data-i18n="btnSettledSub">जिनका बैलेंस शून्य हो चुका है</p>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-          <div class="p-3 bg-emerald-50 border-b flex justify-between items-center">
+        <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-3.5 bg-emerald-50/90 border-b border-emerald-200 flex justify-between items-center">
             <span class="font-extrabold text-emerald-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-down-left text-emerald-700"></i> <span data-i18n="custDueHeading">ग्राहक बकाया (मार्केट से लेना है)</span></span>
-            <span class="text-xs bg-emerald-200 text-emerald-900 font-bold px-2 py-0.5 rounded-full border border-emerald-400" id="khataCustomerCount">0</span>
+            <span class="text-xs bg-emerald-200 text-emerald-900 font-bold px-2.5 py-0.5 rounded-full border border-emerald-300" id="khataCustomerCount">0</span>
           </div>
-          <div id="khataCustomerList" class="p-3 space-y-2 max-h-[500px] overflow-y-auto"></div>
+          <div id="khataCustomerList" class="p-3.5 space-y-2.5 max-h-[500px] overflow-y-auto"></div>
         </div>
 
-        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-          <div class="p-3 bg-rose-50 border-b flex justify-between items-center">
+        <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-3.5 bg-rose-50/90 border-b border-rose-200 flex justify-between items-center">
             <span class="font-extrabold text-rose-950 text-xs sm:text-sm flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right text-rose-700"></i> <span data-i18n="vendorDueHeading">दुकानदार उधारी (मुझे देना बाकी है)</span></span>
-            <span class="text-xs bg-rose-200 text-rose-900 font-bold px-2 py-0.5 rounded-full border border-rose-400" id="khataVendorCount">0</span>
+            <span class="text-xs bg-rose-200 text-rose-900 font-bold px-2.5 py-0.5 rounded-full border border-rose-300" id="khataVendorCount">0</span>
           </div>
-          <div id="khataVendorList" class="p-3 space-y-2 max-h-[500px] overflow-y-auto"></div>
+          <div id="khataVendorList" class="p-3.5 space-y-2.5 max-h-[500px] overflow-y-auto"></div>
         </div>
       </div>
     </section>
@@ -1510,6 +1521,8 @@
         statTodayProduced: "आज दूध निकला",
         statTodaySold: "आज बिका दूध",
         statTodayBalance: "बचा / उपयोग",
+        statTodaySaleAmt: "चुनी तिथि बिक्री:",
+        statTodayCashDue: "जमा:",
         addMilkCardTitle: "+ नया दूध व डेयरी उत्पाद बिक्री दर्ज करें",
         addMilkCardSub: "यहाँ क्लिक करके तुरंत दूध, घी, पनीर या प्लांट बिक्री का बिल बनाएं",
         openForm: "फॉर्म खोलें",
@@ -1691,6 +1704,8 @@
         statTodayProduced: "Milk Produced",
         statTodaySold: "Milk Sold",
         statTodayBalance: "Left / Farm Use",
+        statTodaySaleAmt: "Selected Date Sales:",
+        statTodayCashDue: "Paid:",
         addMilkCardTitle: "+ Record Milk & Product Sale",
         addMilkCardSub: "Click here to generate instant sale slip for milk, ghee, paneer or plant",
         openForm: "Open Form",
@@ -1898,9 +1913,9 @@
       const isMilk = section === 'milk';
       const prefix = isMilk ? 'milkFilter' : 'expFilter';
       const activeTheme = isMilk
-        ? 'px-2.5 py-1 rounded-lg font-extrabold bg-emerald-800 text-white border border-emerald-400'
-        : 'px-2.5 py-1 rounded-lg font-extrabold bg-purple-900 text-white border border-purple-400';
-      const inactiveTheme = 'px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300';
+        ? 'px-2.5 py-1.5 rounded-xl font-extrabold bg-emerald-800 text-white border border-emerald-400'
+        : 'px-2.5 py-1.5 rounded-xl font-extrabold bg-purple-900 text-white border border-purple-400';
+      const inactiveTheme = 'px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300';
 
       const state = recordFilterState[section];
       const allBtn = document.getElementById(prefix + 'AllBtn');
@@ -2060,7 +2075,7 @@
             const isPay = row.type === 'payment';
             const photoBtn = row.proofPic ? `<button type="button" onclick="openProofImageModal('${row.proofPic}', '${displayName} - ${row.date}')" class="text-[11px] bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded border border-amber-300 ml-1">📸 फोटो</button>` : '';
             return `
-              <div class="p-3 rounded-2xl border-2 ${isPay ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'} flex items-center justify-between gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-2xl border ${isPay ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'} flex items-center justify-between gap-3 text-xs sm:text-sm">
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-[10px] font-black px-2 py-0.5 rounded ${isPay ? 'bg-emerald-200 text-emerald-950' : 'bg-slate-200 text-slate-800'}">#${idx + 1} • ${row.date}</span>
@@ -2174,7 +2189,7 @@
             const isPay = row.type === 'payment';
             const photoBtn = row.proofPic ? `<button type="button" onclick="openProofImageModal('${row.proofPic}', '${displayName} - ${row.date}')" class="text-[11px] bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded border border-amber-300 ml-1">📸 पर्ची</button>` : '';
             return `
-              <div class="p-3 rounded-2xl border-2 ${isPay ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'} flex items-center justify-between gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-2xl border ${isPay ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'} flex items-center justify-between gap-3 text-xs sm:text-sm">
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-[10px] font-black px-2 py-0.5 rounded ${isPay ? 'bg-emerald-200 text-emerald-950' : 'bg-rose-100 text-rose-900'}">#${idx + 1} • ${row.date}</span>
@@ -2901,6 +2916,12 @@
     function selectCustomerName(name) {
       const el = document.getElementById('milkCustomer');
       if (el) el.value = name;
+      // Auto-fill phone if available from previous sale
+      const prev = milkData.find(m => cleanKey(m.customer) === cleanKey(name) && m.customerPhone);
+      if (prev && prev.customerPhone) {
+        const phoneEl = document.getElementById('milkCustomerPhone');
+        if (phoneEl && !phoneEl.value) phoneEl.value = prev.customerPhone;
+      }
       document.getElementById('milkCustomerSuggestions')?.classList.add('hidden');
     }
 
@@ -2997,23 +3018,23 @@
       if (isAdmin) {
         if (badge) {
           badge.innerText = "Admin Active";
-          badge.className = "text-[9px] sm:text-[10px] bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-bold border border-emerald-400";
+          badge.className = "text-[9px] sm:text-[10px] bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-bold border border-emerald-400 shrink-0";
         }
         if (statusText) statusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Admin Mode (Full Edit)`;
         if (menuAdminBtnText) menuAdminBtnText.innerText = "Admin Logout";
         if (menuChangePassBtn) menuChangePassBtn.classList.remove('hidden');
         if (setupAdminArea) setupAdminArea.classList.remove('hidden');
-        if (pdfLock) pdfLock.className = "fa-solid fa-unlock text-[10px] text-emerald-200 ml-0.5";
+        if (pdfLock) pdfLock.className = "fa-solid fa-unlock text-[10px] text-emerald-200";
       } else {
         if (badge) {
           badge.innerText = "User Mode";
-          badge.className = "text-[9px] sm:text-[10px] bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-bold border border-slate-600";
+          badge.className = "text-[9px] sm:text-[10px] bg-slate-900/90 text-slate-200 px-2.5 py-0.5 rounded-full font-bold border border-slate-600/80 shrink-0";
         }
         if (statusText) statusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span> User Mode (View Only)`;
         if (menuAdminBtnText) menuAdminBtnText.innerText = "Admin Mode On";
         if (menuChangePassBtn) menuChangePassBtn.classList.add('hidden');
         if (setupAdminArea) setupAdminArea.classList.add('hidden');
-        if (pdfLock) pdfLock.className = "fa-solid fa-lock text-[10px] text-amber-300 ml-0.5";
+        if (pdfLock) pdfLock.className = "fa-solid fa-lock text-[10px] text-amber-300";
       }
       renderAll();
     }
@@ -3479,7 +3500,7 @@
           const rec = custLastRecord[k] || {};
           const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origCustName[k]} - अंतिम चुकता प्रमाण')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1 border border-emerald-300"><i class="fa-solid fa-image"></i> अंतिम रसीद फोटो</button>` : '';
           container.innerHTML += `
-            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm gap-2">
+            <div class="p-3.5 bg-slate-50 border rounded-2xl flex items-center justify-between text-xs sm:text-sm gap-2">
               <div onclick="closeSettledKhataModal(); openCustomerPassbook('${k.replace(/'/g, "\\'")}');" class="cursor-pointer flex-1">
                 <h5 class="font-extrabold text-slate-900 hover:text-indigo-700">${origCustName[k]}</h5>
                 <p class="text-xs text-slate-500 font-semibold">अंतिम लेन-देन: ${formatDateTime(rec.timestamp, rec.date)}</p>
@@ -3505,7 +3526,7 @@
           const rec = vendLastRecord[k] || {};
           const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origVendName[k]} - अंतिम पर्ची')" class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1 border border-rose-300"><i class="fa-solid fa-image"></i> अंतिम पर्ची फोटो</button>` : '';
           container.innerHTML += `
-            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm gap-2">
+            <div class="p-3.5 bg-slate-50 border rounded-2xl flex items-center justify-between text-xs sm:text-sm gap-2">
               <div onclick="closeSettledKhataModal(); openVendorPassbook('${k.replace(/'/g, "\\'")}');" class="cursor-pointer flex-1">
                 <h5 class="font-extrabold text-slate-900 hover:text-rose-700">${origVendName[k]}</h5>
                 <p class="text-xs text-slate-500 font-semibold">अंतिम भुगतान: ${formatDateTime(rec.timestamp, rec.date)}</p>
@@ -4139,20 +4160,32 @@
 
     function renderMilkSummaryStats() {
       const selDate = document.getElementById('milkDate')?.value || today;
-      let prod = 0, sold = 0;
+      let prod = 0, sold = 0, saleRev = 0, paidSum = 0, dueSum = 0;
+
       cattleData.forEach(c => {
         if (!c.status || c.status.includes('दूध दे रही')) prod += parseFloat(c.milk || 0);
       });
+
       milkData.forEach(m => {
-        if (m.date === selDate && (!m.itemName || m.itemName.includes('दूध'))) sold += parseFloat(m.qty || 0);
+        if (m.date === selDate) {
+          if (!m.itemName || m.itemName.includes('दूध')) sold += parseFloat(m.qty || 0);
+          saleRev += parseFloat(m.total || 0);
+          paidSum += parseFloat(m.paidAmount || 0);
+          dueSum += parseFloat(m.dueAmount != null ? m.dueAmount : m.total) || 0;
+        }
       });
+
       const bal = prod - sold;
       const setText = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text; };
       setText('dispTodayProduced', prod.toFixed(1) + ' L');
       setText('dispTodaySold', sold.toFixed(1) + ' L');
       setText('dispTodayBalance', (bal >= 0 ? bal.toFixed(1) : '0.0') + ' L');
+      setText('dispTodaySaleRevenue', '₹' + saleRev.toLocaleString('en-IN'));
+      setText('dispTodayPaidSum', '₹' + paidSum.toLocaleString('en-IN'));
+      setText('dispTodayDueSum', '₹' + dueSum.toLocaleString('en-IN'));
     }
 
+    // Clean, Spacious & Less-Crowded Sale Cards
     function renderMilk() {
       const c = document.getElementById('milkHeadingList');
       if (!c) return;
@@ -4163,20 +4196,30 @@
         c.innerHTML = '<div class="col-span-full text-xs text-slate-400 text-center py-6">चुनी गई तारीख या महीने में कोई बिक्री रिकॉर्ड नहीं है।</div>';
       } else {
         filteredMilk.forEach(x => {
-          const itm = x.itemName || 'दूध';
+          const itm = x.itemName || 'दूध (Milk)';
           const custKey = cleanKey(x.customer);
-          const proofHtml = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.customer} - रसीद')" class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-xs font-bold border border-emerald-300"><i class="fa-solid fa-image"></i> रसीद फोटो</button>` : '';
+          const dueVal = parseFloat(x.dueAmount) || 0;
+          const statusChip = dueVal > 0
+            ? `<span class="text-[11px] font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">उधारी ₹${dueVal}</span>`
+            : `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">जमा ✓</span>`;
+
+          const proofHtml = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.customer} - रसीद')" class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-300"><i class="fa-solid fa-image"></i> रसीद फोटो देखें</button>` : '';
+
           const pop = `
             <div class="space-y-3 text-xs sm:text-sm">
               <div class="p-3 bg-slate-50 border rounded-xl flex justify-between items-start">
-                <div><span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${itm}</span><h4 class="font-black text-slate-900 text-base mt-1">${x.customer}</h4></div>
-                <span class="text-xs font-bold px-2.5 py-1 rounded ${x.dueAmount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${x.dueAmount > 0 ? 'उधारी: ₹' + x.dueAmount : 'पूर्ण भुगतान'}</span>
+                <div>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${itm}</span>
+                  <h4 class="font-black text-slate-900 text-base mt-1">${x.customer}</h4>
+                  ${x.customerPhone ? `<p class="text-xs text-slate-500 mt-0.5">📱 ${x.customerPhone}</p>` : ''}
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded ${dueVal > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${dueVal > 0 ? 'उधारी: ₹' + dueVal : 'पूर्ण भुगतान'}</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="p-2.5 bg-slate-50 rounded-lg border"><b>तारीख:</b> ${x.date} (${x.shift})</div>
                 <div class="p-2.5 bg-slate-50 rounded-lg border"><b>रेट:</b> ₹${x.rate}</div>
                 <div class="p-2.5 bg-slate-50 rounded-lg border"><b>मात्रा:</b> ${x.qty}</div>
-                <div class="p-2.5 bg-emerald-50 rounded-lg border text-emerald-900 font-bold"><b>कुल:</b> ₹${x.total}</div>
+                <div class="p-2.5 bg-emerald-50 rounded-lg border text-emerald-900 font-bold"><b>कुल बिल:</b> ₹${x.total}</div>
               </div>
               <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
                 <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow border border-emerald-300">
@@ -4197,23 +4240,36 @@
           `;
 
           c.innerHTML += `
-            <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm hover:border-emerald-600 transition">
-              <div onclick="openUniversalModal('${x.customer}', '${itm} • ${x.date}', \`${pop.replace(/"/g, '&quot;')}\`)" class="truncate cursor-pointer flex-1">
-                <div class="flex items-center gap-2"><span class="text-[10px] font-black bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">${itm}</span><h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.customer} ${x.proofPic ? '📸' : ''}</h4></div>
-                <p class="text-xs text-slate-500 mt-1">${x.date} • ${x.shift} • <b>₹${x.total}</b></p>
+            <div onclick="openUniversalModal('${x.customer}', '${itm} • ${x.date}', \`${pop.replace(/"/g, '&quot;')}\`)" class="bg-white p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow transition cursor-pointer flex flex-col justify-between gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h4 class="font-extrabold text-slate-900 truncate text-sm sm:text-base">${x.customer}</h4>
+                    ${x.proofPic ? '<span class="text-xs">📸</span>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-500 font-medium mt-0.5 truncate">${itm} • ${x.qty} × ₹${x.rate}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-black text-slate-950 text-sm sm:text-base block">₹${x.total}</span>
+                  ${statusChip}
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                </button>
-                ${isAdmin ? `
-                  <button onclick="editMilkEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                    <i class="fa-solid fa-pen text-xs"></i>
+
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <span>${x.date} • ${x.shift}</span>
+                <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                  <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-200 flex items-center justify-center">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
                   </button>
-                  <button onclick="deleteMilkEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                    <i class="fa-solid fa-trash text-xs"></i>
-                  </button>
-                ` : ''}
+                  ${isAdmin ? `
+                    <button onclick="editMilkEntry('${x.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 flex items-center justify-center">
+                      <i class="fa-solid fa-pen text-[10px]"></i>
+                    </button>
+                    <button onclick="deleteMilkEntry('${x.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 flex items-center justify-center">
+                      <i class="fa-solid fa-trash text-[10px]"></i>
+                    </button>
+                  ` : ''}
+                </div>
               </div>
             </div>
           `;
@@ -4282,6 +4338,7 @@
       }).finally(() => { if (btn) btn.disabled = false; });
     }
 
+    // Clean, Spacious Expense Cards
     function renderExpense() {
       const c = document.getElementById('expenseHeadingList');
       if (!c) return;
@@ -4292,22 +4349,39 @@
         c.innerHTML = '<div class="col-span-full text-xs text-slate-400 text-center py-6">चुनी गई तारीख या महीने में कोई खर्च रिकॉर्ड नहीं है।</div>';
       } else {
         filteredExp.forEach(x => {
-          const proofBadge = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.detail}')" class="text-purple-700 bg-purple-100 px-2 py-0.5 rounded text-xs font-bold ml-1 border border-purple-300">📸 पर्ची</button>` : '';
+          const isDue = x.paymentMode === 'दुकानदार उधारी (Vendor Due)';
+          const modeBadge = isDue
+            ? `<span class="text-[11px] font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">उधारी</span>`
+            : `<span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">${x.paymentMode || 'Cash'}</span>`;
+          const proofBadge = x.proofPic ? `<button onclick="event.stopPropagation(); openProofImageModal('${x.proofPic}', '${x.detail}')" class="text-purple-700 bg-purple-50 px-2 py-0.5 rounded text-[11px] font-bold border border-purple-200">📸 पर्ची</button>` : '';
+
           c.innerHTML += `
-            <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
-              <div class="truncate flex-1">
-                <h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.detail} ${proofBadge}</h4>
-                <p class="text-xs text-slate-500 mt-0.5">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 hover:border-purple-400 shadow-sm transition flex flex-col justify-between gap-2.5 text-xs sm:text-sm">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <h4 class="font-extrabold text-slate-900 truncate text-sm sm:text-base">${x.detail}</h4>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-black text-purple-950 text-sm sm:text-base block">₹${x.amount}</span>
+                  ${modeBadge}
+                </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0 ml-2">
-                <span class="font-bold text-purple-950 text-sm sm:text-base">₹${x.amount}</span>
+
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <div class="flex items-center gap-1.5">
+                  <span>${x.date}</span>
+                  ${proofBadge}
+                </div>
                 ${isAdmin ? `
-                  <button onclick="editExpenseEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                    <i class="fa-solid fa-pen text-xs"></i>
-                  </button>
-                  <button onclick="deleteExpenseEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                    <i class="fa-solid fa-trash text-xs"></i>
-                  </button>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="editExpenseEntry('${x.id}')" title="एडिट" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 flex items-center justify-center">
+                      <i class="fa-solid fa-pen text-[10px]"></i>
+                    </button>
+                    <button onclick="deleteExpenseEntry('${x.id}')" title="डिलीट" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 flex items-center justify-center">
+                      <i class="fa-solid fa-trash text-[10px]"></i>
+                    </button>
+                  </div>
                 ` : ''}
               </div>
             </div>
@@ -4349,15 +4423,15 @@
         if (d <= 3 && s.qty > 0) low.push(`${s.name} मात्र ${d} दिन बाकी!`);
 
         c.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
-            <div><h4 class="font-bold text-slate-900 text-sm sm:text-base">${s.name}</h4><p class="text-xs text-slate-500">${d} दिन शेष</p></div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex justify-between items-center text-xs sm:text-sm">
+            <div><h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${s.name}</h4><p class="text-xs text-slate-500">${d} दिन शेष</p></div>
             <div class="flex items-center gap-2">
               <span class="font-black text-amber-950 text-sm sm:text-base">${s.qty} ${s.unit}</span>
               ${isAdmin ? `
-                <button onclick="editStockItem('${s.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                <button onclick="editStockItem('${s.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 flex items-center justify-center">
                   <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteStockItem('${s.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                <button onclick="deleteStockItem('${s.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 flex items-center justify-center">
                   <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
@@ -4397,7 +4471,7 @@
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
         target.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm hover:border-amber-600 transition shadow-sm">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex justify-between items-center text-xs sm:text-sm hover:border-amber-500 transition shadow-sm">
             <div onclick="openAnimalLifeHistory('${c.id}', false)" class="cursor-pointer flex-1">
               <div class="flex items-center gap-2">
                 <h4 class="font-black text-slate-900 text-sm sm:text-base">टैग: ${c.tag}</h4>
@@ -4412,10 +4486,10 @@
                 <p class="text-[10px] text-slate-400 mt-0.5 font-bold">${c.pregStatus || 'खाली'}</p>
               </div>
               ${isAdmin ? `
-                <button onclick="editCattleProfile('${c.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                <button onclick="editCattleProfile('${c.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 flex items-center justify-center">
                   <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteCattleRecord('${c.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                <button onclick="deleteCattleRecord('${c.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 flex items-center justify-center">
                   <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
@@ -4428,7 +4502,7 @@
         const isBuf = (c.categoryType || '').includes('भैंस');
         const target = isBuf ? bList : cList;
         target.innerHTML += `
-          <div class="bg-blue-50/50 p-3.5 rounded-2xl border-2 border-blue-200 flex justify-between items-center text-xs sm:text-sm hover:border-blue-600 transition shadow-sm">
+          <div class="bg-blue-50/50 p-3.5 rounded-2xl border border-blue-200 flex justify-between items-center text-xs sm:text-sm hover:border-blue-500 transition shadow-sm">
             <div onclick="openAnimalLifeHistory('${c.id}', true)" class="cursor-pointer flex-1">
               <div class="flex items-center gap-2"><h4 class="font-black text-blue-950 text-sm sm:text-base">👶 टैग: ${c.tag}</h4>${c.photo ? '<span class="text-xs bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded">📸</span>' : ''}</div>
               <p class="text-xs text-blue-800 mt-1">माता: #${c.motherTag} • जन्म: ${c.birthDate || '-'}</p>
@@ -4436,10 +4510,10 @@
             <div class="flex items-center gap-2 shrink-0 ml-2">
               <span class="text-xs font-bold text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded">${c.gender}</span>
               ${isAdmin ? `
-                <button onclick="openPromoteCalfModal('${c.id}')" title="मुख्य पशु में बदलें" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1.5 rounded-xl shadow border border-amber-500 flex items-center gap-1 transition">
+                <button onclick="openPromoteCalfModal('${c.id}')" title="मुख्य पशु में बदलें" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1.5 rounded-xl shadow border border-amber-500 flex items-center gap-1">
                   <i class="fa-solid fa-arrow-up-right-dots"></i> प्रमोट
                 </button>
-                <button onclick="deleteCalfRecord('${c.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                <button onclick="deleteCalfRecord('${c.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 flex items-center justify-center">
                   <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
@@ -4546,15 +4620,15 @@
       c.innerHTML = '';
       labourProfiles.forEach(l => {
         c.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
-            <div><h4 class="font-bold text-slate-900 text-sm sm:text-base">${l.name}</h4><p class="text-xs text-slate-500">${l.phone}</p></div>
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex justify-between items-center text-xs sm:text-sm">
+            <div><h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${l.name}</h4><p class="text-xs text-slate-500">${l.phone}</p></div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-emerald-950 text-sm sm:text-base">₹${l.salary}/माह</span>
               ${isAdmin ? `
-                <button onclick="editLabourProfile('${l.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                <button onclick="editLabourProfile('${l.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 flex items-center justify-center">
                   <i class="fa-solid fa-pen text-xs"></i>
                 </button>
-                <button onclick="deleteLabourProfile('${l.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                <button onclick="deleteLabourProfile('${l.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 flex items-center justify-center">
                   <i class="fa-solid fa-trash text-xs"></i>
                 </button>
               ` : ''}
@@ -4692,7 +4766,7 @@
             const name = origCustName[k];
 
             cList.innerHTML += `
-              <div class="p-3.5 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-emerald-500 transition shadow-sm">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-2xl flex items-center justify-between hover:border-emerald-400 transition shadow-sm">
                 <div onclick="openCustomerPassbook('${k.replace(/'/g, "\\'")}')" class="cursor-pointer flex-1">
                   <h4 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-1.5">
                     <span>${name}</span>
@@ -4702,10 +4776,10 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 ml-2">
                   <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800">लेना: ₹${bal.toFixed(0)}</span>
-                  <button onclick="openCustomerPassbook('${k.replace(/'/g, "\\'")}')" title="पूरी पासबुक व PDF" class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white border border-indigo-300 flex items-center justify-center transition">
+                  <button onclick="openCustomerPassbook('${k.replace(/'/g, "\\'")}')" title="पूरी पासबुक व PDF" class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white border border-indigo-200 flex items-center justify-center">
                     <i class="fa-solid fa-book-open text-xs"></i>
                   </button>
-                  <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
+                  <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-200 flex items-center justify-center">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
                   </button>
                 </div>
@@ -4729,7 +4803,7 @@
             const bal = vendorMap[k].totalDue - vendorMap[k].totalPaid;
             const name = origVendName[k];
             vList.innerHTML += `
-              <div class="p-3.5 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-rose-400 transition shadow-sm">
+              <div class="p-3.5 bg-white border border-slate-200 rounded-2xl flex items-center justify-between hover:border-rose-400 transition shadow-sm">
                 <div onclick="openVendorPassbook('${k.replace(/'/g, "\\'")}')" class="cursor-pointer flex-1">
                   <h4 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-1.5">
                     <span>${name}</span>
@@ -4739,7 +4813,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 ml-2">
                   <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800">देना: ₹${bal.toFixed(0)}</span>
-                  <button onclick="openVendorPassbook('${k.replace(/'/g, "\\'")}')" title="पूरी पासबुक व PDF" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                  <button onclick="openVendorPassbook('${k.replace(/'/g, "\\'")}')" title="पूरी पासबुक व PDF" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 flex items-center justify-center">
                     <i class="fa-solid fa-book-open text-xs"></i>
                   </button>
                 </div>
@@ -5110,11 +5184,11 @@
       ['milk', 'expense', 'labour', 'cattle', 'khata', 'stock'].forEach(tab => {
         document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1))?.classList.add('hidden');
         const btn = document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Btn');
-        if (btn) btn.className = `px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2 ${tabThemeStyles[tab].inactive} ${tab === 'khata' ? 'ml-auto sm:ml-4' : ''}`;
+        if (btn) btn.className = `px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 border ${tabThemeStyles[tab].inactive} ${tab === 'khata' ? 'ml-auto sm:ml-4' : ''}`;
       });
       document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1))?.classList.remove('hidden');
       const ab = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1) + 'Btn');
-      if (ab) ab.className = `px-3.5 h-11 rounded-2xl font-black transition flex items-center gap-2 text-xs sm:text-sm shrink-0 shadow-sm border-2 ${tabThemeStyles[t].active} ${t === 'khata' ? 'ml-auto sm:ml-4' : ''}`;
+      if (ab) ab.className = `px-3.5 h-10 sm:h-11 rounded-2xl font-black flex items-center gap-2 text-xs sm:text-sm shrink-0 border ${tabThemeStyles[t].active} ${t === 'khata' ? 'ml-auto sm:ml-4' : ''}`;
       localStorage.setItem('prajapati_active_tab', t);
     }
 
