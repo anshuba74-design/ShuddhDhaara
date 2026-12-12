@@ -97,7 +97,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
 
-        <!-- Dropdown Menu (Logo Upload Button Removed) -->
+        <!-- Dropdown Menu -->
         <div id="sideMenuDropdown" class="hidden absolute right-0 top-12 mt-2 w-64 bg-slate-900 text-white rounded-2xl shadow-2xl border-2 border-amber-400/90 overflow-hidden z-50">
           <div class="p-3 bg-slate-950 border-b border-slate-800">
             <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="currentStatus">वर्तमान स्थिति</span>
@@ -277,9 +277,20 @@
       </div>
 
       <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="salesRecords">बिक्री रिकॉर्ड्स</span>
-          <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full border border-emerald-300" id="milkRecordCount">0</span>
+        <div class="p-3 bg-slate-50 border-b flex flex-wrap justify-between items-center gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="salesRecords">बिक्री रिकॉर्ड्स</span>
+            <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full border border-emerald-300" id="milkRecordCount">0</span>
+          </div>
+          <!-- Date & Month Filter Bar for Sales -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" onclick="setQuickFilter('milk', 'all')" id="milkFilterAllBtn" class="px-2.5 py-1 rounded-lg font-extrabold bg-emerald-800 text-white border border-emerald-400">All</button>
+            <button type="button" onclick="setQuickFilter('milk', 'today')" id="milkFilterTodayBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
+            <button type="button" onclick="setQuickFilter('milk', 'month')" id="milkFilterMonthBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltMonth">महीना</button>
+            <input type="date" id="milkFilterDate" onchange="onCustomFilterInput('milk', 'date')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
+            <input type="month" id="milkFilterMonth" onchange="onCustomFilterInput('milk', 'month')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
+            <button type="button" onclick="clearRecordFilter('milk')" title="फ़िल्टर हटाएं" class="px-2 py-1 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-300">✕</button>
+          </div>
         </div>
         <div id="milkHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
@@ -305,9 +316,20 @@
       </div>
 
       <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow border-2 border-slate-300 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
-          <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="expenseList">खर्च सूची</span>
-          <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full border border-purple-300" id="expRecordCount">0</span>
+        <div class="p-3 bg-slate-50 border-b flex flex-wrap justify-between items-center gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-800 text-xs sm:text-sm" data-i18n="expenseList">खर्च सूची</span>
+            <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2.5 py-0.5 rounded-full border border-purple-300" id="expRecordCount">0</span>
+          </div>
+          <!-- Date & Month Filter Bar for Expenses -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" onclick="setQuickFilter('expense', 'all')" id="expFilterAllBtn" class="px-2.5 py-1 rounded-lg font-extrabold bg-purple-900 text-white border border-purple-400">All</button>
+            <button type="button" onclick="setQuickFilter('expense', 'today')" id="expFilterTodayBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
+            <button type="button" onclick="setQuickFilter('expense', 'month')" id="expFilterMonthBtn" class="px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltMonth">महीना</button>
+            <input type="date" id="expFilterDate" onchange="onCustomFilterInput('expense', 'date')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
+            <input type="month" id="expFilterMonth" onchange="onCustomFilterInput('expense', 'month')" class="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" />
+            <button type="button" onclick="clearRecordFilter('expense')" title="फ़िल्टर हटाएं" class="px-2 py-1 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-300">✕</button>
+          </div>
         </div>
         <div id="expenseHeadingList" class="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
@@ -508,14 +530,34 @@
       </div>
     </section>
   </main>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Page title</title>
-</head>
-<body>
-      <!-- ==================== 20 LARGE & CLEAN POPUP MODALS (WITH TRANSLATIONS) ==================== -->
+  <!-- ==================== 20+ LARGE & CLEAN POPUP MODALS (WITH TRANSLATIONS) ==================== -->
+
+  <!-- NEW: CUSTOMER / VENDOR FULL PASSBOOK MODAL -->
+  <div id="partyPassbookModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-indigo-600 flex flex-col max-h-[96vh]">
+      <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b shrink-0">
+        <div>
+          <h3 id="passbookTitle" class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
+            <i class="fa-solid fa-book-open text-indigo-400"></i> <span data-i18n="modalPassbookTitle">संपूर्ण पासबुक विवरण</span>
+          </h3>
+          <p id="passbookSubtitle" class="text-xs text-slate-400 mt-0.5">प्रजापति डेयरी फॉर्म</p>
+        </div>
+        <button onclick="closePassbookModal()" class="w-10 h-10 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-base flex items-center justify-center border border-rose-300">✕</button>
+      </div>
+
+      <div id="passbookContent" class="p-4 sm:p-6 overflow-y-auto space-y-4"></div>
+
+      <div class="p-4 bg-slate-50 border-t flex flex-wrap items-center justify-end gap-2.5 shrink-0">
+        <button type="button" id="passbookWhatsAppBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-emerald-300 flex items-center gap-2 shadow">
+          <i class="fa-brands fa-whatsapp text-base"></i> <span data-i18n="btnPassbookWhatsapp">WhatsApp रसीद</span>
+        </button>
+        <button type="button" id="passbookPdfBtn" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-sky-300 flex items-center gap-2 shadow">
+          <i class="fa-solid fa-file-pdf text-amber-300 text-base"></i> <span data-i18n="btnPassbookPdf">पासबुक PDF</span>
+        </button>
+        <button type="button" onclick="closePassbookModal()" class="px-4 py-2.5 bg-slate-200 text-slate-800 font-bold rounded-xl text-xs sm:text-sm border border-slate-400" data-i18n="btnClose">बंद करें</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 1. MILK ENTRY MODAL -->
   <div id="milkEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
@@ -569,10 +611,10 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div class="relative">
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblCustomerName">ग्राहक नाम (सर्च या चुनें)</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblCustomerName">ग्राहक नाम (तीर से सूची देखें)</label>
             <div class="relative">
-              <input type="text" id="milkCustomer" autocomplete="off" onfocus="showCustomerDropdown()" oninput="filterCustomerDropdown(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('milkCustomerSuggestions', 'milkCustomer', filterCustomerDropdown);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-emerald-700 flex items-center justify-center cursor-pointer text-base border-0">
+              <input type="text" id="milkCustomer" autocomplete="off" oninput="filterCustomerDropdown(this.value)" required placeholder="टाइप करें या तीर दबाएं..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onclick="toggleGenericDropdown('milkCustomerSuggestions', 'milkCustomer', filterCustomerDropdown);" title="सूची देखें" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-600 hover:text-emerald-700 flex items-center justify-center cursor-pointer text-base border-0">
                 <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
@@ -671,8 +713,8 @@
           <div class="relative">
             <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblVendorLabour">दुकानदार / मजदूर</label>
             <div class="relative">
-              <input type="text" id="expVendorName" autocomplete="off" onfocus="showVendorDropdown()" oninput="filterVendorDropdown(this.value)" placeholder="टाइप करें या चुनें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorSuggestions', 'expVendorName', filterVendorDropdown);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-purple-700 flex items-center justify-center cursor-pointer text-base border-0">
+              <input type="text" id="expVendorName" autocomplete="off" oninput="filterVendorDropdown(this.value)" placeholder="टाइप करें या तीर दबाएं..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onclick="toggleGenericDropdown('vendorSuggestions', 'expVendorName', filterVendorDropdown);" title="सूची देखें" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-600 hover:text-purple-700 flex items-center justify-center cursor-pointer text-base border-0">
                 <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
@@ -920,10 +962,10 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div class="relative">
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblBuyerName">खरीदार नाम</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblBuyerName">खरीदार नाम (तीर से सूची देखें)</label>
             <div class="relative">
-              <input type="text" id="saleBuyerName" autocomplete="off" onfocus="showBuyerDropdown()" oninput="filterBuyerDropdown(this.value)" placeholder="उदा. रमेश व्यापारी" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('saleBuyerSuggestions', 'saleBuyerName', filterBuyerDropdown);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-emerald-700 flex items-center justify-center cursor-pointer text-base border-0">
+              <input type="text" id="saleBuyerName" autocomplete="off" oninput="filterBuyerDropdown(this.value)" placeholder="उदा. रमेश व्यापारी" class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onclick="toggleGenericDropdown('saleBuyerSuggestions', 'saleBuyerName', filterBuyerDropdown);" title="सूची देखें" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-600 hover:text-emerald-700 flex items-center justify-center cursor-pointer text-base border-0">
                 <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
@@ -1004,10 +1046,10 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblDate">तारीख</label><input type="date" id="custPayDate" required class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
           <div class="relative">
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblDueCustomer">बकाया ग्राहक</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblDueCustomer">बकाया ग्राहक (तीर से सूची देखें)</label>
             <div class="relative">
-              <input type="text" id="custPayName" autocomplete="off" onfocus="showCustomerDropdown2()" oninput="filterCustomerDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('custPaySuggestions', 'custPayName', filterCustomerDropdown2);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-indigo-700 flex items-center justify-center cursor-pointer text-base border-0">
+              <input type="text" id="custPayName" autocomplete="off" oninput="filterCustomerDropdown2(this.value)" required placeholder="टाइप करें या तीर दबाएं..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onclick="toggleGenericDropdown('custPaySuggestions', 'custPayName', filterCustomerDropdown2);" title="सूची देखें" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-600 hover:text-indigo-700 flex items-center justify-center cursor-pointer text-base border-0">
                 <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
@@ -1067,10 +1109,10 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div><label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblDate">तारीख</label><input type="date" id="vendorPayDate" required class="w-full text-sm sm:text-base border-2 rounded-xl p-3 font-bold" /></div>
           <div class="relative">
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblDueVendor">बकाया दुकानदार</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblDueVendor">बकाया दुकानदार (तीर से सूची देखें)</label>
             <div class="relative">
-              <input type="text" id="vendorPayName" autocomplete="off" onfocus="showVendorDropdown2()" oninput="filterVendorDropdown2(this.value)" required placeholder="टाइप करें या चुनें..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
-              <button type="button" onmousedown="event.preventDefault(); toggleGenericDropdown('vendorPaySuggestions', 'vendorPayName', filterVendorDropdown2);" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-500 hover:text-rose-700 flex items-center justify-center cursor-pointer text-base border-0">
+              <input type="text" id="vendorPayName" autocomplete="off" oninput="filterVendorDropdown2(this.value)" required placeholder="टाइप करें या तीर दबाएं..." class="w-full text-sm sm:text-base border-2 rounded-xl p-3 pr-11 font-bold" />
+              <button type="button" onclick="toggleGenericDropdown('vendorPaySuggestions', 'vendorPayName', filterVendorDropdown2);" title="सूची देखें" class="absolute right-0 top-0 bottom-0 px-3.5 text-slate-600 hover:text-rose-700 flex items-center justify-center cursor-pointer text-base border-0">
                 <i class="fa-solid fa-chevron-down"></i>
               </button>
             </div>
@@ -1431,6 +1473,12 @@
 
     let currentLang = localStorage.getItem('prajapati_current_lang') || 'hi';
 
+    // Record Filter States (milk & expense)
+    let recordFilterState = {
+      milk: { mode: 'all', value: '' },
+      expense: { mode: 'all', value: '' }
+    };
+
     const translations = {
       hi: {
         appTitle: "प्रजापति डेयरी फॉर्म",
@@ -1466,6 +1514,8 @@
         addMilkCardSub: "यहाँ क्लिक करके तुरंत दूध, घी, पनीर या प्लांट बिक्री का बिल बनाएं",
         openForm: "फॉर्म खोलें",
         salesRecords: "बिक्री रिकॉर्ड्स",
+        fltToday: "आज",
+        fltMonth: "महीना",
         addExpenseCardTitle: "+ नया फार्म खरीद व दैनिक खर्च दर्ज करें",
         addExpenseCardSub: "यहाँ क्लिक करके चारा, दवा, बिजली, मजदूर या अन्य खर्च जोड़ें",
         expenseList: "खर्च सूची",
@@ -1498,13 +1548,16 @@
         btnSettledSub: "जिनका बैलेंस शून्य हो चुका है",
         custDueHeading: "ग्राहक बकाया (मार्केट से लेना है)",
         vendorDueHeading: "दुकानदार उधारी (मुझे देना बाकी है)",
+        modalPassbookTitle: "संपूर्ण पासबुक विवरण",
+        btnPassbookWhatsapp: "WhatsApp रसीद",
+        btnPassbookPdf: "पासबुक PDF",
         modalMilkTitle: "उत्पाद व दूध बिक्री दर्ज करें",
         lblDate: "तारीख",
         lblProduct: "बिक्री सामान / उत्पाद",
         lblShift: "समय / शिफ्ट",
         lblSaleType: "बिक्री प्रकार",
         lblNewProductName: "नए सामान का नाम",
-        lblCustomerName: "ग्राहक नाम (सर्च या चुनें)",
+        lblCustomerName: "ग्राहक नाम (तीर से सूची देखें)",
         lblMobileWhatsapp: "मोबाइल नंबर (WhatsApp)",
         lblBaseRate: "बेस रेट (₹)",
         lblQty: "मात्रा",
@@ -1558,7 +1611,7 @@
         modalSellTitle: "पशु बेचें (ऑटो बहीखाता लिंक)",
         lblSaleDate: "बिक्री तारीख",
         lblSelectAnimal: "पशु / बच्चा चुनें",
-        lblBuyerName: "खरीदार नाम",
+        lblBuyerName: "खरीदार नाम (तीर से सूची देखें)",
         lblBuyerPhone: "खरीदार फोन (WhatsApp)",
         lblTotalAmount: "कुल रकम (₹)",
         lblPaidAmount: "प्राप्त रकम (₹)",
@@ -1568,11 +1621,11 @@
         lblDailyUse: "दैनिक खपत",
         btnSaveStock: "स्टॉक सुरक्षित करें",
         modalCustPayTitle: "ग्राहक से रुपया जमा दर्ज करें",
-        lblDueCustomer: "बकाया ग्राहक",
+        lblDueCustomer: "बकाया ग्राहक (तीर से सूची देखें)",
         lblDepositAmount: "जमा रकम (₹)",
         btnSaveCustPay: "ग्राहक जमा सुरक्षित करें",
         modalVendPayTitle: "दुकानदार को उधारी चुकाई दर्ज करें",
-        lblDueVendor: "बकाया दुकानदार",
+        lblDueVendor: "बकाया दुकानदार (तीर से सूची देखें)",
         btnSaveVendPay: "दुकानदार भुगतान सुरक्षित करें",
         modalPromoteTitle: "बछड़े को मुख्य दुधारू पशु बनाएं",
         btnUpgradeAnimal: "मुख्य पशु में अपग्रेड करें",
@@ -1642,6 +1695,8 @@
         addMilkCardSub: "Click here to generate instant sale slip for milk, ghee, paneer or plant",
         openForm: "Open Form",
         salesRecords: "Sales Records",
+        fltToday: "Today",
+        fltMonth: "Month",
         addExpenseCardTitle: "+ Record Farm Purchase & Expenses",
         addExpenseCardSub: "Click here to record feed, medicine, bills, labour salary or repair",
         expenseList: "Expense Records",
@@ -1674,13 +1729,16 @@
         btnSettledSub: "Accounts with zero remaining balance",
         custDueHeading: "Customer Due (Receivable from Market)",
         vendorDueHeading: "Vendor Credit (Payable to Suppliers)",
+        modalPassbookTitle: "Full Passbook Statement",
+        btnPassbookWhatsapp: "WhatsApp Receipt",
+        btnPassbookPdf: "Passbook PDF",
         modalMilkTitle: "Record Milk & Product Sale",
         lblDate: "Date",
         lblProduct: "Product / Item",
         lblShift: "Shift / Time",
         lblSaleType: "Sale Type",
         lblNewProductName: "New Product Name",
-        lblCustomerName: "Customer Name (Search / Select)",
+        lblCustomerName: "Customer Name (Tap Arrow for List)",
         lblMobileWhatsapp: "Mobile Number (WhatsApp)",
         lblBaseRate: "Base Rate (₹)",
         lblQty: "Quantity",
@@ -1734,7 +1792,7 @@
         modalSellTitle: "Sell Cattle / Calf (Auto Ledger Sync)",
         lblSaleDate: "Sale Date",
         lblSelectAnimal: "Select Animal / Calf",
-        lblBuyerName: "Buyer Name",
+        lblBuyerName: "Buyer Name (Tap Arrow for List)",
         lblBuyerPhone: "Buyer Phone (WhatsApp)",
         lblTotalAmount: "Total Amount (₹)",
         lblPaidAmount: "Paid Amount (₹)",
@@ -1744,11 +1802,11 @@
         lblDailyUse: "Daily Consumption",
         btnSaveStock: "Save Stock",
         modalCustPayTitle: "Record Customer Payment",
-        lblDueCustomer: "Due Customer",
+        lblDueCustomer: "Due Customer (Tap Arrow for List)",
         lblDepositAmount: "Received Amount (₹)",
         btnSaveCustPay: "Save Customer Payment",
         modalVendPayTitle: "Record Vendor Credit Settlement",
-        lblDueVendor: "Due Vendor / Supplier",
+        lblDueVendor: "Due Vendor / Supplier (Tap Arrow for List)",
         btnSaveVendPay: "Save Vendor Payment",
         modalPromoteTitle: "Promote Calf to Main Milking Herd",
         btnUpgradeAnimal: "Upgrade to Main Cattle",
@@ -1813,6 +1871,8 @@
     }
 
     const today = new Date().toISOString().split('T')[0];
+    const currentMonthPrefix = today.slice(0, 7);
+
     ['milkDate', 'expDate', 'labourJoinDate', 'custPayDate', 'vendorPayDate', 'calfBirthDate', 'saleAnimalDate'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = today;
@@ -1832,6 +1892,437 @@
     function dismissBreedingAlert() { snoozeAlert('breeding'); document.getElementById('breedingNotificationBanner')?.classList.add('hidden'); }
 
     function cleanKey(str) { return (str || '').toString().trim().toLowerCase(); }
+
+    // ==================== DATE & MONTH FILTER LOGIC ====================
+    function updateFilterButtonStyles(section) {
+      const isMilk = section === 'milk';
+      const prefix = isMilk ? 'milkFilter' : 'expFilter';
+      const activeTheme = isMilk
+        ? 'px-2.5 py-1 rounded-lg font-extrabold bg-emerald-800 text-white border border-emerald-400'
+        : 'px-2.5 py-1 rounded-lg font-extrabold bg-purple-900 text-white border border-purple-400';
+      const inactiveTheme = 'px-2.5 py-1 rounded-lg font-bold bg-white text-slate-700 border border-slate-300';
+
+      const state = recordFilterState[section];
+      const allBtn = document.getElementById(prefix + 'AllBtn');
+      const todayBtn = document.getElementById(prefix + 'TodayBtn');
+      const monthBtn = document.getElementById(prefix + 'MonthBtn');
+
+      if (allBtn) allBtn.className = state.mode === 'all' ? activeTheme : inactiveTheme;
+      if (todayBtn) todayBtn.className = state.mode === 'today' ? activeTheme : inactiveTheme;
+      if (monthBtn) monthBtn.className = state.mode === 'month' ? activeTheme : inactiveTheme;
+    }
+
+    function setQuickFilter(section, mode) {
+      const prefix = section === 'milk' ? 'milkFilter' : 'expFilter';
+      const dateInp = document.getElementById(prefix + 'Date');
+      const monthInp = document.getElementById(prefix + 'Month');
+
+      if (mode === 'all') {
+        recordFilterState[section] = { mode: 'all', value: '' };
+        if (dateInp) dateInp.value = '';
+        if (monthInp) monthInp.value = '';
+      } else if (mode === 'today') {
+        recordFilterState[section] = { mode: 'today', value: today };
+        if (dateInp) dateInp.value = today;
+        if (monthInp) monthInp.value = '';
+      } else if (mode === 'month') {
+        recordFilterState[section] = { mode: 'month', value: currentMonthPrefix };
+        if (monthInp) monthInp.value = currentMonthPrefix;
+        if (dateInp) dateInp.value = '';
+      }
+
+      updateFilterButtonStyles(section);
+      if (section === 'milk') renderMilk();
+      else renderExpense();
+    }
+
+    function onCustomFilterInput(section, type) {
+      const prefix = section === 'milk' ? 'milkFilter' : 'expFilter';
+      const dateInp = document.getElementById(prefix + 'Date');
+      const monthInp = document.getElementById(prefix + 'Month');
+
+      if (type === 'date' && dateInp && dateInp.value) {
+        if (monthInp) monthInp.value = '';
+        recordFilterState[section] = { mode: 'customDate', value: dateInp.value };
+      } else if (type === 'month' && monthInp && monthInp.value) {
+        if (dateInp) dateInp.value = '';
+        recordFilterState[section] = { mode: 'customMonth', value: monthInp.value };
+      } else {
+        recordFilterState[section] = { mode: 'all', value: '' };
+      }
+
+      updateFilterButtonStyles(section);
+      if (section === 'milk') renderMilk();
+      else renderExpense();
+    }
+
+    function clearRecordFilter(section) {
+      setQuickFilter(section, 'all');
+    }
+
+    function filterRecordsByState(list, section) {
+      const st = recordFilterState[section];
+      if (!st || st.mode === 'all' || !st.value) return list;
+      if (st.mode === 'today' || st.mode === 'customDate') {
+        return list.filter(item => item.date === st.value);
+      }
+      if (st.mode === 'month' || st.mode === 'customMonth') {
+        return list.filter(item => (item.date || '').startsWith(st.value));
+      }
+      return list;
+    }
+
+    // ==================== CUSTOMER & VENDOR FULL PASSBOOK VIEW + RECEIPT & PDF ====================
+    function closePassbookModal() {
+      document.getElementById('partyPassbookModal')?.classList.add('hidden');
+    }
+
+    function openCustomerPassbook(custKey) {
+      const matchingSales = milkData.filter(m => cleanKey(m.customer) === custKey);
+      const matchingPays = customerPayments.filter(p => cleanKey(p.name) === custKey);
+      if (matchingSales.length === 0 && matchingPays.length === 0) return;
+
+      const displayName = (matchingSales[0]?.customer || matchingPays[0]?.name || '').trim();
+      const phone = matchingSales.find(m => m.customerPhone)?.customerPhone || '';
+
+      let entries = [];
+      let totalBilled = 0;
+      let totalPaidNow = 0;
+      let totalDepositedLater = 0;
+
+      matchingSales.forEach(m => {
+        const billAmt = parseFloat(m.total) || 0;
+        const paidNow = parseFloat(m.paidAmount) || 0;
+        const dueAmt = parseFloat(m.dueAmount != null ? m.dueAmount : billAmt) || 0;
+        totalBilled += billAmt;
+        totalPaidNow += paidNow;
+
+        entries.push({
+          date: m.date || '-',
+          ts: m.timestamp || 0,
+          type: 'sale',
+          title: `${m.itemName || 'दूध (Milk)'} (${m.qty} × ₹${m.rate})`,
+          sub: `${m.shift || 'सामान्य'} • बिल: ₹${billAmt.toFixed(0)} | तुरंत जमा: ₹${paidNow.toFixed(0)}`,
+          debit: dueAmt,
+          credit: 0,
+          proofPic: m.proofPic || null
+        });
+      });
+
+      matchingPays.forEach(p => {
+        const depAmt = parseFloat(p.amount) || 0;
+        totalDepositedLater += depAmt;
+        entries.push({
+          date: p.date || '-',
+          ts: p.timestamp || 0,
+          type: 'payment',
+          title: `रुपया जमा (${p.mode || 'Cash/UPI'})`,
+          sub: 'उधारी खाता जमा एंट्री',
+          debit: 0,
+          credit: depAmt,
+          proofPic: p.proofPic || null
+        });
+      });
+
+      entries.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.ts - b.ts));
+
+      let runningBalance = 0;
+      entries = entries.map(e => {
+        runningBalance += (e.debit - e.credit);
+        return { ...e, balanceAfter: runningBalance };
+      });
+
+      const finalDue = Math.max(0, runningBalance);
+      const totalCollected = totalPaidNow + totalDepositedLater;
+
+      document.getElementById('passbookTitle').innerHTML = `<i class="fa-solid fa-book-open text-indigo-400"></i> ग्राहक पासबुक: ${displayName}`;
+      document.getElementById('passbookSubtitle').innerText = `फोन: ${phone || 'उपलब्ध नहीं'} • कुल प्रविष्टियां: ${entries.length}`;
+
+      const contentEl = document.getElementById('passbookContent');
+      contentEl.innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 bg-slate-900 text-white rounded-2xl border border-slate-700">
+            <span class="text-[10px] text-slate-400 font-bold uppercase block">कुल खरीद बिल</span>
+            <span class="text-base sm:text-lg font-black text-amber-300 mt-0.5 block">₹${totalBilled.toFixed(0)}</span>
+          </div>
+          <div class="p-3 bg-emerald-950 text-white rounded-2xl border border-emerald-500">
+            <span class="text-[10px] text-emerald-300 font-bold uppercase block">कुल जमा प्राप्त</span>
+            <span class="text-base sm:text-lg font-black text-emerald-300 mt-0.5 block">₹${totalCollected.toFixed(0)}</span>
+          </div>
+          <div class="p-3 bg-rose-950 text-white rounded-2xl border border-rose-500">
+            <span class="text-[10px] text-rose-300 font-bold uppercase block">शेष बकाया (Due)</span>
+            <span class="text-base sm:text-lg font-black text-rose-200 mt-0.5 block">₹${finalDue.toFixed(0)}</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 max-h-[52vh] overflow-y-auto pr-1">
+          ${entries.map((row, idx) => {
+            const isPay = row.type === 'payment';
+            const photoBtn = row.proofPic ? `<button type="button" onclick="openProofImageModal('${row.proofPic}', '${displayName} - ${row.date}')" class="text-[11px] bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded border border-amber-300 ml-1">📸 फोटो</button>` : '';
+            return `
+              <div class="p-3 rounded-2xl border-2 ${isPay ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'} flex items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded ${isPay ? 'bg-emerald-200 text-emerald-950' : 'bg-slate-200 text-slate-800'}">#${idx + 1} • ${row.date}</span>
+                    <span class="font-extrabold text-slate-900 truncate">${row.title}</span>
+                    ${photoBtn}
+                  </div>
+                  <p class="text-[11px] text-slate-500 font-semibold mt-1">${row.sub}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  ${row.debit > 0 ? `<span class="font-black text-rose-700 block">+ ₹${row.debit.toFixed(0)} उधारी</span>` : ''}
+                  ${row.credit > 0 ? `<span class="font-black text-emerald-700 block">- ₹${row.credit.toFixed(0)} जमा</span>` : ''}
+                  ${row.debit === 0 && row.credit === 0 ? `<span class="font-bold text-slate-500 block">₹0 उधारी</span>` : ''}
+                  <span class="text-[11px] font-extrabold text-slate-700 bg-slate-100 px-2 py-0.5 rounded mt-1 inline-block">बैलेंस: ₹${Math.max(0, row.balanceAfter).toFixed(0)}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const waBtn = document.getElementById('passbookWhatsAppBtn');
+      if (waBtn) {
+        waBtn.onclick = () => sendCustomerPassbookWhatsApp(displayName, phone, totalBilled, totalCollected, finalDue, entries);
+      }
+
+      const pdfBtn = document.getElementById('passbookPdfBtn');
+      if (pdfBtn) {
+        pdfBtn.onclick = () => printPassbookPdf('customer', displayName, phone, totalBilled, totalCollected, finalDue, entries);
+      }
+
+      document.getElementById('partyPassbookModal')?.classList.remove('hidden');
+    }
+
+    function openVendorPassbook(vendKey) {
+      const matchingExp = expenseData.filter(e => {
+        let v = (e.vendorName || '').trim();
+        const isVendorDue = e.paymentMode === 'दुकानदार उधारी (Vendor Due)';
+        const isVendorPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
+        if (!v && (isVendorDue || isVendorPaid)) v = 'अन्य दुकानदार';
+        return cleanKey(v) === vendKey && (isVendorDue || isVendorPaid);
+      });
+      if (matchingExp.length === 0) return;
+
+      const displayName = (matchingExp[0].vendorName || 'अन्य दुकानदार').trim();
+      let entries = [];
+      let totalCreditTaken = 0;
+      let totalPaidBack = 0;
+
+      matchingExp.forEach(e => {
+        const amt = parseFloat(e.amount) || 0;
+        const isPaid = e.category === 'दुकानदार उधारी चुकाई (Vendor Paid)' || e.isVendorSettlement === true;
+        if (isPaid) {
+          totalPaidBack += amt;
+          entries.push({
+            date: e.date || '-',
+            ts: e.timestamp || 0,
+            type: 'payment',
+            title: `उधारी चुकाई (${e.paymentMode || 'Cash/UPI'})`,
+            sub: e.detail || 'भुगतान विवरण',
+            debit: 0,
+            credit: amt,
+            proofPic: e.proofPic || null
+          });
+        } else {
+          totalCreditTaken += amt;
+          entries.push({
+            date: e.date || '-',
+            ts: e.timestamp || 0,
+            type: 'due',
+            title: e.detail || e.category,
+            sub: `${e.category} • उधारी खरीद`,
+            debit: amt,
+            credit: 0,
+            proofPic: e.proofPic || null
+          });
+        }
+      });
+
+      entries.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.ts - b.ts));
+
+      let runningBalance = 0;
+      entries = entries.map(e => {
+        runningBalance += (e.debit - e.credit);
+        return { ...e, balanceAfter: runningBalance };
+      });
+
+      const finalPayable = Math.max(0, runningBalance);
+
+      document.getElementById('passbookTitle').innerHTML = `<i class="fa-solid fa-store text-rose-400"></i> दुकानदार पासबुक: ${displayName}`;
+      document.getElementById('passbookSubtitle').innerText = `सप्लायर / दुकानदार खाता • कुल प्रविष्टियां: ${entries.length}`;
+
+      const contentEl = document.getElementById('passbookContent');
+      contentEl.innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 bg-slate-900 text-white rounded-2xl border border-slate-700">
+            <span class="text-[10px] text-slate-400 font-bold uppercase block">कुल उधारी खरीद</span>
+            <span class="text-base sm:text-lg font-black text-amber-300 mt-0.5 block">₹${totalCreditTaken.toFixed(0)}</span>
+          </div>
+          <div class="p-3 bg-emerald-950 text-white rounded-2xl border border-emerald-500">
+            <span class="text-[10px] text-emerald-300 font-bold uppercase block">कुल चुकाया गया</span>
+            <span class="text-base sm:text-lg font-black text-emerald-300 mt-0.5 block">₹${totalPaidBack.toFixed(0)}</span>
+          </div>
+          <div class="p-3 bg-rose-950 text-white rounded-2xl border border-rose-500">
+            <span class="text-[10px] text-rose-300 font-bold uppercase block">देना शेष (Payable)</span>
+            <span class="text-base sm:text-lg font-black text-rose-200 mt-0.5 block">₹${finalPayable.toFixed(0)}</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 max-h-[52vh] overflow-y-auto pr-1">
+          ${entries.map((row, idx) => {
+            const isPay = row.type === 'payment';
+            const photoBtn = row.proofPic ? `<button type="button" onclick="openProofImageModal('${row.proofPic}', '${displayName} - ${row.date}')" class="text-[11px] bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded border border-amber-300 ml-1">📸 पर्ची</button>` : '';
+            return `
+              <div class="p-3 rounded-2xl border-2 ${isPay ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'} flex items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded ${isPay ? 'bg-emerald-200 text-emerald-950' : 'bg-rose-100 text-rose-900'}">#${idx + 1} • ${row.date}</span>
+                    <span class="font-extrabold text-slate-900 truncate">${row.title}</span>
+                    ${photoBtn}
+                  </div>
+                  <p class="text-[11px] text-slate-500 font-semibold mt-1">${row.sub}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  ${row.debit > 0 ? `<span class="font-black text-rose-700 block">+ ₹${row.debit.toFixed(0)} उधारी</span>` : ''}
+                  ${row.credit > 0 ? `<span class="font-black text-emerald-700 block">- ₹${row.credit.toFixed(0)} दिया</span>` : ''}
+                  <span class="text-[11px] font-extrabold text-slate-700 bg-slate-100 px-2 py-0.5 rounded mt-1 inline-block">शेष: ₹${Math.max(0, row.balanceAfter).toFixed(0)}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const waBtn = document.getElementById('passbookWhatsAppBtn');
+      if (waBtn) {
+        waBtn.onclick = () => sendVendorPassbookWhatsApp(displayName, totalCreditTaken, totalPaidBack, finalPayable, entries);
+      }
+
+      const pdfBtn = document.getElementById('passbookPdfBtn');
+      if (pdfBtn) {
+        pdfBtn.onclick = () => printPassbookPdf('vendor', displayName, '', totalCreditTaken, totalPaidBack, finalPayable, entries);
+      }
+
+      document.getElementById('partyPassbookModal')?.classList.remove('hidden');
+    }
+
+    function sendCustomerPassbookWhatsApp(name, phone, totalBilled, totalCollected, finalDue, entries) {
+      const recentLines = entries.slice(-10).map(e => {
+        if (e.type === 'payment') return `✅ ${e.date}: जमा ₹${e.credit.toFixed(0)}`;
+        return `📦 ${e.date}: ${e.title} (उधारी ₹${e.debit.toFixed(0)})`;
+      }).join('\n');
+
+      const bankDetails = paymentSettings.upiId ? `\n\n💳 *ऑनलाइन भुगतान:*\nUPI: ${paymentSettings.upiId}\nPhonePe/GPay: ${paymentSettings.upiPhone || '-'}` : '';
+      const msg = `*📒 प्रजापति डेयरी फॉर्म - संपूर्ण ग्राहक पासबुक*\n` +
+        `--------------------------------\n` +
+        `👤 *ग्राहक:* ${name}\n` +
+        `📅 *दिनांक:* ${today}\n` +
+        `💰 *कुल खरीद बिल:* ₹${totalBilled.toFixed(0)}\n` +
+        `✅ *कुल जमा प्राप्त:* ₹${totalCollected.toFixed(0)}\n` +
+        `🔴 *कुल शेष बकाया:* ₹${finalDue.toFixed(0)}\n` +
+        `--------------------------------\n` +
+        `*हालिया लेन-देन:*\n${recentLines}${bankDetails}\n\nधन्यवाद!`;
+      sendWhatsAppText(phone, msg);
+    }
+
+    function sendVendorPassbookWhatsApp(name, totalCredit, totalPaid, finalPayable, entries) {
+      const recentLines = entries.slice(-10).map(e => {
+        if (e.type === 'payment') return `✅ ${e.date}: चुकाया ₹${e.credit.toFixed(0)}`;
+        return `🛒 ${e.date}: ${e.title} (₹${e.debit.toFixed(0)})`;
+      }).join('\n');
+
+      const msg = `*📒 प्रजापति डेयरी फॉर्म - दुकानदार खाता विवरण*\n` +
+        `--------------------------------\n` +
+        `🏪 *दुकानदार:* ${name}\n` +
+        `📅 *दिनांक:* ${today}\n` +
+        `📦 *कुल उधारी खरीद:* ₹${totalCredit.toFixed(0)}\n` +
+        `✅ *कुल भुगतान दिया:* ₹${totalPaid.toFixed(0)}\n` +
+        `🔴 *शेष देय राशि:* ₹${finalPayable.toFixed(0)}\n` +
+        `--------------------------------\n` +
+        `*हालिया प्रविष्टियां:*\n${recentLines}\n\n_प्रजापति डेयरी फॉर्म_`;
+      sendWhatsAppText('', msg);
+    }
+
+    function printPassbookPdf(partyType, name, phone, totalMain, totalSettled, finalBalance, entries) {
+      const printDiv = document.getElementById('printableArea');
+      if (!printDiv) return;
+
+      const isCust = partyType === 'customer';
+      const logoPrintHtml = currentLogoUrl
+        ? `<img src="${currentLogoUrl}" style="width:52px; height:52px; border-radius:10px; object-fit:cover; border:2px solid #064e3b; margin-right:12px;" />`
+        : '';
+
+      printDiv.innerHTML = `
+        <div style="font-family:sans-serif; color:#0f172a; padding:15px; font-size:12px; line-height:1.4;">
+          <div style="display:flex; align-items:center; justify-content:center; border-bottom:3px solid #064e3b; padding-bottom:10px; margin-bottom:15px;">
+            ${logoPrintHtml}
+            <div style="text-align:${currentLogoUrl ? 'left' : 'center'};">
+              <h1 style="font-size:20px; font-weight:800; color:#064e3b; margin:0;">प्रजापति डेयरी फॉर्म</h1>
+              <p style="font-size:12px; color:#334155; margin:2px 0 0 0;"><b>${isCust ? 'ग्राहक संपूर्ण पासबुक स्टेटमेंट' : 'दुकानदार उधारी पासबुक स्टेटमेंट'}</b></p>
+              <p style="font-size:10px; color:#64748b; margin:2px 0 0 0;">रिपोर्ट दिनांक: ${today}</p>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-bottom:14px;">
+            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+              <tr>
+                <td style="padding:3px 0;"><b>${isCust ? 'ग्राहक का नाम:' : 'दुकानदार का नाम:'}</b> <span style="font-size:13px; font-weight:bold;">${name}</span></td>
+                <td style="padding:3px 0;"><b>मोबाइल:</b> ${phone || '-'}</td>
+              </tr>
+              <tr>
+                <td style="padding:3px 0;"><b>${isCust ? 'कुल खरीद बिल:' : 'कुल उधारी खरीद:'}</b> ₹${totalMain.toFixed(2)}</td>
+                <td style="padding:3px 0;"><b>${isCust ? 'कुल जमा प्राप्त:' : 'कुल चुकाया गया:'}</b> ₹${totalSettled.toFixed(2)}</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding-top:6px; font-size:13px; border-top:1px dashed #cbd5e1;">
+                  <b>${isCust ? 'कुल शेष बकाया (लेना है):' : 'कुल शेष उधारी (देना है):'}</b>
+                  <span style="color:#b91c1c; font-weight:bold;">₹${finalBalance.toFixed(2)}</span>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse:collapse; font-size:10px;">
+            <tr style="background:#f1f5f9; text-align:left;">
+              <th>क्र.</th>
+              <th>तारीख</th>
+              <th>विवरण</th>
+              <th>${isCust ? 'उधारी (+)' : 'खरीद (+)'}</th>
+              <th>${isCust ? 'जमा (-)' : 'चुकाया (-)'}</th>
+              <th>शेष बैलेंस</th>
+            </tr>
+            ${entries.map((r, i) => `
+              <tr>
+                <td style="text-align:center;">${i + 1}</td>
+                <td>${r.date}</td>
+                <td><b>${r.title}</b><br/><span style="color:#64748b; font-size:9px;">${r.sub}</span></td>
+                <td style="color:#b91c1c; font-weight:bold;">${r.debit > 0 ? '₹' + r.debit.toFixed(0) : '-'}</td>
+                <td style="color:#15803d; font-weight:bold;">${r.credit > 0 ? '₹' + r.credit.toFixed(0) : '-'}</td>
+                <td style="font-weight:bold;">₹${Math.max(0, r.balanceAfter).toFixed(0)}</td>
+              </tr>
+            `).join('')}
+          </table>
+
+          ${isCust && paymentSettings.upiId ? `
+            <div style="margin-top:12px; padding:8px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:6px; font-size:10px;">
+              <b>ऑनलाइन भुगतान विवरण:</b> UPI ID: ${paymentSettings.upiId} | PhonePe/GPay: ${paymentSettings.upiPhone || '-'}
+            </div>
+          ` : ''}
+
+          <div style="margin-top:24px; text-align:right; font-size:10px; color:#64748b;">
+            <p>प्रजापति डेयरी फॉर्म हस्ताक्षर: ___________________</p>
+          </div>
+        </div>
+      `;
+
+      printDiv.classList.remove('hidden');
+      window.focus();
+      setTimeout(() => {
+        window.print();
+        printDiv.classList.add('hidden');
+      }, 300);
+    }
 
     // ==================== SIDE MENU & LARGE LOGO MODAL ====================
     function toggleSideMenu(e) {
@@ -2259,22 +2750,10 @@
       if (vendorInp) {
         if (val.includes('मजदूर') || val.includes('वेतन')) {
           vendorInp.placeholder = "मजदूर का नाम चुनें...";
-          showLabourDropdownForExpense();
         } else {
-          vendorInp.placeholder = "टाइप करें या चुनें...";
+          vendorInp.placeholder = "टाइप करें या तीर दबाएं...";
         }
       }
-    }
-
-    function showLabourDropdownForExpense() {
-      const box = document.getElementById('vendorSuggestions');
-      if (!box || !labourProfiles || labourProfiles.length === 0) return;
-      box.innerHTML = labourProfiles.map(l => `
-        <div onclick="selectVendorName('${l.name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
-          <i class="fa-solid fa-user-gear text-cyan-600 mr-2"></i> ${l.name} (मजदूर)
-        </div>
-      `).join('');
-      box.classList.remove('hidden');
     }
 
     function getUniqueVendors() {
@@ -2345,17 +2824,26 @@
       if (!box) return;
       if (box.classList.contains('hidden')) {
         const val = document.getElementById(inputId)?.value || '';
-        filterFn(val);
+        filterFn(val, true);
       } else {
         box.classList.add('hidden');
       }
     }
 
-    function showVendorDropdown() { filterVendorDropdown(document.getElementById('expVendorName')?.value || ''); }
-    function filterVendorDropdown(val) {
+    function filterVendorDropdown(val, showAllWhenEmpty = false) {
       const box = document.getElementById('vendorSuggestions');
       if (!box) return;
-      const filtered = getUniqueVendors().filter(n => cleanKey(n).includes(cleanKey(val)));
+      const catVal = document.getElementById('expCategory')?.value || '';
+      let sourceList = getUniqueVendors();
+      if (catVal.includes('मजदूर') || catVal.includes('वेतन')) {
+        const labourNames = labourProfiles.map(l => l.name);
+        sourceList = Array.from(new Set([...labourNames, ...sourceList]));
+      }
+      const query = cleanKey(val);
+      const filtered = (!query && showAllWhenEmpty)
+        ? sourceList
+        : sourceList.filter(n => cleanKey(n).includes(query));
+
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
         <div onclick="selectVendorName('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-purple-100 cursor-pointer">
@@ -2370,11 +2858,15 @@
       document.getElementById('vendorSuggestions')?.classList.add('hidden');
     }
 
-    function showVendorDropdown2() { filterVendorDropdown2(document.getElementById('vendorPayName')?.value || ''); }
-    function filterVendorDropdown2(val) {
+    function filterVendorDropdown2(val, showAllWhenEmpty = false) {
       const box = document.getElementById('vendorPaySuggestions');
       if (!box) return;
-      const filtered = getDueVendors().filter(n => cleanKey(n).includes(cleanKey(val)));
+      const sourceList = getDueVendors();
+      const query = cleanKey(val);
+      const filtered = (!query && showAllWhenEmpty)
+        ? sourceList
+        : sourceList.filter(n => cleanKey(n).includes(query));
+
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
         <div onclick="selectVendorName2('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-rose-100 cursor-pointer">
@@ -2389,11 +2881,15 @@
       document.getElementById('vendorPaySuggestions')?.classList.add('hidden');
     }
 
-    function showCustomerDropdown() { filterCustomerDropdown(document.getElementById('milkCustomer')?.value || ''); }
-    function filterCustomerDropdown(val) {
+    function filterCustomerDropdown(val, showAllWhenEmpty = false) {
       const box = document.getElementById('milkCustomerSuggestions');
       if (!box) return;
-      const filtered = getUniqueCustomers().filter(n => cleanKey(n).includes(cleanKey(val)));
+      const sourceList = getUniqueCustomers();
+      const query = cleanKey(val);
+      const filtered = (!query && showAllWhenEmpty)
+        ? sourceList
+        : sourceList.filter(n => cleanKey(n).includes(query));
+
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
         <div onclick="selectCustomerName('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-emerald-100 cursor-pointer">
@@ -2408,11 +2904,15 @@
       document.getElementById('milkCustomerSuggestions')?.classList.add('hidden');
     }
 
-    function showCustomerDropdown2() { filterCustomerDropdown2(document.getElementById('custPayName')?.value || ''); }
-    function filterCustomerDropdown2(val) {
+    function filterCustomerDropdown2(val, showAllWhenEmpty = false) {
       const box = document.getElementById('custPaySuggestions');
       if (!box) return;
-      const filtered = getDueCustomers().filter(n => cleanKey(n).includes(cleanKey(val)));
+      const sourceList = getDueCustomers();
+      const query = cleanKey(val);
+      const filtered = (!query && showAllWhenEmpty)
+        ? sourceList
+        : sourceList.filter(n => cleanKey(n).includes(query));
+
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
         <div onclick="selectCustomerName2('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-indigo-100 cursor-pointer">
@@ -2427,11 +2927,15 @@
       document.getElementById('custPaySuggestions')?.classList.add('hidden');
     }
 
-    function showBuyerDropdown() { filterBuyerDropdown(document.getElementById('saleBuyerName')?.value || ''); }
-    function filterBuyerDropdown(val) {
+    function filterBuyerDropdown(val, showAllWhenEmpty = false) {
       const box = document.getElementById('saleBuyerSuggestions');
       if (!box) return;
-      const filtered = getUniqueBuyers().filter(n => cleanKey(n).includes(cleanKey(val)));
+      const sourceList = getUniqueBuyers();
+      const query = cleanKey(val);
+      const filtered = (!query && showAllWhenEmpty)
+        ? sourceList
+        : sourceList.filter(n => cleanKey(n).includes(query));
+
       if (filtered.length === 0) { box.classList.add('hidden'); return; }
       box.innerHTML = filtered.map(name => `
         <div onclick="selectBuyerName('${name.replace(/'/g, "\\'")}')" class="p-3 text-sm font-bold text-slate-800 hover:bg-emerald-100 cursor-pointer">
@@ -2447,11 +2951,21 @@
     }
 
     document.addEventListener('click', e => {
-      if (!e.target.closest('#expVendorName') && !e.target.closest('#vendorSuggestions')) document.getElementById('vendorSuggestions')?.classList.add('hidden');
-      if (!e.target.closest('#vendorPayName') && !e.target.closest('#vendorPaySuggestions')) document.getElementById('vendorPaySuggestions')?.classList.add('hidden');
-      if (!e.target.closest('#milkCustomer') && !e.target.closest('#milkCustomerSuggestions')) document.getElementById('milkCustomerSuggestions')?.classList.add('hidden');
-      if (!e.target.closest('#custPayName') && !e.target.closest('#custPaySuggestions')) document.getElementById('custPaySuggestions')?.classList.add('hidden');
-      if (!e.target.closest('#saleBuyerName') && !e.target.closest('#saleBuyerSuggestions')) document.getElementById('saleBuyerSuggestions')?.classList.add('hidden');
+      if (!e.target.closest('#expVendorName') && !e.target.closest('#vendorSuggestions') && !e.target.closest('[onclick*="vendorSuggestions"]')) {
+        document.getElementById('vendorSuggestions')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#vendorPayName') && !e.target.closest('#vendorPaySuggestions') && !e.target.closest('[onclick*="vendorPaySuggestions"]')) {
+        document.getElementById('vendorPaySuggestions')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#milkCustomer') && !e.target.closest('#milkCustomerSuggestions') && !e.target.closest('[onclick*="milkCustomerSuggestions"]')) {
+        document.getElementById('milkCustomerSuggestions')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#custPayName') && !e.target.closest('#custPaySuggestions') && !e.target.closest('[onclick*="custPaySuggestions"]')) {
+        document.getElementById('custPaySuggestions')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#saleBuyerName') && !e.target.closest('#saleBuyerSuggestions') && !e.target.closest('[onclick*="saleBuyerSuggestions"]')) {
+        document.getElementById('saleBuyerSuggestions')?.classList.add('hidden');
+      }
     });
 
     function toggleAdminLogin() {
@@ -2963,17 +3477,22 @@
         container.innerHTML += `<h4 class="text-xs font-black text-emerald-900 uppercase bg-emerald-100 p-2.5 rounded-xl mb-2">👤 चुकता ग्राहक खाते (${settledCustKeys.length})</h4>`;
         settledCustKeys.forEach(k => {
           const rec = custLastRecord[k] || {};
-          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origCustName[k]} - अंतिम चुकता प्रमाण')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम रसीद फोटो</button>` : '';
+          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origCustName[k]} - अंतिम चुकता प्रमाण')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1 border border-emerald-300"><i class="fa-solid fa-image"></i> अंतिम रसीद फोटो</button>` : '';
           container.innerHTML += `
-            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm">
-              <div>
-                <h5 class="font-extrabold text-slate-900">${origCustName[k]}</h5>
+            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm gap-2">
+              <div onclick="closeSettledKhataModal(); openCustomerPassbook('${k.replace(/'/g, "\\'")}');" class="cursor-pointer flex-1">
+                <h5 class="font-extrabold text-slate-900 hover:text-indigo-700">${origCustName[k]}</h5>
                 <p class="text-xs text-slate-500 font-semibold">अंतिम लेन-देन: ${formatDateTime(rec.timestamp, rec.date)}</p>
                 ${photoBtn}
               </div>
-              <div class="text-right">
-                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> हिसाब चुकता</span>
-                <p class="text-[10px] text-slate-400 mt-1">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} | जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
+              <div class="text-right flex items-center gap-2">
+                <div>
+                  <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> हिसाब चुकता</span>
+                  <p class="text-[10px] text-slate-400 mt-1">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} | जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
+                </div>
+                <button onclick="closeSettledKhataModal(); openCustomerPassbook('${k.replace(/'/g, "\\'")}');" title="पासबुक देखें" class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white border border-indigo-300 flex items-center justify-center">
+                  <i class="fa-solid fa-book-open text-xs"></i>
+                </button>
               </div>
             </div>
           `;
@@ -2984,17 +3503,22 @@
         container.innerHTML += `<h4 class="text-xs font-black text-rose-900 uppercase bg-rose-100 p-2.5 rounded-xl mt-4 mb-2">🏪 चुकता दुकानदार / सप्लायर खाते (${settledVendKeys.length})</h4>`;
         settledVendKeys.forEach(k => {
           const rec = vendLastRecord[k] || {};
-          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origVendName[k]} - अंतिम पर्ची')" class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1"><i class="fa-solid fa-image"></i> अंतिम पर्ची फोटो</button>` : '';
+          const photoBtn = rec.photo ? `<button onclick="openProofImageModal('${rec.photo}', '${origVendName[k]} - अंतिम पर्ची')" class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 mt-1 border border-rose-300"><i class="fa-solid fa-image"></i> अंतिम पर्ची फोटो</button>` : '';
           container.innerHTML += `
-            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm">
-              <div>
-                <h5 class="font-extrabold text-slate-900">${origVendName[k]}</h5>
+            <div class="p-3.5 bg-slate-50 border-2 rounded-2xl flex items-center justify-between text-xs sm:text-sm gap-2">
+              <div onclick="closeSettledKhataModal(); openVendorPassbook('${k.replace(/'/g, "\\'")}');" class="cursor-pointer flex-1">
+                <h5 class="font-extrabold text-slate-900 hover:text-rose-700">${origVendName[k]}</h5>
                 <p class="text-xs text-slate-500 font-semibold">अंतिम भुगतान: ${formatDateTime(rec.timestamp, rec.date)}</p>
                 ${photoBtn}
               </div>
-              <div class="text-right">
-                <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> पूर्ण चुकता</span>
-                <p class="text-[10px] text-slate-400 mt-1">उधारी: ₹${vendorMap[k].totalDue.toFixed(0)} | दिया: ₹${vendorMap[k].totalPaid.toFixed(0)}</p>
+              <div class="text-right flex items-center gap-2">
+                <div>
+                  <span class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> पूर्ण चुकता</span>
+                  <p class="text-[10px] text-slate-400 mt-1">उधारी: ₹${vendorMap[k].totalDue.toFixed(0)} | दिया: ₹${vendorMap[k].totalPaid.toFixed(0)}</p>
+                </div>
+                <button onclick="closeSettledKhataModal(); openVendorPassbook('${k.replace(/'/g, "\\'")}');" title="पासबुक देखें" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center">
+                  <i class="fa-solid fa-book-open text-xs"></i>
+                </button>
               </div>
             </div>
           `;
@@ -3442,7 +3966,7 @@
       c.innerHTML = '';
       if (soldArchiveData.length === 0) { c.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">कोई बेचा गया पशु रिकॉर्ड नहीं है।</div>'; return; }
       soldArchiveData.forEach(item => {
-        const photoBtn = item.photo ? `<button onclick="openProofImageModal('${item.photo}', 'टैग #${item.tag}')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-bold mt-1 inline-flex items-center gap-1"><i class="fa-solid fa-image"></i> फोटो</button>` : '';
+        const photoBtn = item.photo ? `<button onclick="openProofImageModal('${item.photo}', 'टैग #${item.tag}')" class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-bold mt-1 inline-flex items-center gap-1 border border-emerald-300"><i class="fa-solid fa-image"></i> फोटो</button>` : '';
         c.innerHTML += `
           <div class="p-3.5 bg-slate-50 rounded-2xl border text-xs sm:text-sm flex justify-between items-center">
             <div><b>${item.categoryType} #${item.tag}</b><p class="text-xs text-slate-500">${item.date} • खरीदार: ${item.buyer}</p>${photoBtn}</div>
@@ -3633,60 +4157,70 @@
       const c = document.getElementById('milkHeadingList');
       if (!c) return;
       c.innerHTML = '';
-      milkData.forEach(x => {
-        const itm = x.itemName || 'दूध';
-        const proofHtml = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.customer} - रसीद')" class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-xs font-bold border border-emerald-300"><i class="fa-solid fa-image"></i> रसीद फोटो</button>` : '';
-        const pop = `
-          <div class="space-y-3 text-xs sm:text-sm">
-            <div class="p-3 bg-slate-50 border rounded-xl flex justify-between items-start">
-              <div><span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${itm}</span><h4 class="font-black text-slate-900 text-base mt-1">${x.customer}</h4></div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded ${x.dueAmount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${x.dueAmount > 0 ? 'उधारी: ₹' + x.dueAmount : 'पूर्ण भुगतान'}</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="p-2.5 bg-slate-50 rounded-lg border"><b>तारीख:</b> ${x.date} (${x.shift})</div>
-              <div class="p-2.5 bg-slate-50 rounded-lg border"><b>रेट:</b> ₹${x.rate}</div>
-              <div class="p-2.5 bg-slate-50 rounded-lg border"><b>मात्रा:</b> ${x.qty}</div>
-              <div class="p-2.5 bg-emerald-50 rounded-lg border text-emerald-900 font-bold"><b>कुल:</b> ₹${x.total}</div>
-            </div>
-            <div class="pt-2 flex items-center justify-between gap-2">
-              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow border border-emerald-300">
-                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp रसीद भेजें
-              </button>
-            </div>
-            ${proofHtml ? `<div class="text-center pt-1">${proofHtml}</div>` : ''}
-            ${isAdmin ? `
-              <div class="flex gap-2 pt-2 border-t">
-                <button onclick="closeUniversalModal(); editMilkEntry('${x.id}');" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 border border-amber-400"><i class="fa-solid fa-pen"></i> एडिट</button>
-                <button onclick="closeUniversalModal(); deleteMilkEntry('${x.id}');" class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 border border-rose-400"><i class="fa-solid fa-trash"></i> डिलीट</button>
-              </div>
-            ` : ''}
-          </div>
-        `;
+      const filteredMilk = filterRecordsByState(milkData, 'milk');
 
-        c.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm hover:border-emerald-600 transition">
-            <div onclick="openUniversalModal('${x.customer}', '${itm} • ${x.date}', \`${pop.replace(/"/g, '&quot;')}\`)" class="truncate cursor-pointer flex-1">
-              <div class="flex items-center gap-2"><span class="text-[10px] font-black bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">${itm}</span><h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.customer} ${x.proofPic ? '📸' : ''}</h4></div>
-              <p class="text-xs text-slate-500 mt-1">${x.date} • ${x.shift} • <b>₹${x.total}</b></p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0 ml-2">
-              <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
-                <i class="fa-brands fa-whatsapp text-sm"></i>
-              </button>
+      if (filteredMilk.length === 0) {
+        c.innerHTML = '<div class="col-span-full text-xs text-slate-400 text-center py-6">चुनी गई तारीख या महीने में कोई बिक्री रिकॉर्ड नहीं है।</div>';
+      } else {
+        filteredMilk.forEach(x => {
+          const itm = x.itemName || 'दूध';
+          const custKey = cleanKey(x.customer);
+          const proofHtml = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.customer} - रसीद')" class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded text-xs font-bold border border-emerald-300"><i class="fa-solid fa-image"></i> रसीद फोटो</button>` : '';
+          const pop = `
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="p-3 bg-slate-50 border rounded-xl flex justify-between items-start">
+                <div><span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">${itm}</span><h4 class="font-black text-slate-900 text-base mt-1">${x.customer}</h4></div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded ${x.dueAmount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${x.dueAmount > 0 ? 'उधारी: ₹' + x.dueAmount : 'पूर्ण भुगतान'}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-2.5 bg-slate-50 rounded-lg border"><b>तारीख:</b> ${x.date} (${x.shift})</div>
+                <div class="p-2.5 bg-slate-50 rounded-lg border"><b>रेट:</b> ₹${x.rate}</div>
+                <div class="p-2.5 bg-slate-50 rounded-lg border"><b>मात्रा:</b> ${x.qty}</div>
+                <div class="p-2.5 bg-emerald-50 rounded-lg border text-emerald-900 font-bold"><b>कुल:</b> ₹${x.total}</div>
+              </div>
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+                <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow border border-emerald-300">
+                  <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp रसीद
+                </button>
+                <button onclick="closeUniversalModal(); openCustomerPassbook('${custKey.replace(/'/g, "\\'")}');" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow border border-indigo-300">
+                  <i class="fa-solid fa-book-open"></i> पूरी पासबुक
+                </button>
+              </div>
+              ${proofHtml ? `<div class="text-center pt-1">${proofHtml}</div>` : ''}
               ${isAdmin ? `
-                <button onclick="editMilkEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-pen text-xs"></i>
-                </button>
-                <button onclick="deleteMilkEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-xs"></i>
-                </button>
+                <div class="flex gap-2 pt-2 border-t">
+                  <button onclick="closeUniversalModal(); editMilkEntry('${x.id}');" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 border border-amber-400"><i class="fa-solid fa-pen"></i> एडिट</button>
+                  <button onclick="closeUniversalModal(); deleteMilkEntry('${x.id}');" class="flex-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 border border-rose-400"><i class="fa-solid fa-trash"></i> डिलीट</button>
+                </div>
               ` : ''}
             </div>
-          </div>
-        `;
-      });
+          `;
+
+          c.innerHTML += `
+            <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm hover:border-emerald-600 transition">
+              <div onclick="openUniversalModal('${x.customer}', '${itm} • ${x.date}', \`${pop.replace(/"/g, '&quot;')}\`)" class="truncate cursor-pointer flex-1">
+                <div class="flex items-center gap-2"><span class="text-[10px] font-black bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">${itm}</span><h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.customer} ${x.proofPic ? '📸' : ''}</h4></div>
+                <p class="text-xs text-slate-500 mt-1">${x.date} • ${x.shift} • <b>₹${x.total}</b></p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                <button onclick='sendSaleReceiptWhatsApp(${JSON.stringify(x)})' title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
+                  <i class="fa-brands fa-whatsapp text-sm"></i>
+                </button>
+                ${isAdmin ? `
+                  <button onclick="editMilkEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-pen text-xs"></i>
+                  </button>
+                  <button onclick="deleteMilkEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-trash text-xs"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        });
+      }
       const cnt = document.getElementById('milkRecordCount');
-      if (cnt) cnt.innerText = milkData.length;
+      if (cnt) cnt.innerText = `${filteredMilk.length}/${milkData.length}`;
       renderMilkSummaryStats();
     }
 
@@ -3752,30 +4286,36 @@
       const c = document.getElementById('expenseHeadingList');
       if (!c) return;
       c.innerHTML = '';
-      expenseData.forEach(x => {
-        const proofBadge = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.detail}')" class="text-purple-700 bg-purple-100 px-2 py-0.5 rounded text-xs font-bold ml-1 border border-purple-300">📸 पर्ची</button>` : '';
-        c.innerHTML += `
-          <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
-            <div class="truncate flex-1">
-              <h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.detail} ${proofBadge}</h4>
-              <p class="text-xs text-slate-500 mt-0.5">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
+      const filteredExp = filterRecordsByState(expenseData, 'expense');
+
+      if (filteredExp.length === 0) {
+        c.innerHTML = '<div class="col-span-full text-xs text-slate-400 text-center py-6">चुनी गई तारीख या महीने में कोई खर्च रिकॉर्ड नहीं है।</div>';
+      } else {
+        filteredExp.forEach(x => {
+          const proofBadge = x.proofPic ? `<button onclick="openProofImageModal('${x.proofPic}', '${x.detail}')" class="text-purple-700 bg-purple-100 px-2 py-0.5 rounded text-xs font-bold ml-1 border border-purple-300">📸 पर्ची</button>` : '';
+          c.innerHTML += `
+            <div class="bg-white p-3.5 rounded-2xl border-2 border-slate-300 flex justify-between items-center text-xs sm:text-sm">
+              <div class="truncate flex-1">
+                <h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${x.detail} ${proofBadge}</h4>
+                <p class="text-xs text-slate-500 mt-0.5">${x.date} • ${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${x.animalTag ? ' • ' + x.animalTag : ''}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 ml-2">
+                <span class="font-bold text-purple-950 text-sm sm:text-base">₹${x.amount}</span>
+                ${isAdmin ? `
+                  <button onclick="editExpenseEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-pen text-xs"></i>
+                  </button>
+                  <button onclick="deleteExpenseEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-trash text-xs"></i>
+                  </button>
+                ` : ''}
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0 ml-2">
-              <span class="font-bold text-purple-950 text-sm sm:text-base">₹${x.amount}</span>
-              ${isAdmin ? `
-                <button onclick="editExpenseEntry('${x.id}')" title="एडिट" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-pen text-xs"></i>
-                </button>
-                <button onclick="deleteExpenseEntry('${x.id}')" title="डिलीट" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
-                  <i class="fa-solid fa-trash text-xs"></i>
-                </button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      });
+          `;
+        });
+      }
       const cnt = document.getElementById('expRecordCount');
-      if (cnt) cnt.innerText = expenseData.length;
+      if (cnt) cnt.innerText = `${filteredExp.length}/${expenseData.length}`;
     }
 
     function addStockItem(e) {
@@ -4150,34 +4690,21 @@
             const bal = custMap[k].totalBill - custMap[k].totalPaid;
             const phone = custMap[k].phone || '';
             const name = origCustName[k];
-            const popHtml = `
-              <div class="space-y-3.5 text-xs sm:text-sm">
-                <div class="p-3.5 bg-emerald-50 border rounded-2xl">
-                  <h4 class="font-black text-slate-900 text-base">${name}</h4>
-                  <p class="text-xs text-slate-500 font-semibold mt-0.5">फोन: ${phone || 'उपलब्ध नहीं'}</p>
-                  <div class="mt-3 flex justify-between items-center text-xs sm:text-sm">
-                    <span>कुल बिल: <b>₹${custMap[k].totalBill.toFixed(0)}</b></span>
-                    <span>जमा: <b>₹${custMap[k].totalPaid.toFixed(0)}</b></span>
-                  </div>
-                  <div class="mt-3 pt-3 border-t flex justify-between items-center">
-                    <span class="font-bold text-rose-800">बकाया रकम:</span>
-                    <span class="font-black text-rose-700 text-lg">₹${bal.toFixed(0)}</span>
-                  </div>
-                </div>
-                <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow border border-emerald-300">
-                  <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp पर बकाया तकादा / रसीद भेजें
-                </button>
-              </div>
-            `;
 
             cList.innerHTML += `
               <div class="p-3.5 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-emerald-500 transition shadow-sm">
-                <div onclick="openUniversalModal('${name}', 'ग्राहक बकाया विवरण', \`${popHtml.replace(/"/g, '&quot;')}\`)" class="cursor-pointer flex-1">
-                  <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${name}</h4>
-                  <p class="text-xs text-slate-500 font-semibold mt-0.5">कुल बिल: ₹${custMap[k].totalBill.toFixed(0)} • जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
+                <div onclick="openCustomerPassbook('${k.replace(/'/g, "\\'")}')" class="cursor-pointer flex-1">
+                  <h4 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-1.5">
+                    <span>${name}</span>
+                    <span class="text-[10px] bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded font-bold border border-indigo-200">पासबुक</span>
+                  </h4>
+                  <p class="text-xs text-slate-500 font-semibold mt-0.5">कुल उधारी बिल: ₹${custMap[k].totalBill.toFixed(0)} • जमा: ₹${custMap[k].totalPaid.toFixed(0)}</p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0 ml-2">
+                <div class="flex items-center gap-1.5 shrink-0 ml-2">
                   <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800">लेना: ₹${bal.toFixed(0)}</span>
+                  <button onclick="openCustomerPassbook('${k.replace(/'/g, "\\'")}')" title="पूरी पासबुक व PDF" class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white border border-indigo-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-book-open text-xs"></i>
+                  </button>
                   <button onclick="sendKhataBalanceReceipt('${name.replace(/'/g, "\\'")}', ${bal}, '${phone}', '${custLastDate[k] || today}')" title="WhatsApp रसीद" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-300 flex items-center justify-center transition">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
                   </button>
@@ -4203,11 +4730,19 @@
             const name = origVendName[k];
             vList.innerHTML += `
               <div class="p-3.5 bg-white border-2 rounded-2xl flex items-center justify-between hover:border-rose-400 transition shadow-sm">
-                <div>
-                  <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${name}</h4>
+                <div onclick="openVendorPassbook('${k.replace(/'/g, "\\'")}')" class="cursor-pointer flex-1">
+                  <h4 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-1.5">
+                    <span>${name}</span>
+                    <span class="text-[10px] bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded font-bold border border-rose-200">पासबुक</span>
+                  </h4>
                   <p class="text-xs text-slate-500 font-semibold mt-0.5">उधारी: ₹${vendorMap[k].totalDue} | चुकाया: ₹${vendorMap[k].totalPaid}</p>
                 </div>
-                <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800">देना: ₹${bal.toFixed(0)}</span>
+                <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                  <span class="text-xs sm:text-sm font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800">देना: ₹${bal.toFixed(0)}</span>
+                  <button onclick="openVendorPassbook('${k.replace(/'/g, "\\'")}')" title="पूरी पासबुक व PDF" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-book-open text-xs"></i>
+                  </button>
+                </div>
               </div>
             `;
           });
