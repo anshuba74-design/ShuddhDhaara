@@ -68,7 +68,8 @@
         <div class="truncate">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-xl font-black tracking-tight text-amber-300 truncate" data-i18n="appTitle">प्रजापति डेयरी फॉर्म</h1>
-            <span id="roleBadge" class="text-[9px] sm:text-[10px] bg-slate-900/90 text-slate-200 px-2.5 py-0.5 rounded-full font-bold border border-slate-600/80 shrink-0">User Mode</span>
+            <!-- 5-Tap Master Reset Trigger Badge -->
+            <span id="roleBadge" onclick="handleRoleBadgeFiveTap()" title="Admin / User Mode" class="text-[9px] sm:text-[10px] bg-slate-900/90 text-slate-200 px-2.5 py-0.5 rounded-full font-bold border border-slate-600/80 shrink-0 cursor-pointer select-none">User Mode</span>
           </div>
           <p class="text-[10px] sm:text-xs text-emerald-200/90 font-medium truncate" data-i18n="appSubtitle">लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम</p>
         </div>
@@ -241,7 +242,6 @@
 
     <!-- TAB 1: MILK & PRODUCT SALE -->
     <section id="tabMilk" class="mt-4 space-y-4">
-      <!-- Enhanced Stats Banner + Quick Revenue Chip -->
       <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white p-4 rounded-2xl shadow-md border border-emerald-600/70 space-y-3">
         <div class="grid grid-cols-3 gap-2 text-center">
           <div>
@@ -294,7 +294,6 @@
             <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full border border-emerald-300" id="milkRecordCount">0</span>
           </div>
 
-          <!-- Compact Date & Month Filter Bar -->
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <button type="button" onclick="setQuickFilter('milk', 'all')" id="milkFilterAllBtn" class="px-2.5 py-1.5 rounded-xl font-extrabold bg-emerald-800 text-white border border-emerald-400">All</button>
             <button type="button" onclick="setQuickFilter('milk', 'today')" id="milkFilterTodayBtn" class="px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
@@ -542,6 +541,33 @@
     </section>
   </main>
   <!-- ==================== 20+ LARGE & CLEAN POPUP MODALS (WITH TRANSLATIONS) ==================== -->
+
+  <!-- NEW: 5-TAP MASTER PIN RESET MODAL -->
+  <div id="masterPinResetModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-4 border-amber-400 space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <div>
+          <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-amber-500"></i> <span data-i18n="masterResetTitle">मास्टर पिन रीसेट</span>
+          </h3>
+          <p class="text-[11px] text-slate-500 font-semibold" data-i18n="masterResetSub">5-Tap गुप्त रिकवरी पैनल</p>
+        </div>
+        <button type="button" onclick="closeMasterPinResetModal()" class="w-8 h-8 bg-rose-600 text-white rounded-full font-black text-sm border border-rose-300">✕</button>
+      </div>
+
+      <form onsubmit="handleMasterPinResetSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" data-i18n="lblMasterCode">मास्टर रिकवरी कोड</label>
+          <input type="password" id="masterRecoveryCodeInput" required placeholder="मास्टर कोड दर्ज करें" class="w-full text-sm border-2 rounded-xl p-3 font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-emerald-800 uppercase mb-1" data-i18n="lblSetNewPin">नया एडमिन पिन सेट करें</label>
+          <input type="password" id="masterNewAdminPinInput" required placeholder="नया 4-अंकीय पिन" class="w-full text-sm border-2 border-emerald-400 bg-emerald-50 rounded-xl p-3 font-black text-emerald-950" />
+        </div>
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold py-3 rounded-xl text-sm border border-emerald-300 shadow" data-i18n="btnResetPinNow">पिन रीसेट व सेव करें</button>
+      </form>
+    </div>
+  </div>
 
   <!-- NEW: CUSTOMER / VENDOR FULL PASSBOOK MODAL -->
   <div id="partyPassbookModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
@@ -1460,6 +1486,7 @@
 
     let isAdmin = localStorage.getItem('prajapati_is_admin_logged_in') === 'true';
     let currentAdminPass = "1234";
+    const MASTER_RECOVERY_CODE = "9988";
 
     let milkData = [];
     let expenseData = [];
@@ -1484,7 +1511,6 @@
 
     let currentLang = localStorage.getItem('prajapati_current_lang') || 'hi';
 
-    // Record Filter States (milk & expense)
     let recordFilterState = {
       milk: { mode: 'all', value: '' },
       expense: { mode: 'all', value: '' }
@@ -1907,6 +1933,63 @@
     function dismissBreedingAlert() { snoozeAlert('breeding'); document.getElementById('breedingNotificationBanner')?.classList.add('hidden'); }
 
     function cleanKey(str) { return (str || '').toString().trim().toLowerCase(); }
+
+    // ==================== 5-TAP MASTER PIN RESET LOGIC ====================
+    let roleBadgeTapCount = 0;
+    let roleBadgeTapTimer = null;
+
+    function handleRoleBadgeFiveTap() {
+      roleBadgeTapCount += 1;
+      clearTimeout(roleBadgeTapTimer);
+
+      if (roleBadgeTapCount >= 5) {
+        roleBadgeTapCount = 0;
+        openMasterPinResetModal();
+        return;
+      }
+
+      roleBadgeTapTimer = setTimeout(() => {
+        roleBadgeTapCount = 0;
+      }, 1800);
+    }
+
+    function openMasterPinResetModal() {
+      document.getElementById('sideMenuDropdown')?.classList.add('hidden');
+      const mInp = document.getElementById('masterCodeInput');
+      const nInp = document.getElementById('masterNewPinInput');
+      if (mInp) mInp.value = '';
+      if (nInp) nInp.value = '';
+      document.getElementById('masterPinResetModal')?.classList.remove('hidden');
+    }
+
+    function closeMasterPinResetModal() {
+      document.getElementById('masterPinResetModal')?.classList.add('hidden');
+    }
+
+    function handleMasterPinResetSubmit(e) {
+      e.preventDefault();
+      const masterCode = (document.getElementById('masterCodeInput')?.value || '').trim();
+      const newPin = (document.getElementById('masterNewPinInput')?.value || '').trim();
+
+      if (masterCode !== MASTER_RECOVERY_CODE) {
+        alert("गलत मास्टर कोड!");
+        return;
+      }
+      if (!newPin || newPin.length < 4) {
+        alert("कृपया कम से कम 4 अंकों का नया PIN दर्ज करें!");
+        return;
+      }
+
+      currentAdminPass = newPin;
+      isAdmin = true;
+      localStorage.setItem('prajapati_is_admin_logged_in', 'true');
+
+      db.ref('cloud_admin_pin').set(newPin).then(() => {
+        updateAdminUI();
+        closeMasterPinResetModal();
+        alert("मास्टर रिकवरी सफल! नया Admin PIN सेव हो गया है और Admin Mode चालू है।");
+      });
+    }
 
     // ==================== DATE & MONTH FILTER LOGIC ====================
     function updateFilterButtonStyles(section) {
@@ -2916,7 +2999,6 @@
     function selectCustomerName(name) {
       const el = document.getElementById('milkCustomer');
       if (el) el.value = name;
-      // Auto-fill phone if available from previous sale
       const prev = milkData.find(m => cleanKey(m.customer) === cleanKey(name) && m.customerPhone);
       if (prev && prev.customerPhone) {
         const phoneEl = document.getElementById('milkCustomerPhone');
@@ -3018,7 +3100,7 @@
       if (isAdmin) {
         if (badge) {
           badge.innerText = "Admin Active";
-          badge.className = "text-[9px] sm:text-[10px] bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-bold border border-emerald-400 shrink-0";
+          badge.className = "text-[9px] sm:text-[10px] bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-bold border border-emerald-400 shrink-0 cursor-pointer select-none";
         }
         if (statusText) statusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Admin Mode (Full Edit)`;
         if (menuAdminBtnText) menuAdminBtnText.innerText = "Admin Logout";
@@ -3028,7 +3110,7 @@
       } else {
         if (badge) {
           badge.innerText = "User Mode";
-          badge.className = "text-[9px] sm:text-[10px] bg-slate-900/90 text-slate-200 px-2.5 py-0.5 rounded-full font-bold border border-slate-600/80 shrink-0";
+          badge.className = "text-[9px] sm:text-[10px] bg-slate-900/90 text-slate-200 px-2.5 py-0.5 rounded-full font-bold border border-slate-600/80 shrink-0 cursor-pointer select-none";
         }
         if (statusText) statusText.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span> User Mode (View Only)`;
         if (menuAdminBtnText) menuAdminBtnText.innerText = "Admin Mode On";
@@ -4185,7 +4267,6 @@
       setText('dispTodayDueSum', '₹' + dueSum.toLocaleString('en-IN'));
     }
 
-    // Clean, Spacious & Less-Crowded Sale Cards
     function renderMilk() {
       const c = document.getElementById('milkHeadingList');
       if (!c) return;
@@ -4338,7 +4419,6 @@
       }).finally(() => { if (btn) btn.disabled = false; });
     }
 
-    // Clean, Spacious Expense Cards
     function renderExpense() {
       const c = document.getElementById('expenseHeadingList');
       if (!c) return;
