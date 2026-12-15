@@ -863,7 +863,7 @@
     </div>
   </div>
 
-  <!-- 2. EXPENSE ENTRY MODAL (AUTONUMBER + PARTIALPAY UPGRADED) -->
+  <!-- 2. EXPENSE ENTRY MODAL (AUTONUMBER + PARTIALPAY + SETUPSYNC UPGRADED) -->
   <div id="expenseEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-purple-600 flex flex-col max-h-[96vh]">
       <div class="bg-purple-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
@@ -874,6 +874,7 @@
       </div>
       <form onsubmit="addExpenseEntry(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editExpRecordId" value="" />
+        <input type="hidden" id="editExpLinkedSetupId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 uppercase mb-1.5" data-i18n="lblDate">तारीख</label>
@@ -968,6 +969,20 @@
             <label class="block text-xs sm:text-sm font-bold text-rose-800 uppercase mb-1.5">उधारी (Due ₹)</label>
             <input type="number" step="1" id="expDueAmount" readonly placeholder="0" class="w-full text-sm sm:text-base border-2 border-rose-300 bg-rose-50 rounded-xl p-3 font-bold text-rose-900" />
           </div>
+        </div>
+
+        <!-- SETUPSYNC: Optional Small Toggle Switch for Setup Cost Tab -->
+        <div class="p-3 bg-amber-50/90 border-2 border-amber-300 rounded-2xl flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-xs sm:text-sm font-extrabold text-amber-950 flex items-center gap-1.5">
+              <i class="fa-solid fa-calculator text-amber-600"></i> लागत हिसाब में भी जोड़ें
+            </span>
+            <p class="text-[11px] text-amber-800/90 mt-0.5">चालू करने पर यह खर्च स्थापना लागत (Setup Cost) में भी जुड़ेगा</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0 border-0 shadow-none">
+            <input type="checkbox" id="expSyncToSetupCost" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
+          </label>
         </div>
 
         <div class="p-3.5 bg-slate-50 border rounded-2xl">
@@ -2686,7 +2701,7 @@
               <th>क्र.</th>
               <th>तारीख</th>
               <th>विवरण</th>
-              <th>${isCust ? 'उधारी (+)' : 'उधारी (+)'}</th>
+              <th>उधारी (+)</th>
               <th>${isCust ? 'जमा (-)' : 'चुकाया (-)'}</th>
               <th>शेष बैलेंस</th>
             </tr>
@@ -3611,6 +3626,7 @@
 
       const setVal = (fid, val) => { const el = document.getElementById(fid); if (el) el.value = val || ''; };
       setVal('editExpRecordId', id);
+      setVal('editExpLinkedSetupId', item.linkedSetupCostId || '');
       setVal('expDate', item.date || today);
       setVal('expVendorName', item.vendorName || '');
       const ph = item.vendorPhone || lookupSavedPhoneByName(item.vendorName);
@@ -3618,6 +3634,9 @@
       lastAutoFilledPhoneMap.expVendorPhone = ph;
       setVal('expAnimalTagRef', item.animalTag || '');
       setVal('expDetail', item.detail || '');
+
+      const syncChk = document.getElementById('expSyncToSetupCost');
+      if (syncChk) syncChk.checked = Boolean(item.syncToSetupCost || item.linkedSetupCostId);
 
       const totalAmt = parseFloat(item.amount) || 0;
       const paidNow = getExpensePaidNowAmount(item);
@@ -3668,6 +3687,7 @@
       const setVal = (fid, val) => { const el = document.getElementById(fid); if (el) el.value = val || ''; };
       expensePaidManuallyEdited = false;
       setVal('editExpRecordId', '');
+      setVal('editExpLinkedSetupId', '');
       setVal('expDetail', '');
       setVal('expAmount', '');
       setVal('expPaidAmount', '');
@@ -3676,6 +3696,8 @@
       setVal('expVendorPhone', '');
       lastAutoFilledPhoneMap.expVendorPhone = '';
       setVal('expStockQty', '');
+      const syncChk = document.getElementById('expSyncToSetupCost');
+      if (syncChk) syncChk.checked = false;
       const ttl = document.getElementById('expModalHeaderTitle');
       const sbtn = document.getElementById('expSubmitBtn');
       if (ttl) ttl.innerHTML = `<i class="fa-solid fa-wallet text-purple-400"></i> <span data-i18n="modalExpenseTitle">फार्म खरीद व खर्च दर्ज करें</span>`;
@@ -3686,8 +3708,13 @@
 
     function deleteExpenseEntry(id) {
       if (!isAdmin) { alert("केवल एडमिन!"); return; }
+      const item = expenseData.find(x => x.id === id);
       if (confirm("क्या आप इस खर्च को हटाना चाहते हैं?")) {
-        db.ref('expense_records/' + id).remove().then(() => alert("खर्च डिलीट हो गया!"));
+        const tasks = [db.ref('expense_records/' + id).remove()];
+        if (item && item.linkedSetupCostId) {
+          tasks.push(db.ref('farm_setup_costs/' + item.linkedSetupCostId).remove());
+        }
+        Promise.all(tasks).then(() => alert("खर्च डिलीट हो गया!"));
       }
     }
 
@@ -4756,13 +4783,18 @@
       renderMilkSummaryStats();
     }
 
+    // SETUPSYNC + EXPENSE SAVE
     function addExpenseEntry(e) {
       e.preventDefault();
       if (!isAdmin) return;
       const editId = document.getElementById('editExpRecordId')?.value;
+      const existingLinkedSetupId = document.getElementById('editExpLinkedSetupId')?.value || '';
+      const syncToSetup = Boolean(document.getElementById('expSyncToSetupCost')?.checked);
+
       let category = document.getElementById('expCategory')?.value || 'सामान्य खर्च';
       if (category === '__custom_exp__') category = (document.getElementById('customExpName')?.value || '').trim() || 'अन्य खर्च';
       const proofPic = document.getElementById('expProofData')?.value || null;
+      const dateVal = document.getElementById('expDate')?.value || today;
       const detailVal = (document.getElementById('expDetail')?.value || '').trim();
       const amountVal = parseFloat(document.getElementById('expAmount')?.value) || 0;
       const paymentModeVal = document.getElementById('expPaymentMode')?.value || 'नकद (Cash)';
@@ -4790,8 +4822,37 @@
       const btn = document.getElementById('expSubmitBtn');
       if (btn) btn.disabled = true;
 
+      const expRef = editId ? db.ref('expense_records/' + editId) : db.ref('expense_records').push();
+      const targetExpId = editId || expRef.key;
+
+      let linkedSetupCostId = existingLinkedSetupId;
+      const setupLabel = `${detailVal}${vendorNameVal ? ' (' + vendorNameVal + ')' : ''} [${dateVal}]`;
+
+      const sideTasks = [];
+      if (syncToSetup) {
+        if (linkedSetupCostId) {
+          sideTasks.push(db.ref('farm_setup_costs/' + linkedSetupCostId).update({
+            name: setupLabel,
+            amount: amountVal,
+            linkedExpenseId: targetExpId
+          }));
+        } else {
+          const newSetupRef = db.ref('farm_setup_costs').push();
+          linkedSetupCostId = newSetupRef.key;
+          sideTasks.push(newSetupRef.set({
+            name: setupLabel,
+            amount: amountVal,
+            linkedExpenseId: targetExpId,
+            timestamp: Date.now()
+          }));
+        }
+      } else if (linkedSetupCostId) {
+        sideTasks.push(db.ref('farm_setup_costs/' + linkedSetupCostId).remove());
+        linkedSetupCostId = '';
+      }
+
       const expPayload = {
-        date: document.getElementById('expDate')?.value || today,
+        date: dateVal,
         category,
         vendorName: vendorNameVal,
         vendorPhone: vendorPhoneVal,
@@ -4801,13 +4862,15 @@
         paidAmount: paidNowVal,
         dueAmount: dueVal,
         paymentMode: paymentModeVal,
+        syncToSetupCost: syncToSetup,
+        linkedSetupCostId: linkedSetupCostId || null,
         proofPic: proofPic,
         timestamp: Date.now()
       };
 
-      const prom = editId ? db.ref('expense_records/' + editId).update(expPayload) : db.ref('expense_records').push(expPayload);
+      const prom = editId ? expRef.update(expPayload) : expRef.set(expPayload);
 
-      prom.then(() => {
+      Promise.all([prom, ...sideTasks]).then(() => {
         if (!editId && (category.includes('चारा') || category.includes('खली') || category.includes('दाना'))) {
           if (stockQtyVal > 0) {
             const existingStock = stockData.find(s => cleanKey(s.name) === cleanKey(detailVal));
@@ -4831,7 +4894,9 @@
 
         cancelExpenseEdit();
         closeExpenseModal();
-        alert(editId ? "खर्च रिकॉर्ड अपडेट हो गया!" : "खर्च सुरक्षित!");
+        alert(editId
+          ? "खर्च रिकॉर्ड अपडेट हो गया!"
+          : (syncToSetup ? "खर्च सुरक्षित और लागत हिसाब में भी जुड़ गया!" : "खर्च सुरक्षित!"));
       }).finally(() => { if (btn) btn.disabled = false; });
     }
 
@@ -4853,6 +4918,7 @@
           const displayVendor = x.vendorName || 'फार्म खर्च';
           const vendKey = cleanKey(x.vendorName || 'अन्य दुकानदार');
           const displayPhone = x.vendorPhone || lookupSavedPhoneByName(x.vendorName);
+          const isSetupLinked = Boolean(x.syncToSetupCost || x.linkedSetupCostId);
 
           const statusChip = dueVal > 0
             ? `<span class="text-[11px] font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">उधारी ₹${dueVal.toFixed(0)}</span>`
@@ -4864,7 +4930,10 @@
             <div class="space-y-3 text-xs sm:text-sm">
               <div class="p-3 bg-slate-50 border rounded-xl flex justify-between items-start">
                 <div>
-                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-900">${x.category}</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-900">${x.category}</span>
+                    ${isSetupLinked ? '<span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">लागत हिसाब लिंक</span>' : ''}
+                  </div>
                   <h4 class="font-black text-slate-900 text-base mt-1">${x.detail}</h4>
                   <p class="text-xs text-slate-600 font-semibold mt-0.5">🏪 ${displayVendor}${displayPhone ? ' • 📱 ' + displayPhone : ''}</p>
                 </div>
@@ -4902,6 +4971,7 @@
                   <div class="flex items-center gap-1.5">
                     <h4 class="font-extrabold text-slate-900 truncate text-sm sm:text-base">${x.detail}</h4>
                     ${x.proofPic ? '<span class="text-xs">📸</span>' : ''}
+                    ${isSetupLinked ? '<span class="text-[10px] bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded border border-amber-300 shrink-0">लागत</span>' : ''}
                   </div>
                   <p class="text-xs text-slate-500 mt-0.5 truncate">${x.vendorName ? x.vendorName + ' • ' : ''}${x.category}${dueVal > 0 ? ' • दिया ₹' + paidNow.toFixed(0) : ''}</p>
                 </div>
@@ -5398,9 +5468,12 @@
       let total = 0;
       setupCostData.forEach(item => {
         total += (parseFloat(item.amount) || 0);
+        const linkedBadge = item.linkedExpenseId
+          ? `<span class="text-[10px] bg-purple-100 text-purple-800 font-bold px-2 py-0.5 rounded-full ml-1.5 border border-purple-300">खर्च से लिंक</span>`
+          : '';
         container.innerHTML += `
-          <div class="flex justify-between p-2.5 bg-slate-50 border rounded-xl text-xs sm:text-sm">
-            <span>${item.name}</span><b>₹ ${item.amount}</b>
+          <div class="flex justify-between items-center p-2.5 bg-slate-50 border rounded-xl text-xs sm:text-sm">
+            <span>${item.name}${linkedBadge}</span><b>₹ ${item.amount}</b>
           </div>
         `;
       });
