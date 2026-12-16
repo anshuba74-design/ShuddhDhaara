@@ -104,7 +104,7 @@
         </button>
 
         <!-- Dropdown Menu -->
-        <div id="sideMenuDropdown" class="hidden absolute right-0 top-12 mt-2 w-64 bg-slate-900 text-white rounded-2xl shadow-2xl border-2 border-amber-400/90 overflow-hidden z-50">
+        <div id="sideMenuDropdown" class="hidden absolute right-0 top-12 mt-2 w-72 bg-slate-900 text-white rounded-2xl shadow-2xl border-2 border-amber-400/90 overflow-hidden z-50">
           <div class="p-3 bg-slate-950 border-b border-slate-800">
             <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="currentStatus">वर्तमान स्थिति</span>
             <div id="dropdownStatusText" class="text-xs font-black text-slate-200 mt-0.5 flex items-center gap-1.5">
@@ -119,6 +119,14 @@
             <button onclick="toggleAdminLogin()" id="menuAdminBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center gap-2.5 text-amber-300 border border-amber-400/30">
               <i class="fa-solid fa-user-shield text-sm"></i>
               <span id="menuAdminBtnText">Admin Mode On</span>
+            </button>
+            <button onclick="openMonthPhotoPdfModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-800 flex items-center gap-2.5 text-sky-300 border border-sky-400/30">
+              <i class="fa-solid fa-images text-sky-400 text-sm"></i>
+              <span data-i18n="monthPhotoPdf">माह PDF + सभी फोटो</span>
+            </button>
+            <button onclick="clearOnlyPhotosFromRecords()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-amber-950/70 flex items-center gap-2.5 text-amber-300 border border-amber-500/30">
+              <i class="fa-solid fa-eraser text-amber-400 text-sm"></i>
+              <span data-i18n="clearOnlyPhotos">सिर्फ़ फोटो हटाएं (डेटा सुरक्षित)</span>
             </button>
             <button onclick="exportAllDataToCSV()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 flex items-center gap-2.5 text-emerald-300 border border-emerald-500/30">
               <i class="fa-solid fa-file-excel text-emerald-400 text-sm"></i>
@@ -680,6 +688,48 @@
     </section>
   </main>
   <!-- ==================== MODALS (PART 2) ==================== -->
+
+  <!-- MONTH PDF + PHOTOS MODAL -->
+  <div id="monthPhotoPdfModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[65] hidden flex items-center justify-center p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden border-4 border-sky-500">
+      <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b border-slate-800">
+        <div>
+          <h3 class="font-black text-amber-300 text-base sm:text-lg flex items-center gap-2">
+            <i class="fa-solid fa-images text-sky-400"></i> माह PDF + सभी फोटो
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">डेटा व रसीद/प्रोफाइल फोटो एक ही PDF में डाउनलोड करें</p>
+        </div>
+        <button type="button" onclick="closeMonthPhotoPdfModal()" class="w-9 h-9 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-sm flex items-center justify-center border border-rose-300">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">रिपोर्ट की अवधि चुनें</label>
+          <select id="pdfReportScopeSelect" onchange="togglePdfMonthInput()" class="w-full text-sm border-2 border-sky-400 bg-sky-50/70 rounded-xl p-3 font-extrabold text-slate-900">
+            <option value="month">चुना हुआ महीना (Month Wise + Photos)</option>
+            <option value="all">संपूर्ण डेटा (All Records + Photos)</option>
+          </select>
+        </div>
+
+        <div id="pdfMonthPickerBox">
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">महीना चुनें (YYYY-MM)</label>
+          <input type="month" id="pdfTargetMonthInput" class="w-full text-sm border-2 border-slate-300 focus:border-sky-500 rounded-xl p-3 font-bold text-slate-900" />
+        </div>
+
+        <div class="p-3 bg-amber-50 border border-amber-300 rounded-2xl text-xs text-amber-950 leading-relaxed">
+          <i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i>
+          <strong>सुझाव:</strong> PDF सेव करते समय <strong>"Save as PDF"</strong> चुनें और <strong>Background graphics</strong> चालू रखें। PDF सेव करने के बाद आप मेनू से <strong>"सिर्फ़ फोटो हटाएं"</strong> दबाकर Firebase का भार हल्का कर सकते हैं।
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closeMonthPhotoPdfModal()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs sm:text-sm border border-slate-400">रद्द करें</button>
+          <button type="button" onclick="generateMonthPdfWithPhotos()" class="px-6 py-2.5 bg-sky-700 hover:bg-sky-800 text-white font-extrabold rounded-xl text-xs sm:text-sm border border-sky-300 shadow flex items-center gap-2">
+            <i class="fa-solid fa-file-pdf text-amber-300"></i> PDF + फोटो बनाएं
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 5-TAP MASTER PIN RESET MODAL -->
   <div id="masterPinResetModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[70] hidden flex items-center justify-center p-3 sm:p-4 no-print">
@@ -1668,7 +1718,7 @@
   </div>
 
   <div id="printableArea" class="hidden"></div>
-  <!-- ==================== CORE JAVASCRIPT (PART 3) ==================== -->
+  <!-- ==================== CORE JAVASCRIPT (PART 3A) ==================== -->
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyDUzWlps8peG5X9_-uOT_3HLB_dsVDh97I",
@@ -1727,6 +1777,8 @@
         masterPdf: "संपूर्ण PDF",
         totalSummary: "कुल हिसाब",
         currentStatus: "वर्तमान स्थिति",
+        monthPhotoPdf: "माह PDF + सभी फोटो",
+        clearOnlyPhotos: "सिर्फ़ फोटो हटाएं (डेटा सुरक्षित)",
         csvBackup: "Excel / CSV बैकअप",
         jsonBackup: "JSON बैकअप डाउनलोड",
         bankUpi: "बैंक व UPI सेटिंग्स",
@@ -1910,6 +1962,8 @@
         masterPdf: "Master PDF",
         totalSummary: "Financials",
         currentStatus: "CURRENT STATUS",
+        monthPhotoPdf: "Month PDF + All Photos",
+        clearOnlyPhotos: "Clear Only Photos (Keep Data)",
         csvBackup: "Excel / CSV Backup",
         jsonBackup: "JSON Cloud Export",
         bankUpi: "Bank & UPI Settings",
@@ -2116,9 +2170,9 @@
     const today = new Date().toISOString().split('T')[0];
     const currentMonthPrefix = today.slice(0, 7);
 
-    ['milkDate', 'expDate', 'labourJoinDate', 'custPayDate', 'vendorPayDate', 'calfBirthDate', 'saleAnimalDate'].forEach(id => {
+    ['milkDate', 'expDate', 'labourJoinDate', 'custPayDate', 'vendorPayDate', 'calfBirthDate', 'saleAnimalDate', 'monthPhotoPdfInput'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.value = today;
+      if (el) el.value = id === 'monthPhotoPdfInput' ? currentMonthPrefix : today;
     });
 
     const SNOOZE_MS = 3 * 60 * 60 * 1000;
@@ -2136,7 +2190,188 @@
 
     function cleanKey(str) { return (str || '').toString().trim().toLowerCase(); }
 
-    // ==================== AUTONUMBER: GLOBAL PHONE DIRECTORY ACROSS APP ====================
+    // ==================== MONTH PDF + PHOTOS & CLEAR ONLY PHOTOS ====================
+    function openMonthPhotoPdfModal() {
+      document.getElementById('sideMenuDropdown')?.classList.add('hidden');
+      if (!isAdmin) {
+        alert("🔒 केवल एडमिन ही माह PDF + फोटो निकाल सकते हैं!");
+        return;
+      }
+      const mInp = document.getElementById('monthPhotoPdfInput');
+      if (mInp && !mInp.value) mInp.value = currentMonthPrefix;
+      document.getElementById('monthPhotoPdfModal')?.classList.remove('hidden');
+    }
+
+    function closeMonthPhotoPdfModal() {
+      document.getElementById('monthPhotoPdfModal')?.classList.add('hidden');
+    }
+
+    function printMonthDataWithPhotos(mode) {
+      if (!isAdmin) {
+        alert("🔒 केवल एडमिन ही PDF डाउनलोड कर सकते हैं!");
+        return;
+      }
+
+      const selectedMonth = (document.getElementById('monthPhotoPdfInput')?.value || currentMonthPrefix).trim();
+      const filterByMonth = mode === 'month';
+      const matchesScope = (d) => !filterByMonth || ((d || '').startsWith(selectedMonth));
+
+      const mList = (milkData || []).filter(m => matchesScope(m.date));
+      const eList = (expenseData || []).filter(e => matchesScope(e.date));
+      const pList = (customerPayments || []).filter(p => matchesScope(p.date));
+      const cList = cattleData || [];
+      const calList = calfData || [];
+      const lList = labourProfiles || [];
+
+      const renderThumb = (src, caption) => src
+        ? `<div style="margin-top:6px;"><img src="${src}" style="max-width:170px; max-height:130px; object-fit:contain; border:1px solid #94a3b8; border-radius:6px; padding:2px; background:#fff;" /><div style="font-size:9px; color:#475569;">${caption}</div></div>`
+        : `<span style="color:#94a3b8; font-size:9px;">कोई फोटो नहीं</span>`;
+
+      const printDiv = document.getElementById('printableArea');
+      if (!printDiv) return;
+
+      const logoPrintHtml = currentLogoUrl
+        ? `<img src="${currentLogoUrl}" style="width:54px; height:54px; border-radius:10px; object-fit:cover; border:2px solid #064e3b; margin-right:12px;" />`
+        : '';
+
+      const scopeLabel = filterByMonth ? `माह: ${selectedMonth}` : `संपूर्ण रिकॉर्ड (All Dates)`;
+
+      printDiv.innerHTML = `
+        <div style="font-family:sans-serif; color:#0f172a; padding:14px; font-size:11px; line-height:1.4;">
+          <div style="display:flex; align-items:center; justify-content:center; border-bottom:3px solid #064e3b; padding-bottom:10px; margin-bottom:14px;">
+            ${logoPrintHtml}
+            <div style="text-align:${currentLogoUrl ? 'left' : 'center'};">
+              <h1 style="font-size:20px; font-weight:800; color:#064e3b; margin:0;">प्रजापति डेयरी फॉर्म</h1>
+              <p style="font-size:12px; color:#1e293b; margin:2px 0 0 0;"><b>डेटा + सभी फोटो रिपोर्ट (${scopeLabel})</b></p>
+              <p style="font-size:10px; color:#64748b; margin:2px 0 0 0;">तैयार करने की तिथि: ${today}</p>
+            </div>
+          </div>
+
+          <h3 style="font-size:12px; font-weight:bold; margin:10px 0 6px 0; background:#ecfdf5; padding:5px 8px; border-left:4px solid #047857;">
+            १. उत्पाद व दूध बिक्री + रसीद फोटो (${mList.length})
+          </h3>
+          ${mList.length === 0 ? '<p style="font-size:10px; color:#64748b;">कोई बिक्री रिकॉर्ड नहीं।</p>' : mList.map((m, idx) => `
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:8px; background:#fff; break-inside:avoid;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <div>
+                  <b>#${idx + 1} • ${m.date}</b> (${m.shift || '-'}) — <b>${m.customer || '-'}</b><br/>
+                  <span>उत्पाद: ${m.itemName || 'दूध'} | मात्रा: ${m.qty} | रेट: ₹${m.rate}</span><br/>
+                  <span><b>कुल बिल: ₹${m.total}</b> | जमा: ₹${m.paidAmount || 0} | उधारी: ₹${m.dueAmount || 0}</span>
+                </div>
+                <div style="text-align:right;">
+                  ${renderThumb(m.proofPic, 'बिक्री रसीद फोटो')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+
+          <h3 style="font-size:12px; font-weight:bold; margin:12px 0 6px 0; background:#f3e8ff; padding:5px 8px; border-left:4px solid #6b21a8;">
+            २. खर्च / खरीद + बिल पर्ची फोटो (${eList.length})
+          </h3>
+          ${eList.length === 0 ? '<p style="font-size:10px; color:#64748b;">कोई खर्च रिकॉर्ड नहीं।</p>' : eList.map((e, idx) => `
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:8px; background:#fff; break-inside:avoid;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <div>
+                  <b>#${idx + 1} • ${e.date}</b> — <b>${e.detail || e.category}</b><br/>
+                  <span>मद: ${e.category} | नाम: ${e.vendorName || '-'} | माध्यम: ${e.paymentMode || '-'}</span><br/>
+                  <span><b>कुल रकम: ₹${e.amount}</b> | दिया: ₹${getExpensePaidNowAmount(e).toFixed(0)} | बाकी: ₹${getExpenseDueAmount(e).toFixed(0)}</span>
+                </div>
+                <div style="text-align:right;">
+                  ${renderThumb(e.proofPic, 'खर्च बिल / पर्ची फोटो')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+
+          <h3 style="font-size:12px; font-weight:bold; margin:12px 0 6px 0; background:#e0e7ff; padding:5px 8px; border-left:4px solid #3730a3;">
+            ३. ग्राहक जमा / भुगतान प्रमाण फोटो (${pList.length})
+          </h3>
+          ${pList.length === 0 ? '<p style="font-size:10px; color:#64748b;">कोई जमा रिकॉर्ड नहीं।</p>' : pList.map((p, idx) => `
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:8px; background:#fff; break-inside:avoid;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <div>
+                  <b>#${idx + 1} • ${p.date}</b> — <b>${p.name || '-'}</b><br/>
+                  <span><b>जमा रकम: ₹${p.amount}</b> | माध्यम: ${p.mode || '-'}</span>
+                </div>
+                <div style="text-align:right;">
+                  ${renderThumb(p.proofPic, 'जमा रसीद फोटो')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+
+          <h3 style="font-size:12px; font-weight:bold; margin:12px 0 6px 0; background:#fef3c7; padding:5px 8px; border-left:4px solid #b45309;">
+            ४. पशु, बच्चे व मजदूर फोटो (${cList.length + calList.length + lList.length})
+          </h3>
+          ${cList.map(c => `
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:8px; background:#fff; break-inside:avoid;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <div><b>पशु टैग #${c.tag}</b> (${c.categoryType}) — ${c.breed}<br/>दूध: ${c.milk || 0} L | स्थिति: ${c.status || '-'} | गर्भ: ${c.pregStatus || 'खाली'}</div>
+                <div style="text-align:right;">${renderThumb(c.photo, 'पशु फोटो')}</div>
+              </div>
+            </div>
+          `).join('')}
+          ${calList.map(cal => `
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:8px; background:#fff; break-inside:avoid;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <div><b>👶 बच्चा टैग #${cal.tag}</b> (${cal.categoryType}) — ${cal.gender}<br/>माता: #${cal.motherTag} | जन्म: ${cal.birthDate || '-'}</div>
+                <div style="text-align:right;">${renderThumb(cal.photo, 'बच्चा फोटो')}</div>
+              </div>
+            </div>
+          `).join('')}
+          ${lList.map(l => `
+            <div style="border:1px solid #cbd5e1; border-radius:8px; padding:8px; margin-bottom:8px; background:#fff; break-inside:avoid;">
+              <div style="display:flex; justify-content:space-between; gap:10px;">
+                <div><b>मजदूर: ${l.name}</b> • फोन: ${l.phone || '-'}<br/>वेतन: ₹${l.salary}/माह | जॉइनिंग: ${l.joinDate || '-'}</div>
+                <div style="text-align:right;">${renderThumb(l.photo, 'मजदूर फोटो')}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      closeMonthPhotoPdfModal();
+      printDiv.classList.remove('hidden');
+      window.focus();
+      setTimeout(() => {
+        window.print();
+        printDiv.classList.add('hidden');
+      }, 350);
+    }
+
+    function clearOnlyPhotosFromRecords() {
+      document.getElementById('sideMenuDropdown')?.classList.add('hidden');
+      if (!isAdmin) {
+        alert("🔒 केवल एडमिन ही फोटो हटा सकते हैं!");
+        return;
+      }
+
+      const ok = confirm(
+        "क्या आप सभी रिकॉर्ड्स से सिर्फ़ फोटो (रसीद, पशु, बच्चा व मजदूर फोटो) हटाना चाहते हैं?\n\n" +
+        "• सारा हिसाब (बिक्री, खर्च, उधारी, स्टॉक, पशु व मजदूर विवरण) सुरक्षित रहेगा।\n" +
+        "• आगे बढ़ने से पहले सुनिश्चित करें कि आपने माह की PDF सेव कर ली है।"
+      );
+      if (!ok) return;
+
+      const updates = {};
+      (milkData || []).forEach(m => { if (m.proofPic) updates[`milk_records/${m.id}/proofPic`] = null; });
+      (expenseData || []).forEach(e => { if (e.proofPic) updates[`expense_records/${e.id}/proofPic`] = null; });
+      (customerPayments || []).forEach(p => { if (p.proofPic) updates[`customer_payments/${p.id}/proofPic`] = null; });
+      (cattleData || []).forEach(c => { if (c.photo) updates[`cattle_records/${c.id}/photo`] = null; });
+      (calfData || []).forEach(cal => { if (cal.photo) updates[`calf_records/${cal.id}/photo`] = null; });
+      (labourProfiles || []).forEach(l => { if (l.photo) updates[`labour_profiles/${l.id}/photo`] = null; });
+      (soldArchiveData || []).forEach(s => { if (s.photo) updates[`sold_animals_archive/${s.id}/photo`] = null; });
+
+      const photoCount = Object.keys(updates).length;
+      if (photoCount === 0) {
+        alert("हटाने के लिए कोई सेव फोटो नहीं मिली।");
+        return;
+      }
+
+      db.ref().update(updates).then(() => {
+        alert(`सफल! ${photoCount} रिकॉर्ड्स से सिर्फ़ फोटो हटा दी गई हैं और सारा डेटा सुरक्षित है।`);
+      });
+    }
     function lookupSavedPhoneByName(name) {
       const k = cleanKey(name);
       if (!k) return '';
@@ -4900,7 +5135,6 @@
       }).finally(() => { if (btn) btn.disabled = false; });
     }
 
-    // EXPMODAL: Clickable Expense Cards + Detail Popup
     function renderExpense() {
       if (!isAdmin) return;
       const c = document.getElementById('expenseHeadingList');
@@ -5136,7 +5370,6 @@
       checkBreedingAlerts();
     }
 
-    // LABOURPIC: Save & Render Labour Photo
     function addLabourProfile(e) {
       e.preventDefault();
       if (!isAdmin) return;
@@ -5850,7 +6083,7 @@
     });
     db.ref('vet_doctors').on('value', s => { vetDoctors = s.val() ? Object.keys(s.val()).map(k => ({id:k, ...s.val()[k]})) : []; scheduleRender(); });
     db.ref('sold_animals_archive').on('value', s => { soldArchiveData = s.val() ? Object.keys(s.val()).map(k => ({id:k, ...s.val()[k]})) : []; });
-    db.ref('animal_sales').on('value', s => { animalSaleData = s.val() ? Object.keys(s.val()).map(k => ({id:k, ...s.val()[k]})) : []; scheduleRender(); });
+    db.ref('animal_sales').on('value', s => { animalSaleData = s.val() ? Object.keys(s.val()).map(k => ({id:k, ...s.val()[k]})) : []; });
     db.ref('farm_setup_costs').on('value', s => {
       setupCostData = s.val() ? Object.keys(s.val()).map(k => ({id:k, ...s.val()[k]})) : [];
       if (isAdmin) renderSetupCost();
