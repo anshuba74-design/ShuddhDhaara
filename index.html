@@ -1171,5 +1171,97 @@
     adjustBreedOptions(); adjustCalfGenderOptions(); updateAdminUI();
     switchTab(localStorage.getItem('prajapati_active_tab') || 'milk');
   </script>
+  <script>
+  // Override / complete language translator without searching the whole file
+  (function () {
+    const extraDict = {
+      hi: {
+        searchPh: "ग्राहक नाम, मोबाइल या उत्पाद खोजें...",
+        allStatus: "सभी स्थिति",
+        dueOnly: "सिर्फ़ उधारी",
+        paidOnly: "सिर्फ़ जमा ✓",
+        allShifts: "सभी शिफ्ट",
+        morning: "सुबह",
+        evening: "शाम",
+        byCustomer: "ग्राहक अनुसार",
+        cardView: "कार्ड व्यू",
+        adminOn: "Admin Mode On",
+        adminOut: "Admin Logout",
+        switchLabel: "Language: English",
+        tag: "HI"
+      },
+      en: {
+        searchPh: "Search customer name, phone or product...",
+        allStatus: "All Status",
+        dueOnly: "Due Only",
+        paidOnly: "Paid ✓",
+        allShifts: "All Shifts",
+        morning: "Morning",
+        evening: "Evening",
+        byCustomer: "By Customer",
+        cardView: "Card View",
+        adminOn: "Admin Mode On",
+        adminOut: "Admin Logout",
+        switchLabel: "भाषा: हिन्दी",
+        tag: "EN"
+      }
+    };
+
+    window.applyTranslations = function () {
+      const lang = (typeof currentLang !== "undefined" && currentLang === "en") ? "en" : "hi";
+      const d = extraDict[lang];
+      document.documentElement.lang = lang;
+
+      if (typeof translations !== "undefined" && translations[lang]) {
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const k = el.getAttribute("data-i18n");
+          if (translations[lang][k]) el.innerText = translations[lang][k];
+        });
+      }
+
+      const searchInp = document.getElementById("milkSearchInput");
+      if (searchInp) searchInp.placeholder = d.searchPh;
+
+      const statusSel = document.getElementById("milkStatusFilter");
+      if (statusSel && statusSel.options.length >= 3) {
+        statusSel.options[0].text = d.allStatus;
+        statusSel.options[1].text = d.dueOnly;
+        statusSel.options[2].text = d.paidOnly;
+      }
+
+      const shiftSel = document.getElementById("milkShiftFilter");
+      if (shiftSel && shiftSel.options.length >= 3) {
+        shiftSel.options[0].text = d.allShifts;
+        shiftSel.options[1].text = d.morning;
+        shiftSel.options[2].text = d.evening;
+      }
+
+      const grpBtn = document.getElementById("milkGroupToggleBtn");
+      if (grpBtn) {
+        grpBtn.innerText = (typeof milkGroupByCustomer !== "undefined" && milkGroupByCustomer) ? d.cardView : d.byCustomer;
+      }
+
+      const adminBtnText = document.getElementById("menuAdminBtnText");
+      if (adminBtnText) {
+        adminBtnText.innerText = (typeof isAdmin !== "undefined" && isAdmin) ? d.adminOut : d.adminOn;
+      }
+
+      const switchLbl = document.getElementById("langSwitchLabel");
+      const tag = document.getElementById("currentLangTag");
+      if (switchLbl) switchLbl.innerText = d.switchLabel;
+      if (tag) tag.innerText = d.tag;
+    };
+
+    window.toggleLanguage = function () {
+      currentLang = (currentLang === "hi") ? "en" : "hi";
+      localStorage.setItem("prajapati_current_lang", currentLang);
+      window.applyTranslations();
+      if (typeof renderAll === "function") renderAll();
+    };
+
+    // Apply saved language on initial load
+    window.applyTranslations();
+  })();
+</script>
 </body>
 </html>
