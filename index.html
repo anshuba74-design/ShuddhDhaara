@@ -1262,6 +1262,399 @@
     // Apply saved language on initial load
     window.applyTranslations();
   })();
+</script> 
+<script>
+(function () {
+  const UI_TEXT = {
+    hi: {
+      appTitle: "प्रजापति डेयरी फॉर्म",
+      appSubtitle: "लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम",
+      dailyReport: "दैनिक रिपोर्ट",
+      setupCost: "लागत हिसाब",
+      masterPdf: "संपूर्ण PDF",
+      totalSummary: "कुल हिसाब",
+      currentStatus: "वर्तमान स्थिति",
+      switchLabel: "Language: English",
+      tag: "HI",
+      adminOn: "Admin Mode On",
+      adminOut: "Admin Logout",
+      csvBackup: "Excel / CSV बैकअप",
+      jsonBackup: "JSON बैकअप डाउनलोड",
+      bankUpi: "बैंक व UPI सेटिंग्स",
+      changePin: "पासवर्ड बदलें",
+      factoryReset: "फैक्ट्री रीसेट",
+      tabMilk: "उत्पाद व दूध बिक्री",
+      tabExpense: "खर्च / खरीद",
+      tabLabour: "मजदूर",
+      tabCattle: "पशु व बछड़ा",
+      tabStock: "चारा स्टॉक",
+      tabKhata: "उधारी बहीखाता",
+      statTodayProduced: "आज दूध निकला",
+      statTodaySold: "आज बिका दूध",
+      statTodayBalance: "बचा / उपयोग",
+      statTodaySaleAmt: "चुनी तिथि बिक्री:",
+      statTodayCashDue: "जमा:",
+      lblDueAmount: "उधारी ₹:",
+      addMilkCardTitle: "+ नया दूध व डेयरी उत्पाद बिक्री दर्ज करें",
+      addMilkCardSub: "यहाँ क्लिक करके तुरंत दूध, घी, पनीर या प्लांट बिक्री का बिल बनाएं",
+      addExpenseCardTitle: "+ नया फार्म खरीद व दैनिक खर्च दर्ज करें",
+      addExpenseCardSub: "यहाँ क्लिक करके चारा, दवा, बिजली, मजदूर या अन्य खर्च जोड़ें",
+      addLabourCardTitle: "+ नया मजदूर / कर्मचारी प्रोफाइल जोड़ें",
+      addLabourCardSub: "यहाँ क्लिक करके कर्मचारी का नाम, सैलरी, जॉइनिंग व वेतन अलर्ट सेट करें",
+      openForm: "फॉर्म खोलें",
+      salesRecords: "बिक्री रिकॉर्ड्स",
+      expenseList: "खर्च सूची",
+      registeredLabour: "पंजीकृत मजदूर",
+      fltToday: "आज",
+      fltMonth: "महीना",
+      searchPh: "ग्राहक नाम, मोबाइल या उत्पाद खोजें...",
+      allStatus: "सभी स्थिति",
+      dueOnly: "सिर्फ़ उधारी",
+      paidOnly: "सिर्फ़ जमा ✓",
+      allShifts: "सभी शिफ्ट",
+      morning: "सुबह",
+      evening: "शाम",
+      byCustomer: "ग्राहक अनुसार",
+      cardView: "कार्ड व्यू",
+      btnCattleAdd: "+ नया पशु जोड़ें",
+      btnCattleSub: "गाय/भैंस प्रोफाइल, AI व दूध क्षमता",
+      btnCalfAdd: "+ बच्चा जन्म दर्ज करें",
+      btnCalfSub: "कटड़ा/कटिया/बछड़ा व माँ लिंक",
+      btnSellAnimal: "+ पशु बेचें",
+      btnSellSub: "खरीदार बिल व उधारी सिंक",
+      soldAnimalsBtn: "बेचे गए पशु",
+      vetDirectoryBtn: "डॉक्टर संपर्क",
+      buffaloCategoryHeading: "🐃 भैंस व कटड़ा/कटिया",
+      cowCategoryHeading: "🐄 गाय व बछड़ा/बछिया",
+      addStockCardTitle: "+ चारा / दाना नया स्टॉक जोड़ें",
+      addStockCardSub: "भूसा, खली, चोकर व दैनिक खपत सेट करें",
+      rationCalcCardTitle: "स्मार्ट राशन व आहार कैलकुलेटर",
+      rationCalcCardSub: "वजन व दूध अनुसार संतुलित दाना व भूसा निकालें",
+      feedStockHeading: "चारा व दाना स्टॉक",
+      khataReceivableTitle: "कुल लेना है (मार्केट)",
+      khataPayableTitle: "कुल देना है (उधारी)",
+      khataNetTitle: "नेट संतुलन (Net)",
+      btnCustomerPay: "+ ग्राहक जमा दर्ज करें",
+      btnCustomerPaySub: "मार्केट से आया रुपया बहीखाते में घटाएं",
+      btnVendorPay: "+ दुकानदार उधारी चुकाई दर्ज",
+      btnVendorPaySub: "दुकानदार को दिया पैसा बहीखाते में घटाएं",
+      btnSettledKhata: "चुकता खाते (Settled)",
+      btnSettledSub: "जिनका बैलेंस शून्य हो चुका है",
+      custDueHeading: "ग्राहक बकाया (मार्केट से लेना है)",
+      vendorDueHeading: "दुकानदार उधारी (मुझे देना बाकी है)",
+      callBtn: "कॉल करें",
+      editBtn: "एडिट",
+      deleteBtn: "डिलीट",
+      closeBtn: "बंद करें",
+      cancelBtn: "रद्द करें",
+      passbookBtn: "पासबुक",
+      slipBtn: "AMCS पर्ची",
+      printBtn: "प्रिंट / PDF",
+      dueText: "उधारी",
+      paidText: "जमा ✓",
+      settledText: "चुकता ✓",
+      dateText: "तारीख",
+      rateText: "रेट",
+      qtyText: "मात्रा",
+      totalBillText: "कुल बिल",
+      paidNowText: "दिया",
+      totalAmtText: "कुल",
+      stockText: "स्टॉक",
+      dailyUseText: "दैनिक खपत",
+      daysLeftText: "दिन बचे",
+      quickRestockLabel: "त्वरित स्टॉक जोड़ें",
+      addBtn: "+ जोड़ें",
+      restockPlaceholder: "जोड़ने की मात्रा",
+      salaryPerMonth: "माह",
+      totalPaidLabel: "कुल दिया",
+      joinDateText: "जॉइनिंग",
+      entriesText: "एंट्रियां",
+      paySalaryBtn: "+ वेतन भुगतान",
+      lifetimeSalaryTitle: "लाइफटाइम वेतन / एडवांस रिकॉर्ड",
+      customerPassbookPrefix: "ग्राहक पासबुक: ",
+      vendorPassbookPrefix: "दुकानदार पासबुक: ",
+      phoneLabel: "फोन",
+      totalBillShort: "कुल बिल",
+      depositShort: "जमा",
+      balanceShort: "बकाया",
+      creditShort: "उधारी",
+      settledShort: "चुकाया",
+      remainingShort: "शेष",
+      amcsTitle: "AMCS दूध पर्ची (Milk Slip)",
+      amcsSub: "FAT / SNF व रेट गणना रसीद"
+    },
+    en: {
+      appTitle: "Prajapati Dairy Farm",
+      appSubtitle: "Live Cloud Sync • Automation System",
+      dailyReport: "Daily Report",
+      setupCost: "Cost Setup",
+      masterPdf: "Master PDF",
+      totalSummary: "Financials",
+      currentStatus: "Current Status",
+      switchLabel: "भाषा: हिन्दी",
+      tag: "EN",
+      adminOn: "Admin Mode On",
+      adminOut: "Admin Logout",
+      csvBackup: "Excel / CSV Backup",
+      jsonBackup: "JSON Backup Download",
+      bankUpi: "Bank & UPI Settings",
+      changePin: "Change PIN",
+      factoryReset: "Factory Reset",
+      tabMilk: "Milk & Products",
+      tabExpense: "Expenses / Buy",
+      tabLabour: "Labour",
+      tabCattle: "Cattle & Calves",
+      tabStock: "Feed Stock",
+      tabKhata: "Ledger (Khata)",
+      statTodayProduced: "Milk Produced",
+      statTodaySold: "Milk Sold",
+      statTodayBalance: "Left / Farm Use",
+      statTodaySaleAmt: "Selected Date Sales:",
+      statTodayCashDue: "Paid:",
+      lblDueAmount: "Due ₹:",
+      addMilkCardTitle: "+ Record Milk & Product Sale",
+      addMilkCardSub: "Click here to create instant milk, ghee, paneer or plant bills",
+      addExpenseCardTitle: "+ Record Farm Purchase & Expenses",
+      addExpenseCardSub: "Click here to add feed, medicine, power, labour or other costs",
+      addLabourCardTitle: "+ Add New Labour / Staff Profile",
+      addLabourCardSub: "Click here to set name, salary, joining date & salary alert",
+      openForm: "Open Form",
+      salesRecords: "Sales Records",
+      expenseList: "Expense List",
+      registeredLabour: "Registered Labour",
+      fltToday: "Today",
+      fltMonth: "Month",
+      searchPh: "Search customer name, phone or product...",
+      allStatus: "All Status",
+      dueOnly: "Due Only",
+      paidOnly: "Paid ✓",
+      allShifts: "All Shifts",
+      morning: "Morning",
+      evening: "Evening",
+      byCustomer: "By Customer",
+      cardView: "Card View",
+      btnCattleAdd: "+ Add Cattle",
+      btnCattleSub: "Cow/Buffalo profile, AI & milk yield",
+      btnCalfAdd: "+ Record Calf Birth",
+      btnCalfSub: "Male/Female calf & mother link",
+      btnSellAnimal: "+ Sell Animal",
+      btnSellSub: "Buyer bill & ledger sync",
+      soldAnimalsBtn: "Sold Animals",
+      vetDirectoryBtn: "Doctor Contacts",
+      buffaloCategoryHeading: "🐃 Buffaloes & Calves",
+      cowCategoryHeading: "🐄 Cows & Calves",
+      addStockCardTitle: "+ Add Feed / Concentrate Stock",
+      addStockCardSub: "Set dry fodder, cake, bran & daily use",
+      rationCalcCardTitle: "Smart Ration & Diet Calculator",
+      rationCalcCardSub: "Calculate balanced feed by weight & milk",
+      feedStockHeading: "Feed & Fodder Stock",
+      khataReceivableTitle: "Total Receivable (Market)",
+      khataPayableTitle: "Total Payable (Due)",
+      khataNetTitle: "Net Balance",
+      btnCustomerPay: "+ Record Customer Deposit",
+      btnCustomerPaySub: "Deduct received cash from customer ledger",
+      btnVendorPay: "+ Record Vendor Settlement",
+      btnVendorPaySub: "Deduct paid amount from vendor due",
+      btnSettledKhata: "Settled Accounts",
+      btnSettledSub: "Accounts with zero balance",
+      custDueHeading: "Customer Due (Receivable)",
+      vendorDueHeading: "Vendor Due (Payable)",
+      callBtn: "Call",
+      editBtn: "Edit",
+      deleteBtn: "Delete",
+      closeBtn: "Close",
+      cancelBtn: "Cancel",
+      passbookBtn: "Passbook",
+      slipBtn: "AMCS Slip",
+      printBtn: "Print / PDF",
+      dueText: "Due",
+      paidText: "Paid ✓",
+      settledText: "Settled ✓",
+      dateText: "Date",
+      rateText: "Rate",
+      qtyText: "Qty",
+      totalBillText: "Total Bill",
+      paidNowText: "Paid",
+      totalAmtText: "Total",
+      stockText: "Stock",
+      dailyUseText: "Daily Use",
+      daysLeftText: "Days Left",
+      quickRestockLabel: "Quick Restock",
+      addBtn: "+ Add",
+      restockPlaceholder: "Quantity to add",
+      salaryPerMonth: "mo",
+      totalPaidLabel: "Total Paid",
+      joinDateText: "Joined",
+      entriesText: "Entries",
+      paySalaryBtn: "+ Pay Salary",
+      lifetimeSalaryTitle: "Lifetime Salary / Advance History",
+      customerPassbookPrefix: "Customer Passbook: ",
+      vendorPassbookPrefix: "Vendor Passbook: ",
+      phoneLabel: "Phone",
+      totalBillShort: "Total Bill",
+      depositShort: "Paid",
+      balanceShort: "Due",
+      creditShort: "Credit",
+      settledShort: "Settled",
+      remainingShort: "Balance",
+      amcsTitle: "AMCS Milk Slip",
+      amcsSub: "FAT / SNF & Rate Calculation Receipt"
+    }
+  };
+
+  function getLang() {
+    return (typeof currentLang !== "undefined" && currentLang === "en") ? "en" : "hi";
+  }
+
+  function t(key) {
+    const lang = getLang();
+    return (UI_TEXT[lang] && UI_TEXT[lang][key]) || (UI_TEXT.hi && UI_TEXT.hi[key]) || key;
+  }
+
+  function translateStaticDOM() {
+    const lang = getLang();
+    const d = UI_TEXT[lang];
+    document.documentElement.lang = lang;
+
+    // 1. data-i18n keys
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (d[k] !== undefined) el.innerText = d[k];
+    });
+
+    // 2. Specific controls & selects
+    const searchInp = document.getElementById("milkSearchInput");
+    if (searchInp) searchInp.placeholder = d.searchPh;
+
+    const statusSel = document.getElementById("milkStatusFilter");
+    if (statusSel && statusSel.options.length >= 3) {
+      statusSel.options[0].text = d.allStatus;
+      statusSel.options[1].text = d.dueOnly;
+      statusSel.options[2].text = d.paidOnly;
+    }
+
+    const shiftSel = document.getElementById("milkShiftFilter");
+    if (shiftSel && shiftSel.options.length >= 3) {
+      shiftSel.options[0].text = d.allShifts;
+      shiftSel.options[1].text = d.morning;
+      shiftSel.options[2].text = d.evening;
+    }
+
+    const grpBtn = document.getElementById("milkGroupToggleBtn");
+    if (grpBtn) {
+      grpBtn.innerText = (typeof milkGroupByCustomer !== "undefined" && milkGroupByCustomer) ? d.cardView : d.byCustomer;
+    }
+
+    const adminBtnText = document.getElementById("menuAdminBtnText");
+    if (adminBtnText) {
+      adminBtnText.innerText = (typeof isAdmin !== "undefined" && isAdmin) ? d.adminOut : d.adminOn;
+    }
+
+    const switchLbl = document.getElementById("langSwitchLabel");
+    const tag = document.getElementById("currentLangTag");
+    if (switchLbl) switchLbl.innerText = d.switchLabel;
+    if (tag) tag.innerText = d.tag;
+
+    // 3. Common visible buttons/labels inside open modals
+    const labelMap = lang === "en" ? {
+      "बंद करें": "Close",
+      "रद्द करें": "Cancel",
+      "रद्द": "Cancel",
+      "एडिट": "Edit",
+      "डिलीट": "Delete",
+      "कॉल करें": "Call",
+      "पासबुक": "Passbook",
+      "प्रिंट / PDF": "Print / PDF",
+      "WhatsApp रसीद": "WhatsApp Receipt",
+      "पासबुक PDF": "Passbook PDF",
+      "सुरक्षित करें": "Save",
+      "सेव": "Save",
+      "सेव करें": "Save",
+      "+ नया डॉक्टर जोड़ें": "+ Add New Doctor",
+      "+ लागत जोड़ें": "+ Add Cost"
+    } : {
+      "Close": "बंद करें",
+      "Cancel": "रद्द करें",
+      "Edit": "एडिट",
+      "Delete": "डिलीट",
+      "Call": "कॉल करें",
+      "Passbook": "पासबुक",
+      "Print / PDF": "प्रिंट / PDF",
+      "WhatsApp Receipt": "WhatsApp रसीद",
+      "Passbook PDF": "पासबुक PDF",
+      "Save": "सुरक्षित करें",
+      "+ Add New Doctor": "+ नया डॉक्टर जोड़ें",
+      "+ Add Cost": "+ लागत जोड़ें"
+    };
+
+    document.querySelectorAll("button, a").forEach(el => {
+      if (el.querySelector("i, span[data-i18n]")) return;
+      const txt = el.textContent.trim();
+      if (labelMap[txt]) el.textContent = labelMap[txt];
+    });
+  }
+
+  // Wrap openUniversalModal so any opened popup gets localized
+  const origOpenUniversalModal = window.openUniversalModal;
+  let lastPopupState = null;
+
+  window.openUniversalModal = function (title, sub, html) {
+    lastPopupState = { kind: "universal", title, sub, html };
+    if (typeof origOpenUniversalModal === "function") origOpenUniversalModal(title, sub, html);
+    translateStaticDOM();
+  };
+
+  const origMilkPopup = window.openMilkDetailPopup;
+  window.openMilkDetailPopup = function (id) {
+    lastPopupState = { kind: "milk", id };
+    if (typeof origMilkPopup === "function") origMilkPopup(id);
+    translateStaticDOM();
+  };
+
+  const origExpPopup = window.openExpenseDetailPopup;
+  window.openExpenseDetailPopup = function (id) {
+    lastPopupState = { kind: "expense", id };
+    if (typeof origExpPopup === "function") origExpPopup(id);
+    translateStaticDOM();
+  };
+
+  const origLabourPopup = window.openLabourDetailPopup;
+  window.openLabourDetailPopup = function (id) {
+    lastPopupState = { kind: "labour", id };
+    if (typeof origLabourPopup === "function") origLabourPopup(id);
+    translateStaticDOM();
+  };
+
+  const origStockPopup = window.openStockDetailPopup;
+  window.openStockDetailPopup = function (id) {
+    lastPopupState = { kind: "stock", id };
+    if (typeof origStockPopup === "function") origStockPopup(id);
+    translateStaticDOM();
+  };
+
+  function refreshOpenPopupIfAny() {
+    const modal = document.getElementById("universalDetailModal");
+    if (!modal || modal.classList.contains("hidden") || !lastPopupState) return;
+    if (lastPopupState.kind === "milk" && typeof origMilkPopup === "function") origMilkPopup(lastPopupState.id);
+    else if (lastPopupState.kind === "expense" && typeof origExpPopup === "function") origExpPopup(lastPopupState.id);
+    else if (lastPopupState.kind === "labour" && typeof origLabourPopup === "function") origLabourPopup(lastPopupState.id);
+    else if (lastPopupState.kind === "stock" && typeof origStockPopup === "function") origStockPopup(lastPopupState.id);
+    translateStaticDOM();
+  }
+
+  window.applyTranslations = translateStaticDOM;
+
+  window.toggleLanguage = function () {
+    currentLang = getLang() === "hi" ? "en" : "hi";
+    localStorage.setItem("prajapati_current_lang", currentLang);
+    translateStaticDOM();
+    if (typeof renderAll === "function") renderAll();
+    refreshOpenPopupIfAny();
+  };
+
+  // Run once on load
+  translateStaticDOM();
+})();
 </script>
 </body>
 </html>
