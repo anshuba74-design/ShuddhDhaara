@@ -1656,5 +1656,244 @@
   translateStaticDOM();
 })();
 </script>
+  <script>
+(function () {
+  const MODAL_I18N = {
+    hi: {
+      milkTitle: "उत्पाद व दूध बिक्री दर्ज करें",
+      milkSave: "बिक्री सुरक्षित करें",
+      milkUpdate: "अपडेट सुरक्षित करें",
+      expTitle: "फार्म खरीद व खर्च दर्ज करें",
+      expSave: "खर्च सेव करें",
+      expUpdate: "अपडेट सुरक्षित करें",
+      syncSetup: "लागत हिसाब में भी जोड़ें",
+      cam: "कैमरा",
+      gal: "गैलरी",
+      remove: "हटाएं",
+      cancel: "रद्द करें",
+      close: "बंद करें",
+      placeholders: {
+        milkCustomItemName: "नए सामान का नाम",
+        milkCustomer: "ग्राहक नाम",
+        milkCustomerPhone: "मोबाइल नंबर",
+        milkQty: "मात्रा (L)",
+        milkRate: "रेट",
+        milkTotal: "कुल",
+        milkPaidAmount: "तुरंत जमा",
+        milkDueAmount: "उधारी",
+        customExpName: "नई मद का नाम",
+        expVendorName: "दुकानदार / मजदूर नाम",
+        expVendorPhone: "मोबाइल नंबर",
+        expStockQty: "स्टॉक मात्रा",
+        expDetail: "सामान विवरण",
+        expAmount: "कुल रकम",
+        expPaidAmount: "दिया",
+        expDueAmount: "उधारी",
+        labourName: "मजदूर नाम",
+        labourPhone: "मोबाइल",
+        labourSalary: "वेतन ₹",
+        catTag: "टैग",
+        catDailyMilk: "दूध L",
+        catBuyCost: "खरीद ₹",
+        stockName: "नाम",
+        stockQty: "मात्रा",
+        stockDailyUse: "दैनिक खपत",
+        custPayName: "ग्राहक",
+        custPayAmount: "रकम ₹",
+        vendorPayName: "दुकानदार",
+        vendorPayAmount: "रकम ₹",
+        vendorPayDetail: "विवरण",
+        saleBuyerName: "खरीदार नाम",
+        saleBuyerPhone: "फोन",
+        saleAnimalAmount: "कुल ₹",
+        saleAnimalPaid: "प्राप्त ₹",
+        saleAnimalDue: "बकाया"
+      },
+      options: {
+        "दूध (Milk)": "दूध (Milk)",
+        "देशी घी (Ghee)": "देशी घी (Ghee)",
+        "पनीर (Paneer)": "पनीर (Paneer)",
+        "खोया / मावा (Khoya)": "खोया / मावा",
+        "➕ अन्य उत्पाद": "➕ अन्य उत्पाद",
+        "सुबह (Morning)": "सुबह (Morning)",
+        "शाम (Evening)": "शाम (Evening)",
+        "दिन भर": "दिन भर",
+        "ग्राहक (Fixed)": "ग्राहक (Fixed)",
+        "प्लांट (FAT/SNF)": "प्लांट (FAT/SNF)",
+        "चारा / खली / दाना": "चारा / खली / दाना",
+        "दवाई व डॉक्टर": "दवाई व डॉक्टर",
+        "डीजल / बिजली बिल": "डीजल / बिजली बिल",
+        "मजदूर एडवांस": "मजदूर एडवांस",
+        "मासिक वेतन भुगतान": "मासिक वेतन भुगतान",
+        "उपकरण / रिपेयर": "उपकरण / रिपेयर",
+        "➕ अन्य मद": "➕ अन्य मद",
+        "-- सामान्य खर्च --": "-- सामान्य खर्च --",
+        "बोरी": "बोरी",
+        "क्विंटल": "क्विंटल",
+        "किलोग्राम": "किलोग्राम",
+        "नकद": "नकद",
+        "UPI": "UPI",
+        "बैंक": "बैंक",
+        "पूर्ण उधारी": "पूर्ण उधारी"
+      }
+    },
+    en: {
+      milkTitle: "Record Milk & Product Sale",
+      milkSave: "Save Sale",
+      milkUpdate: "Save Update",
+      expTitle: "Record Farm Purchase & Expense",
+      expSave: "Save Expense",
+      expUpdate: "Save Update",
+      syncSetup: "Also add to Setup Cost",
+      cam: "Camera",
+      gal: "Gallery",
+      remove: "Remove",
+      cancel: "Cancel",
+      close: "Close",
+      placeholders: {
+        milkCustomItemName: "New product name",
+        milkCustomer: "Customer name",
+        milkCustomerPhone: "Mobile number",
+        milkQty: "Qty (L)",
+        milkRate: "Rate",
+        milkTotal: "Total",
+        milkPaidAmount: "Paid now",
+        milkDueAmount: "Due",
+        customExpName: "New category name",
+        expVendorName: "Vendor / Labour name",
+        expVendorPhone: "Mobile number",
+        expStockQty: "Stock qty",
+        expDetail: "Item details",
+        expAmount: "Total amount",
+        expPaidAmount: "Paid",
+        expDueAmount: "Due",
+        labourName: "Labour name",
+        labourPhone: "Mobile",
+        labourSalary: "Salary ₹",
+        catTag: "Tag",
+        catDailyMilk: "Milk L",
+        catBuyCost: "Buy ₹",
+        stockName: "Name",
+        stockQty: "Qty",
+        stockDailyUse: "Daily use",
+        custPayName: "Customer",
+        custPayAmount: "Amount ₹",
+        vendorPayName: "Vendor",
+        vendorPayAmount: "Amount ₹",
+        vendorPayDetail: "Details",
+        saleBuyerName: "Buyer name",
+        saleBuyerPhone: "Phone",
+        saleAnimalAmount: "Total ₹",
+        saleAnimalPaid: "Received ₹",
+        saleAnimalDue: "Due"
+      },
+      options: {
+        "दूध (Milk)": "Milk",
+        "देशी घी (Ghee)": "Desi Ghee",
+        "पनीर (Paneer)": "Paneer",
+        "खोया / मावा (Khoya)": "Khoya / Mawa",
+        "➕ अन्य उत्पाद": "➕ Other Product",
+        "सुबह (Morning)": "Morning",
+        "शाम (Evening)": "Evening",
+        "दिन भर": "All Day",
+        "ग्राहक (Fixed)": "Retail (Fixed)",
+        "प्लांट (FAT/SNF)": "Plant (FAT/SNF)",
+        "चारा / खली / दाना": "Feed / Cake / Bran",
+        "दवाई व डॉक्टर": "Medicine & Doctor",
+        "डीजल / बिजली बिल": "Diesel / Power Bill",
+        "मजदूर एडवांस": "Labour Advance",
+        "मासिक वेतन भुगतान": "Monthly Salary",
+        "उपकरण / रिपेयर": "Tools / Repair",
+        "➕ अन्य मद": "➕ Other Item",
+        "-- सामान्य खर्च --": "-- General Expense --",
+        "बोरी": "Bags",
+        "क्विंटल": "Quintal",
+        "किलोग्राम": "Kg",
+        "नकद": "Cash",
+        "UPI": "UPI",
+        "बैंक": "Bank",
+        "पूर्ण उधारी": "Full Due"
+      }
+    }
+  };
+
+  function setIconButtonLabel(btn, text) {
+    if (!btn) return;
+    const icon = btn.querySelector("i");
+    if (!icon) { btn.textContent = text; return; }
+    btn.innerHTML = icon.outerHTML + " " + text;
+  }
+
+  function translateModalsDeep() {
+    const lang = (typeof currentLang !== "undefined" && currentLang === "en") ? "en" : "hi";
+    const d = MODAL_I18N[lang];
+    const other = MODAL_I18N[lang === "en" ? "hi" : "en"];
+
+    // Modal headers
+    const milkEdit = document.getElementById("editMilkRecordId")?.value;
+    const milkTtl = document.getElementById("milkModalHeaderTitle");
+    if (milkTtl) milkTtl.textContent = d.milkTitle;
+    setIconButtonLabel(document.getElementById("saleSubmitBtn"), milkEdit ? d.milkUpdate : d.milkSave);
+
+    const expEdit = document.getElementById("editExpRecordId")?.value;
+    const expTtl = document.getElementById("expModalHeaderTitle");
+    if (expTtl) expTtl.textContent = d.expTitle;
+    setIconButtonLabel(document.getElementById("expSubmitBtn"), expEdit ? d.expUpdate : d.expSave);
+
+    // Setup cost checkbox label
+    const syncChk = document.getElementById("expSyncToSetupCost");
+    const syncSpan = syncChk?.parentElement?.querySelector("span");
+    if (syncSpan) syncSpan.textContent = d.syncSetup;
+
+    // Placeholders
+    Object.entries(d.placeholders).forEach(([id, ph]) => {
+      const el = document.getElementById(id);
+      if (el) el.placeholder = ph;
+    });
+
+    // Select options (reverse lookup bhi taaki wapas Hindi aaye)
+    const revOpt = {};
+    Object.entries(MODAL_I18N.hi.options).forEach(([hiV, _]) => {
+      const enV = MODAL_I18N.en.options[hiV];
+      if (enV) { revOpt[hiV] = hiV; revOpt[enV] = hiV; }
+    });
+    document.querySelectorAll("select option").forEach(opt => {
+      const baseKey = revOpt[opt.text.trim()] || opt.text.trim();
+      if (d.options[baseKey]) opt.text = d.options[baseKey];
+    });
+
+    // Camera / Gallery / Cancel / Close buttons inside modals
+    document.querySelectorAll(".fixed label.cursor-pointer").forEach(lbl => {
+      const txt = lbl.textContent.trim();
+      if (txt.includes("कैमरा") || txt.includes("Camera")) setIconButtonLabel(lbl, d.cam);
+      else if (txt.includes("गैलरी") || txt.includes("Gallery")) setIconButtonLabel(lbl, d.gal);
+    });
+    document.querySelectorAll(".fixed button").forEach(btn => {
+      const txt = btn.textContent.trim();
+      if (txt === "रद्द" || txt === "रद्द करें" || txt === "Cancel") btn.textContent = d.cancel;
+      else if (txt === "बंद करें" || txt === "Close") btn.textContent = d.close;
+      else if (txt === "हटाएं" || txt === "Remove") btn.textContent = d.remove;
+    });
+  }
+
+  const prevApply = window.applyTranslations;
+  window.applyTranslations = function () {
+    if (typeof prevApply === "function") prevApply();
+    translateModalsDeep();
+  };
+
+  // Jab bhi koi modal khule, uske andar ki bhasha sync ho
+  const origToggle = window.toggleLanguage;
+  window.toggleLanguage = function () {
+    if (typeof origToggle === "function") origToggle();
+    translateModalsDeep();
+  };
+
+  const obs = new MutationObserver(() => translateModalsDeep());
+  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class"] });
+
+  translateModalsDeep();
+})();
+</script>
 </body>
 </html>
