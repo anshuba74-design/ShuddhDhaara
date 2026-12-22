@@ -1895,5 +1895,238 @@
   translateModalsDeep();
 })();
 </script>
+  <script>
+(function () {
+  const FULL_I18N = {
+    hi: {
+      emptyMilk: "कोई बिक्री रिकॉर्ड नहीं मिला।",
+      selectPlaceholder: "-- चुनें --",
+      modalHeaders: {
+        cattleEntryModal: "पशु प्रोफाइल",
+        calfEntryModal: "बच्चा जन्म",
+        sellAnimalModal: "पशु बेचें",
+        stockEntryModal: "स्टॉक जोड़ें",
+        labourProfileModal: "मजदूर प्रोफाइल",
+        customerPaymentModal: "ग्राहक जमा",
+        vendorPaymentModal: "दुकानदार चुकाई",
+        promoteCalfModal: "बछड़ा अपग्रेड",
+        settledKhataModal: "चुकता खाते",
+        rationCalculatorModal: "राशन कैलकुलेटर",
+        soldAnimalsFolderModal: "बेचे गए पशु",
+        vetDoctorModal: "डॉक्टर संपर्क",
+        paymentSettingsModal: "बैंक व UPI सेटिंग्स",
+        summaryModal: "कुल हिसाब",
+        setupCostModal: "लागत हिसाब",
+        changePassModal: "पासवर्ड बदलें"
+      },
+      buttons: {
+        cattleSaveBtn: "सुरक्षित करें",
+        cancel: "रद्द करें",
+        close: "बंद करें",
+        save: "सेव",
+        sell: "बेचें",
+        upgrade: "अपग्रेड",
+        camera: "कैमरा",
+        gallery: "गैलरी",
+        remove: "हटाएं"
+      },
+      options: {
+        "भैंस": "भैंस",
+        "गाय": "गाय",
+        "भैंस का बच्चा": "भैंस का बच्चा",
+        "गाय का बच्चा": "गाय का बच्चा",
+        "मुर्राह भैंस": "मुर्राह भैंस",
+        "देसी भैंस": "देसी भैंस",
+        "साहीवाल गाय": "साहीवाल गाय",
+        "HF/जर्सी क्रॉस": "HF/जर्सी क्रॉस",
+        "दूध दे रही है": "दूध दे रही है",
+        "ड्राई": "ड्राई",
+        "खाली": "खाली",
+        "गाभिन": "गाभिन",
+        "सीमन हुआ है": "सीमन हुआ है",
+        "कटड़ा": "कटड़ा",
+        "कटिया": "कटिया",
+        "बछड़ा": "बछड़ा",
+        "बछिया": "बछिया",
+        "-- चुनें --": "-- चुनें --"
+      },
+      placeholders: {
+        catTag: "टैग",
+        catDailyMilk: "दूध L",
+        catBuyCost: "खरीद ₹",
+        calfTag: "टैग",
+        saleBuyerName: "खरीदार नाम",
+        saleBuyerPhone: "फोन",
+        saleAnimalAmount: "कुल ₹",
+        saleAnimalPaid: "प्राप्त ₹",
+        saleAnimalDue: "बकाया"
+      }
+    },
+    en: {
+      emptyMilk: "No sales records found.",
+      selectPlaceholder: "-- Select --",
+      modalHeaders: {
+        cattleEntryModal: "Cattle Profile",
+        calfEntryModal: "Calf Birth",
+        sellAnimalModal: "Sell Animal",
+        stockEntryModal: "Add Stock",
+        labourProfileModal: "Labour Profile",
+        customerPaymentModal: "Customer Deposit",
+        vendorPaymentModal: "Vendor Settlement",
+        promoteCalfModal: "Promote Calf",
+        settledKhataModal: "Settled Accounts",
+        rationCalculatorModal: "Ration Calculator",
+        soldAnimalsFolderModal: "Sold Animals",
+        vetDoctorModal: "Doctor Contacts",
+        paymentSettingsModal: "Bank & UPI Settings",
+        summaryModal: "Total Summary",
+        setupCostModal: "Setup Cost",
+        changePassModal: "Change Password"
+      },
+      buttons: {
+        cattleSaveBtn: "Save",
+        cancel: "Cancel",
+        close: "Close",
+        save: "Save",
+        sell: "Sell",
+        upgrade: "Upgrade",
+        camera: "Camera",
+        gallery: "Gallery",
+        remove: "Remove"
+      },
+      options: {
+        "भैंस": "Buffalo",
+        "गाय": "Cow",
+        "भैंस का बच्चा": "Buffalo Calf",
+        "गाय का बच्चा": "Cow Calf",
+        "मुर्राह भैंस": "Murrah Buffalo",
+        "देसी भैंस": "Desi Buffalo",
+        "साहीवाल गाय": "Sahiwal Cow",
+        "HF/जर्सी क्रॉस": "HF/Jersey Cross",
+        "दूध दे रही है": "Milking",
+        "ड्राई": "Dry",
+        "खाली": "Empty",
+        "गाभिन": "Pregnant",
+        "सीमन हुआ है": "AI Done",
+        "कटड़ा": "Male Calf",
+        "कटिया": "Female Calf",
+        "बछड़ा": "Bull Calf",
+        "बछिया": "Heifer Calf",
+        "-- चुनें --": "-- Select --"
+      },
+      placeholders: {
+        catTag: "Tag",
+        catDailyMilk: "Milk L",
+        catBuyCost: "Buy ₹",
+        calfTag: "Tag",
+        saleBuyerName: "Buyer name",
+        saleBuyerPhone: "Phone",
+        saleAnimalAmount: "Total ₹",
+        saleAnimalPaid: "Received ₹",
+        saleAnimalDue: "Due"
+      }
+    }
+  };
+
+  function langNow() {
+    return (typeof currentLang !== "undefined" && currentLang === "en") ? "en" : "hi";
+  }
+
+  function setBtnKeepIcon(el, text) {
+    if (!el) return;
+    const icon = el.querySelector("i");
+    el.innerHTML = icon ? `${icon.outerHTML} ${text}` : text;
+  }
+
+  function applyFullAppTranslation() {
+    const l = langNow();
+    const d = FULL_I18N[l];
+
+    // 1. Modal headers
+    Object.entries(d.modalHeaders).forEach(([modalId, title]) => {
+      const h = document.querySelector(`#${modalId} h3`);
+      if (h) h.textContent = title;
+    });
+
+    // 2. Placeholders
+    Object.entries(d.placeholders).forEach(([id, ph]) => {
+      const el = document.getElementById(id);
+      if (el) el.placeholder = ph;
+    });
+
+    // 3. Select options (bi-directional lookup)
+    const rev = {};
+    Object.keys(FULL_I18N.hi.options).forEach(k => {
+      const hiVal = FULL_I18N.hi.options[k];
+      const enVal = FULL_I18N.en.options[k];
+      rev[hiVal] = k;
+      rev[enVal] = k;
+    });
+    document.querySelectorAll("select option").forEach(opt => {
+      const key = rev[opt.text.trim()] || opt.text.trim();
+      if (d.options[key]) opt.text = d.options[key];
+    });
+
+    // 4. Buttons & labels inside modals
+    const cattleBtn = document.getElementById("cattleSaveBtn");
+    if (cattleBtn) {
+      const isEdit = !!document.getElementById("editCatRecordId")?.value;
+      cattleBtn.textContent = isEdit ? (l === "en" ? "Save Update" : "अपडेट सुरक्षित करें") : d.buttons.cattleSaveBtn;
+    }
+
+    document.querySelectorAll(".fixed label.cursor-pointer").forEach(lbl => {
+      const txt = lbl.textContent.trim();
+      if (txt.includes("कैमरा") || txt.includes("Camera")) setBtnKeepIcon(lbl, d.buttons.camera);
+      else if (txt.includes("गैलरी") || txt.includes("Gallery")) setBtnKeepIcon(lbl, d.buttons.gallery);
+    });
+
+    document.querySelectorAll(".fixed button").forEach(btn => {
+      if (btn.id === "cattleSaveBtn") return;
+      const txt = btn.textContent.trim();
+      if (txt === "रद्द" || txt === "रद्द करें" || txt === "Cancel") btn.textContent = d.buttons.cancel;
+      else if (txt === "बंद करें" || txt === "Close") btn.textContent = d.buttons.close;
+      else if (txt === "सेव" || txt === "सेव करें" || txt === "Save") btn.textContent = d.buttons.save;
+      else if (txt === "बेचें" || txt === "Sell") btn.textContent = d.buttons.sell;
+      else if (txt === "अपग्रेड" || txt === "Upgrade") btn.textContent = d.buttons.upgrade;
+      else if (txt === "हटाएं" || txt === "Remove") btn.textContent = d.buttons.remove;
+    });
+
+    // 5. Empty milk list text
+    const milkList = document.getElementById("milkHeadingList");
+    if (milkList && milkList.children.length === 1 && milkList.firstElementChild.textContent.includes("रिकॉर्ड")) {
+      milkList.firstElementChild.textContent = d.emptyMilk;
+    }
+  }
+
+  // Wrap functions that rebuild options/lists
+  ["adjustBreedOptions", "adjustCalfGenderOptions", "populateSellDropdown", "renderMilk"].forEach(fnName => {
+    const orig = window[fnName];
+    if (typeof orig === "function") {
+      window[fnName] = function () {
+        const res = orig.apply(this, arguments);
+        applyFullAppTranslation();
+        return res;
+      };
+    }
+  });
+
+  const prevApply = window.applyTranslations;
+  window.applyTranslations = function () {
+    if (typeof prevApply === "function") prevApply();
+    applyFullAppTranslation();
+  };
+
+  const prevToggle = window.toggleLanguage;
+  window.toggleLanguage = function () {
+    if (typeof prevToggle === "function") prevToggle();
+    applyFullAppTranslation();
+  };
+
+  const observer = new MutationObserver(() => applyFullAppTranslation());
+  observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class"] });
+
+  applyFullAppTranslation();
+})();
+</script>
 </body>
 </html>
