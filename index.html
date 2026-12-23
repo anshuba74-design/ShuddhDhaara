@@ -2128,5 +2128,268 @@
   applyFullAppTranslation();
 })();
 </script>
+  <script>
+(function () {
+  if (window.__prajapatiFinalLangPatchInstalled) return;
+  window.__prajapatiFinalLangPatchInstalled = true;
+
+  const EXTRA_OPTIONS = {
+    hi: {
+      "दूध (Milk)": "दूध (Milk)",
+      "देशी घी (Ghee)": "देशी घी (Ghee)",
+      "पनीर (Paneer)": "पनीर (Paneer)",
+      "खोया / मावा (Khoya)": "खोया / मावा",
+      "गोबर / जैविक खाद (Dung/Manure)": "गोबर / जैविक खाद",
+      "सूखा / हरा चारा (Fodder)": "चारा बिक्री",
+      "➕ अन्य उत्पाद": "➕ अन्य उत्पाद",
+      "सुबह (Morning)": "सुबह (Morning)",
+      "शाम (Evening)": "शाम (Evening)",
+      "दिन भर": "दिन भर",
+      "ग्राहक (Fixed)": "ग्राहक (Fixed)",
+      "प्लांट (FAT/SNF)": "प्लांट (FAT/SNF)",
+      "चारा / खली / दाना": "चारा / खली / दाना",
+      "दवाई व डॉक्टर": "दवाई व डॉक्टर",
+      "डीजल / बिजली बिल": "डीजल / बिजली बिल",
+      "मजदूर एडवांस": "मजदूर एडवांस",
+      "मासिक वेतन भुगतान": "मासिक वेतन भुगतान",
+      "उपकरण / रिपेयर": "उपकरण / रिपेयर",
+      "➕ अन्य मद": "➕ अन्य मद",
+      "-- सामान्य खर्च --": "-- सामान्य खर्च --",
+      "-- चुनें --": "-- चुनें --",
+      "बोरी": "बोरी",
+      "क्विंटल": "क्विंटल",
+      "किलोग्राम": "किलोग्राम",
+      "नकद": "नकद",
+      "UPI": "UPI",
+      "बैंक": "बैंक",
+      "पूर्ण उधारी": "पूर्ण उधारी",
+      "भैंस": "भैंस",
+      "गाय": "गाय",
+      "भैंस का बच्चा": "भैंस का बच्चा",
+      "गाय का बच्चा": "गाय का बच्चा",
+      "मुर्राह भैंस": "मुर्राह भैंस",
+      "देसी भैंस": "देसी भैंस",
+      "साहीवाल गाय": "साहीवाल गाय",
+      "HF/जर्सी क्रॉस": "HF/जर्सी क्रॉस",
+      "दूध दे रही है": "दूध दे रही है",
+      "ड्राई": "ड्राई",
+      "खाली": "खाली",
+      "गाभिन": "गाभिन",
+      "सीमन हुआ है": "सीमन हुआ है",
+      "कटड़ा": "कटड़ा",
+      "कटिया": "कटिया",
+      "बछड़ा": "बछड़ा",
+      "बछिया": "बछिया"
+    },
+    en: {
+      "दूध (Milk)": "Milk",
+      "देशी घी (Ghee)": "Desi Ghee",
+      "पनीर (Paneer)": "Paneer",
+      "खोया / मावा (Khoya)": "Khoya / Mawa",
+      "गोबर / जैविक खाद (Dung/Manure)": "Dung / Manure",
+      "सूखा / हरा चारा (Fodder)": "Fodder Sale",
+      "➕ अन्य उत्पाद": "➕ Other Product",
+      "सुबह (Morning)": "Morning",
+      "शाम (Evening)": "Evening",
+      "दिन भर": "All Day",
+      "ग्राहक (Fixed)": "Retail (Fixed)",
+      "प्लांट (FAT/SNF)": "Plant (FAT/SNF)",
+      "चारा / खली / दाना": "Feed / Cake / Bran",
+      "दवाई व डॉक्टर": "Medicine & Doctor",
+      "डीजल / बिजली बिल": "Diesel / Power Bill",
+      "मजदूर एडवांस": "Labour Advance",
+      "मासिक वेतन भुगतान": "Monthly Salary",
+      "उपकरण / रिपेयर": "Tools / Repair",
+      "➕ अन्य मद": "➕ Other Item",
+      "-- सामान्य खर्च --": "-- General Expense --",
+      "-- चुनें --": "-- Select --",
+      "बोरी": "Bags",
+      "क्विंटल": "Quintal",
+      "किलोग्राम": "Kg",
+      "नकद": "Cash",
+      "UPI": "UPI",
+      "बैंक": "Bank",
+      "पूर्ण उधारी": "Full Due",
+      "भैंस": "Buffalo",
+      "गाय": "Cow",
+      "भैंस का बच्चा": "Buffalo Calf",
+      "गाय का बच्चा": "Cow Calf",
+      "मुर्राह भैंस": "Murrah Buffalo",
+      "देसी भैंस": "Desi Buffalo",
+      "साहीवाल गाय": "Sahiwal Cow",
+      "HF/जर्सी क्रॉस": "HF/Jersey Cross",
+      "दूध दे रही है": "Milking",
+      "ड्राई": "Dry",
+      "खाली": "Empty",
+      "गाभिन": "Pregnant",
+      "सीमन हुआ है": "AI Done",
+      "कटड़ा": "Male Calf",
+      "कटिया": "Female Calf",
+      "बछड़ा": "Bull Calf",
+      "बछिया": "Heifer Calf"
+    }
+  };
+
+  // Reverse lookup table (hi <-> en)
+  const REVERSE_OPT = {};
+  Object.keys(EXTRA_OPTIONS.hi).forEach(key => {
+    const hiVal = EXTRA_OPTIONS.hi[key];
+    const enVal = EXTRA_OPTIONS.en[key];
+    REVERSE_OPT[hiVal] = key;
+    REVERSE_OPT[enVal] = key;
+  });
+
+  function currentLangSafe() {
+    return (typeof currentLang !== "undefined" && currentLang === "en") ? "en" : "hi";
+  }
+
+  function updateIconButtonText(el, newText) {
+    if (!el) return;
+    const icon = el.querySelector(":scope > i");
+    if (!icon) {
+      if (el.textContent !== newText) el.textContent = newText;
+      return;
+    }
+    let textNode = null;
+    for (const node of el.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        textNode = node;
+        break;
+      }
+    }
+    const formatted = " " + newText;
+    if (textNode) {
+      if (textNode.nodeValue !== formatted) textNode.nodeValue = formatted;
+    } else {
+      el.appendChild(document.createTextNode(formatted));
+    }
+  }
+
+  let isApplying = false;
+  let rafId = null;
+
+  function applyCleanTranslations() {
+    if (isApplying) return;
+    isApplying = true;
+
+    try {
+      const lang = currentLangSafe();
+      document.documentElement.lang = lang;
+
+      // 1. Select options
+      document.querySelectorAll("select option").forEach(opt => {
+        const raw = opt.text.trim();
+        const canonical = REVERSE_OPT[raw] || raw;
+        const nextVal = EXTRA_OPTIONS[lang][canonical];
+        if (nextVal && opt.text !== nextVal) opt.text = nextVal;
+      });
+
+      // 2. Submit buttons with edit state
+      const milkEdit = !!document.getElementById("editMilkRecordId")?.value;
+      const saleBtn = document.getElementById("saleSubmitBtn");
+      if (saleBtn) {
+        const txt = milkEdit
+          ? (lang === "en" ? "Save Update" : "अपडेट सुरक्षित करें")
+          : (lang === "en" ? "Save Sale" : "बिक्री सुरक्षित करें");
+        updateIconButtonText(saleBtn, txt);
+      }
+
+      const expEdit = !!document.getElementById("editExpRecordId")?.value;
+      const expBtn = document.getElementById("expSubmitBtn");
+      if (expBtn) {
+        const txt = expEdit
+          ? (lang === "en" ? "Save Update" : "अपडेट सुरक्षित करें")
+          : (lang === "en" ? "Save Expense" : "खर्च सेव करें");
+        updateIconButtonText(expBtn, txt);
+      }
+
+      const catEdit = !!document.getElementById("editCatRecordId")?.value;
+      const catBtn = document.getElementById("cattleSaveBtn");
+      if (catBtn) {
+        catBtn.textContent = catEdit
+          ? (lang === "en" ? "Save Update" : "अपडेट सुरक्षित करें")
+          : (lang === "en" ? "Save" : "सुरक्षित करें");
+      }
+
+      // 3. Common modal action labels
+      const pairMap = lang === "en" ? {
+        "रद्द": "Cancel",
+        "रद्द करें": "Cancel",
+        "बंद करें": "Close",
+        "सेव": "Save",
+        "सेव करें": "Save",
+        "बेचें": "Sell",
+        "अपग्रेड": "Upgrade",
+        "हटाएं": "Remove",
+        "लागत हिसाब में भी जोड़ें": "Also add to Setup Cost"
+      } : {
+        "Cancel": "रद्द करें",
+        "Close": "बंद करें",
+        "Save": "सुरक्षित करें",
+        "Sell": "बेचें",
+        "Upgrade": "अपग्रेड",
+        "Remove": "हटाएं",
+        "Also add to Setup Cost": "लागत हिसाब में भी जोड़ें"
+      };
+
+      document.querySelectorAll(".fixed button, .fixed label.cursor-pointer").forEach(el => {
+        if (el.id === "saleSubmitBtn" || el.id === "expSubmitBtn" || el.id === "cattleSaveBtn") return;
+        const txt = el.textContent.trim();
+        if (pairMap[txt]) {
+          if (el.querySelector(":scope > i")) updateIconButtonText(el, pairMap[txt]);
+          else el.textContent = pairMap[txt];
+        }
+      });
+
+      // 4. Empty state message
+      const milkList = document.getElementById("milkHeadingList");
+      if (milkList && milkList.children.length === 1) {
+        const first = milkList.firstElementChild;
+        if (first && (first.textContent.includes("रिकॉर्ड") || first.textContent.includes("records found"))) {
+          first.textContent = lang === "en" ? "No sales records found." : "कोई बिक्री रिकॉर्ड नहीं मिला।";
+        }
+      }
+    } finally {
+      isApplying = false;
+    }
+  }
+
+  function scheduleCleanTranslate() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      applyCleanTranslations();
+    });
+  }
+
+  const prevApply = window.applyTranslations;
+  window.applyTranslations = function () {
+    if (typeof prevApply === "function") prevApply();
+    scheduleCleanTranslate();
+  };
+
+  const prevToggle = window.toggleLanguage;
+  window.toggleLanguage = function () {
+    if (typeof prevToggle === "function") prevToggle();
+    scheduleCleanTranslate();
+  };
+
+  const observer = new MutationObserver(mutations => {
+    if (isApplying) return;
+    const relevant = mutations.some(m =>
+      m.type === "attributes" && m.attributeName === "class"
+    );
+    if (relevant) scheduleCleanTranslate();
+  });
+
+  observer.observe(document.body, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ["class"]
+  });
+
+  scheduleCleanTranslate();
+})();
+</script>
 </body>
 </html>
