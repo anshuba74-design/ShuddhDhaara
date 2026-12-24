@@ -65,17 +65,7 @@
     @media print {
       body * { visibility: hidden !important; }
       #printableArea, #printableArea * { visibility: visible !important; }
-      #printableArea {
-        position: static !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 8px !important;
-        display: block !important;
-        overflow: visible !important;
-      }
-      table { page-break-inside: auto; }
-      tr { page-break-inside: avoid; page-break-after: auto; }
-      h2, h3 { page-break-after: avoid; }
+      #printableArea { position: static !important; width: 100% !important; margin: 0 !important; padding: 8px !important; display: block !important; overflow: visible !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -237,9 +227,9 @@
     <!-- TAB 4: CATTLE -->
     <section id="tabCattle" class="mt-4 hidden space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <button onclick="openCattleModal()" class="bg-amber-900 text-white p-3.5 rounded-2xl font-black text-sm">+ नया पशु जोड़ें</button>
-        <button onclick="openCalfModal()" class="bg-blue-900 text-white p-3.5 rounded-2xl font-black text-sm">+ बच्चा जन्म दर्ज करें</button>
-        <button onclick="openSellAnimalModal()" class="bg-emerald-900 text-white p-3.5 rounded-2xl font-black text-sm">+ पशु बेचें</button>
+        <button onclick="openCattleModal()" class="bg-amber-900 text-white p-3.5 rounded-2xl font-black text-sm" data-i18n="btnCattleAdd">+ नया पशु जोड़ें</button>
+        <button onclick="openCalfModal()" class="bg-blue-900 text-white p-3.5 rounded-2xl font-black text-sm" data-i18n="btnCalfAdd">+ बच्चा जन्म दर्ज करें</button>
+        <button onclick="openSellAnimalModal()" class="bg-emerald-900 text-white p-3.5 rounded-2xl font-black text-sm" data-i18n="btnSellAnimal">+ पशु बेचें</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="bg-white/90 p-4 rounded-3xl border-2 border-amber-300"><h3 class="font-black text-sm mb-2">🐃 भैंस</h3><div id="buffaloHeadingList" class="space-y-2"></div></div>
@@ -271,38 +261,12 @@
     </section>
   </main>
 
-  <!-- PDF Period Selector Modal -->
-  <div id="pdfReportModal" class="fixed inset-0 bg-slate-950/85 z-[65] hidden flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-md w-full border-4 border-sky-600 overflow-hidden shadow-2xl">
-      <div class="bg-slate-950 text-white p-4 flex justify-between items-center">
-        <h3 class="font-black text-amber-300 text-base">संपूर्ण PDF रिपोर्ट (A to Z)</h3>
-        <button onclick="closePdfReportModal()" class="w-8 h-8 bg-rose-600 text-white rounded-full font-black">✕</button>
-      </div>
-      <div class="p-5 space-y-4">
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">अवधि चुनें</label>
-          <select id="pdfScopeSelect" onchange="togglePdfMonthInput()" class="w-full border-2 rounded-xl p-3 font-bold bg-slate-50">
-            <option value="all">पूरे समय का सारा डेटा (All Time)</option>
-            <option value="month">किसी खास महीने का डेटा (Specific Month)</option>
-          </select>
-        </div>
-        <div id="pdfMonthBox" class="hidden">
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">महीना चुनें</label>
-          <input type="month" id="pdfMonthInput" class="w-full border-2 border-sky-400 rounded-xl p-3 font-bold" />
-        </div>
-        <div class="flex justify-end gap-2">
-          <button type="button" onclick="closePdfReportModal()" class="px-4 py-2 bg-slate-200 rounded-xl font-bold text-xs">रद्द</button>
-          <button type="button" onclick="executeMasterPdfPrint()" class="px-6 py-2 bg-sky-700 text-white rounded-xl font-extrabold text-xs">PDF प्रिंट / सेव करें</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Modals -->
   <div id="milkEntryModal" class="fixed inset-0 bg-slate-950/80 z-50 hidden flex items-center justify-center p-3">
     <div class="bg-white rounded-3xl w-full max-w-xl border-4 border-emerald-600 overflow-hidden">
       <div class="bg-emerald-950 text-white p-4 flex justify-between items-center"><h3 class="font-black text-amber-300" data-i18n="modalMilkTitle">बिक्री दर्ज करें</h3><button onclick="closeMilkModal()" class="w-8 h-8 bg-rose-600 text-white rounded-full font-black">✕</button></div>
       <form onsubmit="addMilkEntry(event)" class="p-5 space-y-3">
+        <input type="hidden" id="editMilkRecordId" value="" />
         <div class="grid grid-cols-2 gap-3">
           <input type="date" id="milkDate" required class="border-2 rounded-xl p-2.5 font-bold" />
           <select id="milkItemSelect" class="border-2 rounded-xl p-2.5 font-bold"><option value="भैंस का दूध (Buffalo Milk)">भैंस का दूध</option><option value="गाय का दूध (Cow Milk)">गाय का दूध</option><option value="दूध (Milk)">दूध</option><option value="देशी घी (Ghee)">देशी घी</option></select>
@@ -329,6 +293,7 @@
     <div class="bg-white rounded-3xl w-full max-w-xl border-4 border-purple-600 overflow-hidden">
       <div class="bg-purple-950 text-white p-4 flex justify-between items-center"><h3 class="font-black text-amber-300" data-i18n="modalExpenseTitle">खर्च दर्ज करें</h3><button onclick="closeExpenseModal()" class="w-8 h-8 bg-rose-600 text-white rounded-full font-black">✕</button></div>
       <form onsubmit="addExpenseEntry(event)" class="p-5 space-y-3">
+        <input type="hidden" id="editExpRecordId" value="" />
         <div class="grid grid-cols-2 gap-3">
           <input type="date" id="expDate" required class="border-2 rounded-xl p-2.5 font-bold" />
           <select id="expCategory" class="border-2 rounded-xl p-2.5 font-bold"><option value="चारा / खली / दाना (Feed)">चारा</option><option value="दवाई व डॉक्टर (Medical)">दवाई</option><option value="मासिक वेतन भुगतान">वेतन</option></select>
@@ -424,18 +389,21 @@
     const db = firebase.database();
 
     const ADMIN_KEY = 'prajapati_is_admin_logged_in';
-    function readAdminSession() { return localStorage.getItem(ADMIN_KEY) === 'true' || window.name.includes('PRAJAPATI_ADMIN=1'); }
-    function writeAdminSession(val) { try { localStorage.setItem(ADMIN_KEY, val ? 'true' : 'false'); } catch (_) {} window.name = val ? 'PRAJAPATI_ADMIN=1' : ''; }
+    function readAdminSession() {
+      return localStorage.getItem(ADMIN_KEY) === 'true' || window.name.includes('PRAJAPATI_ADMIN=1');
+    }
+    function writeAdminSession(val) {
+      try { localStorage.setItem(ADMIN_KEY, val ? 'true' : 'false'); } catch (_) {}
+      window.name = val ? 'PRAJAPATI_ADMIN=1' : '';
+    }
 
     let isAdmin = readAdminSession();
     let currentAdminPass = "1234";
     let currentLang = localStorage.getItem('prajapati_current_lang') || 'hi';
     let milkData = [], expenseData = [], labourProfiles = [], cattleData = [], calfData = [],
-        customerPayments = [], stockData = [], setupCostData = [], animalSaleData = [],
-        soldArchiveData = [], vetDoctors = [], shiftMilkLogs = [], leftoverMilkLogs = [];
+        customerPayments = [], stockData = [], setupCostData = [], animalSaleData = [];
     let paymentSettings = { bankName: 'SBI', upiId: 'prajapatidairy@upi', upiPhone: '' };
     const today = new Date().toISOString().split('T')[0];
-    const currentMonthPrefix = today.slice(0, 7);
     ['milkDate', 'expDate', 'custPayDate', 'vendorPayDate'].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
 
     const i18n = {
@@ -462,7 +430,9 @@
         const pin = prompt("Admin PIN:");
         if (pin === currentAdminPass) { isAdmin = true; writeAdminSession(true); updateAdminUI(); }
         else if (pin) alert("Wrong PIN!");
-      } else { isAdmin = false; writeAdminSession(false); updateAdminUI(); }
+      } else {
+        isAdmin = false; writeAdminSession(false); updateAdminUI();
+      }
     }
 
     function updateAdminUI() {
@@ -474,120 +444,6 @@
       menuAdminBtnText.innerText = isAdmin ? 'Admin Logout' : 'Admin Mode On';
       pdfLockIcon.className = isAdmin ? 'fa-solid fa-unlock text-[10px] text-emerald-200' : 'fa-solid fa-lock text-[10px] text-amber-300';
       if (isAdmin) renderAll();
-    }
-
-    // A to Z Master PDF Controls
-    function openPdfReportModal() {
-      if (!isAdmin) return alert("केवल एडमिन ही संपूर्ण PDF निकाल सकते हैं!");
-      pdfScopeSelect.value = 'all';
-      pdfMonthInput.value = currentMonthPrefix;
-      togglePdfMonthInput();
-      pdfReportModal.classList.remove('hidden');
-    }
-    function closePdfReportModal() { pdfReportModal.classList.add('hidden'); }
-    function togglePdfMonthInput() { pdfMonthBox.classList.toggle('hidden', pdfScopeSelect.value !== 'month'); }
-
-    function executeMasterPdfPrint() {
-      const scope = pdfScopeSelect.value;
-      const monthVal = pdfMonthInput.value || currentMonthPrefix;
-      const match = d => scope === 'all' ? true : (d.date || '').startsWith(monthVal);
-
-      const mList = milkData.filter(match);
-      const eList = expenseData.filter(match);
-      const pList = customerPayments.filter(match);
-      const sList = shiftMilkLogs.filter(match);
-      const lList = leftoverMilkLogs.filter(match);
-      const aList = animalSaleData.filter(match);
-      const soldList = soldArchiveData.filter(match);
-
-      const totMilkQty = mList.reduce((s,m)=>s+(parseFloat(m.qty)||0),0);
-      const totMilkRev = mList.reduce((s,m)=>s+(parseFloat(m.total)||0),0);
-      const totPaidNow = mList.reduce((s,m)=>s+(parseFloat(m.paidAmount)||0),0);
-      const totDueSale = mList.reduce((s,m)=>s+(parseFloat(m.dueAmount)||0),0);
-      const totExp = eList.filter(e=>!e.isVendorSettlement).reduce((s,e)=>s+(parseFloat(e.amount)||0),0);
-      const totCustPay = pList.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
-      const totSetup = setupCostData.reduce((s,c)=>s+(parseFloat(c.amount)||0),0);
-
-      printableArea.innerHTML = `
-        <div style="font-family:sans-serif;color:#0f172a;font-size:10px;line-height:1.35;">
-          <div style="border-bottom:3px solid #064e3b;padding-bottom:8px;margin-bottom:10px;">
-            <h1 style="margin:0;font-size:18px;color:#064e3b;">प्रजापति डेयरी फॉर्म — A to Z संपूर्ण मास्टर रिपोर्ट</h1>
-            <p style="margin:2px 0 0;color:#475569;">अवधि: ${scope==='all'?'पूरे समय (All Time)':'महीना '+monthVal} • जनरेट दिनांक: ${today}</p>
-            <p style="margin:2px 0 0;color:#334155;"><b>बैंक / UPI:</b> ${esc(paymentSettings.bankName||'-')} | UPI: ${esc(paymentSettings.upiId||'-')} | Phone: ${esc(paymentSettings.upiPhone||'-')}</p>
-          </div>
-
-          <p style="background:#f1f5f9;padding:6px 8px;border:1px solid #cbd5e1;margin-bottom:10px;">
-            <b>दूध/उत्पाद मात्रा:</b> ${totMilkQty.toFixed(1)} | <b>बिक्री:</b> ₹${totMilkRev} (जमा ₹${totPaidNow}, उधारी ₹${totDueSale}) |
-            <b>ग्राहक जमा:</b> ₹${totCustPay} | <b>खर्च:</b> ₹${totExp} | <b>लागत:</b> ₹${totSetup}
-          </p>
-
-          <h3>१. उत्पाद व दूध बिक्री (${mList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#ecfdf5;"><th>तारीख</th><th>ग्राहक</th><th>फोन</th><th>उत्पाद</th><th>मात्रा</th><th>रेट</th><th>कुल</th><th>जमा</th><th>उधारी</th></tr>
-            ${mList.map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.customer)}</td><td>${esc(m.customerPhone||'-')}</td><td>${esc(m.itemName||'')}</td><td>${m.qty}</td><td>₹${m.rate}</td><td>₹${m.total}</td><td>₹${m.paidAmount||0}</td><td>₹${m.dueAmount||0}</td></tr>`).join('') || '<tr><td colspan="9">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-
-          <h3>२. खर्च / खरीद (${eList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#f3e8ff;"><th>तारीख</th><th>श्रेणी</th><th>नाम</th><th>फोन</th><th>विवरण</th><th>कुल</th><th>दिया</th><th>उधारी</th></tr>
-            ${eList.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.vendorName||'-')}</td><td>${esc(e.vendorPhone||'-')}</td><td>${esc(e.detail)}</td><td>₹${e.amount}</td><td>₹${e.paidAmount||0}</td><td>₹${e.dueAmount||0}</td></tr>`).join('') || '<tr><td colspan="8">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-
-          <h3>३. ग्राहक जमा / बहीखाता भुगतान (${pList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#e0e7ff;"><th>तारीख</th><th>ग्राहक</th><th>माध्यम</th><th>जमा रकम</th></tr>
-            ${pList.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.name)}</td><td>${esc(p.mode||'UPI/Cash')}</td><td>₹${p.amount}</td></tr>`).join('') || '<tr><td colspan="4">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-
-          <h3>४. पशु व बछड़े (${cattleData.length} पशु + ${calfData.length} बच्चे)</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#fef3c7;"><th>टैग</th><th>वर्ग</th><th>नस्ल/लिंग</th><th>दूध</th><th>स्थिति</th><th>सेलर</th></tr>
-            ${cattleData.map(c=>`<tr><td>#${esc(c.tag)}</td><td>${esc(c.categoryType)}</td><td>${esc(c.breed||'-')}</td><td>${c.milk||0} L</td><td>${esc(c.status||'')}</td><td>${esc(c.sellerName||'-')}</td></tr>`).join('')}
-            ${calfData.map(c=>`<tr><td>👶 #${esc(c.tag)}</td><td>${esc(c.categoryType)}</td><td>${esc(c.gender||'-')}</td><td>-</td><td>माता #${esc(c.motherTag||'-')}</td><td>${esc(c.birthDate||'-')}</td></tr>`).join('')}
-          </table>
-
-          <h3>५. पशु बिक्री व बेचे गए पशु (${aList.length + soldList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#dcfce7;"><th>तारीख</th><th>टैग</th><th>खरीदार</th><th>फोन</th><th>कुल</th><th>प्राप्त</th><th>बकाया</th></tr>
-            ${[...aList, ...soldList].map(a=>`<tr><td>${esc(a.date)}</td><td>#${esc(a.tag||'-')}</td><td>${esc(a.buyer||'-')}</td><td>${esc(a.buyerPhone||'-')}</td><td>₹${a.amount||0}</td><td>₹${a.paid||a.paidAmount||0}</td><td>₹${a.due||a.dueAmount||0}</td></tr>`).join('') || '<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-
-          <h3>६. मजदूर व हिस्ट्री (${labourProfiles.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#cffafe;"><th>नाम</th><th>फोन</th><th>मासिक वेतन</th><th>जॉइनिंग</th><th>खर्च/हिस्ट्री योग</th></tr>
-            ${labourProfiles.map(l=>{const hSum=expenseData.filter(e=>cleanKey(e.vendorName)===cleanKey(l.name)).reduce((s,e)=>s+(parseFloat(e.amount)||0),0);return `<tr><td>${esc(l.name)}</td><td>${esc(l.phone||'-')}</td><td>₹${l.salary}</td><td>${esc(l.joinDate||'-')}</td><td>₹${hSum}</td></tr>`;}).join('') || '<tr><td colspan="5">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-
-          <h3>७. चारा स्टॉक (${stockData.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#fef9c3;"><th>नाम</th><th>मात्रा</th><th>इकाई</th><th>दैनिक खपत</th></tr>
-            ${stockData.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.qty}</td><td>${esc(s.unit||'')}</td><td>${s.dailyUse||0}</td></tr>`).join('') || '<tr><td colspan="4">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-
-          <h3>८. लागत हिसाब (${setupCostData.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#e2e8f0;"><th>मद / सामान</th><th>रकम</th></tr>
-            ${setupCostData.map(s=>`<tr><td>${esc(s.name)}</td><td>₹${s.amount}</td></tr>`).join('') || '<tr><td colspan="2">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-
-          <h3>९. सुबह/शाम लॉग व बचा दूध (${sList.length} + ${lList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#f8fafc;"><th>तारीख</th><th>प्रकार</th><th>विवरण</th><th>मात्रा</th></tr>
-            ${sList.map(s=>`<tr><td>${s.date}</td><td>शिफ्ट</td><td>#${esc(s.tag)} (${esc(s.shift||'')})</td><td>${s.qty} L</td></tr>`).join('')}
-            ${lList.map(l=>`<tr><td>${l.date}</td><td>बचा/फ्री</td><td>${esc(l.purpose||'')} ${esc(l.labourName||l.note||'')}</td><td>${l.qty} L</td></tr>`).join('')}
-          </table>
-
-          <h3>१०. डॉक्टर संपर्क (${vetDoctors.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;">
-            <tr style="background:#ffe4e6;"><th>नाम</th><th>फोन</th><th>क्लिनिक</th></tr>
-            ${vetDoctors.map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.phone)}</td><td>${esc(d.clinic||'-')}</td></tr>`).join('') || '<tr><td colspan="3">कोई रिकॉर्ड नहीं</td></tr>'}
-          </table>
-        </div>
-      `;
-      closePdfReportModal();
-      printableArea.classList.remove('hidden');
-      window.focus();
-      setTimeout(() => { window.print(); printableArea.classList.add('hidden'); }, 250);
     }
 
     const tabColors = {
@@ -611,11 +467,29 @@
     function calcDueOnSale() { milkDueAmount.value = Math.max(0, (parseFloat((milkTotal.value||'').replace('₹ ',''))||0) - (parseFloat(milkPaidAmount.value)||0)).toFixed(0); }
     function calcDueOnExpense() { const t = parseFloat(expAmount.value)||0, p = expPaidAmount.value==='' ? t : (parseFloat(expPaidAmount.value)||0); expDueAmount.value = Math.max(0, t-p).toFixed(0); }
 
-    function addMilkEntry(e) { e.preventDefault(); const qty = parseFloat(milkQty.value)||0, rate = parseFloat(milkRate.value)||0, total = qty*rate, paid = parseFloat(milkPaidAmount.value)||0; db.ref('milk_records').push({ date: milkDate.value||today, itemName: milkItemSelect.value, customer: milkCustomer.value.trim(), customerPhone: milkCustomerPhone.value.trim(), qty, rate, total, paidAmount: paid, dueAmount: Math.max(0, total-paid), timestamp: Date.now() }).then(() => closeMilkModal()); }
-    function addExpenseEntry(e) { e.preventDefault(); const amt = parseFloat(expAmount.value)||0, paid = expPaidAmount.value==='' ? amt : (parseFloat(expPaidAmount.value)||0); db.ref('expense_records').push({ date: expDate.value||today, category: expCategory.value, vendorName: expVendorName.value.trim(), vendorPhone: expVendorPhone.value.trim(), detail: expDetail.value.trim(), amount: amt, paidAmount: paid, dueAmount: Math.max(0, amt-paid), timestamp: Date.now() }).then(() => closeExpenseModal()); }
-    function addCustomerPayment(e) { e.preventDefault(); db.ref('customer_payments').push({ date: custPayDate.value||today, name: custPayName.value.trim(), amount: parseFloat(custPayAmount.value)||0, timestamp: Date.now() }).then(() => closeCustomerPaymentModal()); }
-    function addVendorPaymentSettlement(e) { e.preventDefault(); db.ref('expense_records').push({ date: vendorPayDate.value||today, category: 'दुकानदार उधारी चुकाई', vendorName: vendorPayName.value.trim(), detail: 'उधारी चुकाई', amount: parseFloat(vendorPayAmount.value)||0, paidAmount: parseFloat(vendorPayAmount.value)||0, dueAmount: 0, isVendorSettlement: true, timestamp: Date.now() }).then(() => closeVendorPaymentModal()); }
-    function addSetupCostItem(e) { e.preventDefault(); db.ref('farm_setup_costs').push({ name: setupItemName.value.trim(), amount: parseFloat(setupItemAmount.value)||0, timestamp: Date.now() }); setupItemName.value=''; setupItemAmount.value=''; }
+    function addMilkEntry(e) {
+      e.preventDefault();
+      const qty = parseFloat(milkQty.value)||0, rate = parseFloat(milkRate.value)||0, total = qty*rate, paid = parseFloat(milkPaidAmount.value)||0;
+      db.ref('milk_records').push({ date: milkDate.value||today, itemName: milkItemSelect.value, customer: milkCustomer.value.trim(), customerPhone: milkCustomerPhone.value.trim(), qty, rate, total, paidAmount: paid, dueAmount: Math.max(0, total-paid), timestamp: Date.now() }).then(() => { closeMilkModal(); });
+    }
+    function addExpenseEntry(e) {
+      e.preventDefault();
+      const amt = parseFloat(expAmount.value)||0, paid = expPaidAmount.value==='' ? amt : (parseFloat(expPaidAmount.value)||0);
+      db.ref('expense_records').push({ date: expDate.value||today, category: expCategory.value, vendorName: expVendorName.value.trim(), vendorPhone: expVendorPhone.value.trim(), detail: expDetail.value.trim(), amount: amt, paidAmount: paid, dueAmount: Math.max(0, amt-paid), timestamp: Date.now() }).then(() => { closeExpenseModal(); });
+    }
+    function addCustomerPayment(e) {
+      e.preventDefault();
+      db.ref('customer_payments').push({ date: custPayDate.value||today, name: custPayName.value.trim(), amount: parseFloat(custPayAmount.value)||0, timestamp: Date.now() }).then(() => { closeCustomerPaymentModal(); });
+    }
+    function addVendorPaymentSettlement(e) {
+      e.preventDefault();
+      db.ref('expense_records').push({ date: vendorPayDate.value||today, category: 'दुकानदार उधारी चुकाई', vendorName: vendorPayName.value.trim(), detail: 'उधारी चुकाई', amount: parseFloat(vendorPayAmount.value)||0, paidAmount: parseFloat(vendorPayAmount.value)||0, dueAmount: 0, isVendorSettlement: true, timestamp: Date.now() }).then(() => { closeVendorPaymentModal(); });
+    }
+    function addSetupCostItem(e) {
+      e.preventDefault();
+      db.ref('farm_setup_costs').push({ name: setupItemName.value.trim(), amount: parseFloat(setupItemAmount.value)||0, timestamp: Date.now() });
+      setupItemName.value = ''; setupItemAmount.value = '';
+    }
 
     function renderKhata() {
       const custMap = {}, origCust = {}, vendMap = {}, origVend = {};
@@ -633,7 +507,10 @@
     function openKhataDetail(role, k) {
       const fmt = ts => { if (!ts) return '-'; const d = new Date(ts); return `${d.toLocaleDateString('en-GB')} • ${d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}`; };
       if (role === 'customer') {
-        const rows = [...milkData.filter(m=>cleanKey(m.customer)===k).map(m=>({t:m.timestamp,d:m.date,txt:`🔴 बिल: ₹${m.dueAmount||0} (${m.itemName||'दूध'})`})), ...customerPayments.filter(p=>cleanKey(p.name)===k).map(p=>({t:p.timestamp,d:p.date,txt:`✅ जमा: -₹${p.amount}`}))].sort((a,b)=>(b.t||0)-(a.t||0));
+        const rows = [
+          ...milkData.filter(m=>cleanKey(m.customer)===k).map(m=>({t:m.timestamp, d:m.date, txt:`🔴 बिल: ₹${m.dueAmount||0} (${m.itemName||'दूध'})`})),
+          ...customerPayments.filter(p=>cleanKey(p.name)===k).map(p=>({t:p.timestamp, d:p.date, txt:`✅ जमा: -₹${p.amount}`}))
+        ].sort((a,b)=>(b.t||0)-(a.t||0));
         universalModalTitle.innerText = k; universalModalSub.innerText = 'ग्राहक जमा व बकाया टाइमलाइन';
         universalModalContent.innerHTML = rows.map(r=>`<div class="p-3 rounded-xl border flex justify-between text-sm"><div><b>${r.txt}</b><div class="text-xs text-slate-500">${r.d} • ${fmt(r.t)}</div></div></div>`).join('') || 'No entries';
       } else {
@@ -692,15 +569,10 @@
     db.ref('expense_records').on('value',s=>{expenseData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
     db.ref('labour_profiles').on('value',s=>{labourProfiles=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
     db.ref('cattle_records').on('value',s=>{cattleData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
-    db.ref('calf_records').on('value',s=>{calfData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
     db.ref('customer_payments').on('value',s=>{customerPayments=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
     db.ref('stock_records').on('value',s=>{stockData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
     db.ref('farm_setup_costs').on('value',s=>{setupCostData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderSetupCost();});
     db.ref('animal_sales').on('value',s=>{animalSaleData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderSetupCost();});
-    db.ref('sold_animals_archive').on('value',s=>{soldArchiveData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];});
-    db.ref('vet_doctors').on('value',s=>{vetDoctors=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];});
-    db.ref('daily_animal_milk_logs').on('value',s=>{shiftMilkLogs=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];});
-    db.ref('leftover_milk_logs').on('value',s=>{leftoverMilkLogs=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];});
     db.ref('cloud_payment_settings').on('value',s=>{if(s.val())paymentSettings={...paymentSettings,...s.val()};});
 
     applyTranslations();
