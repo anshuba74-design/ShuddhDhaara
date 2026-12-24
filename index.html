@@ -430,6 +430,7 @@
     let isAdmin = readAdminSession();
     let currentAdminPass = "1234";
     let currentLang = localStorage.getItem('prajapati_current_lang') || 'hi';
+    let currentLogoUrl = "";
     let milkData = [], expenseData = [], labourProfiles = [], cattleData = [], calfData = [],
         customerPayments = [], stockData = [], setupCostData = [], animalSaleData = [],
         soldArchiveData = [], vetDoctors = [], shiftMilkLogs = [], leftoverMilkLogs = [];
@@ -455,6 +456,18 @@
 
     const cleanKey = s => (s || '').toString().trim().toLowerCase();
     const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+    function applyLogoToUI(u) {
+      [farmHeaderLogoImg, posterLogoImg].forEach(img => {
+        if (!img) return;
+        img.src = u || '';
+        img.classList.toggle('hidden', !u);
+      });
+      [farmHeaderLogoIcon, posterLogoIcon].forEach(ic => {
+        if (!ic) return;
+        ic.classList.toggle('hidden', !!u);
+      });
+    }
 
     function toggleAdminLogin() {
       sideMenuDropdown.classList.add('hidden');
@@ -500,82 +513,124 @@
       const aList = animalSaleData.filter(match);
       const soldList = soldArchiveData.filter(match);
 
+      // Date-wise Buffalo & Cow milk totals (replaces separate AM/PM log rows)
+      const dateMilkMap = {};
+      const ensureDate = dt => {
+        if (!dt) return null;
+        if (!dateMilkMap[dt]) dateMilkMap[dt] = { buffalo: 0, cow: 0 };
+        return dateMilkMap[dt];
+      };
+      sList.forEach(s => {
+        const row = ensureDate(s.date);
+        if (!row) return;
+        const q = parseFloat(s.qty) || 0;
+        if ((s.animalType || '').toLowerCase() === 'buffalo' || (s.categoryType || '').includes('भैंस')) row.buffalo += q;
+        else row.cow += q;
+      });
+      lList.forEach(l => {
+        const row = ensureDate(l.date);
+        if (!row) return;
+        const q = parseFloat(l.qty) || 0;
+        if ((l.milkType || '').toLowerCase() === 'buffalo') row.buffalo += q;
+        else row.cow += q;
+      });
+      const dateKeys = Object.keys(dateMilkMap).sort();
+      const totalBuffaloMilk = dateKeys.reduce((s, d) => s + dateMilkMap[d].buffalo, 0);
+      const totalCowMilk = dateKeys.reduce((s, d) => s + dateMilkMap[d].cow, 0);
+      const combinedMilkTotal = totalBuffaloMilk + totalCowMilk;
+
       const totMilkQty = mList.reduce((s,m)=>s+(parseFloat(m.qty)||0),0);
       const totMilkRev = mList.reduce((s,m)=>s+(parseFloat(m.total)||0),0);
       const totPaidNow = mList.reduce((s,m)=>s+(parseFloat(m.paidAmount)||0),0);
       const totDueSale = mList.reduce((s,m)=>s+(parseFloat(m.dueAmount)||0),0);
       const totExp = eList.filter(e=>!e.isVendorSettlement).reduce((s,e)=>s+(parseFloat(e.amount)||0),0);
       const totCustPay = pList.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
+      const totAnimRev = aList.reduce((s,a)=>s+(parseFloat(a.amount)||0),0);
       const totSetup = setupCostData.reduce((s,c)=>s+(parseFloat(c.amount)||0),0);
+      const recovered = Math.max(0, (totMilkRev + totCustPay + totAnimRev) - totExp);
+      const remainingCost = Math.max(0, totSetup - recovered);
+
+      const activeLogoSrc = currentLogoUrl || document.getElementById('farmHeaderLogoImg')?.src || '';
+      const logoHtml = activeLogoSrc
+        ? `<img src="${esc(activeLogoSrc)}" alt="Logo" style="width:58px;height:58px;border-radius:12px;object-fit:cover;border:2px solid #064e3b;margin-right:12px;" />`
+        : '';
 
       printableArea.innerHTML = `
         <div style="font-family:sans-serif;color:#0f172a;font-size:10px;line-height:1.35;">
-          <div style="border-bottom:3px solid #064e3b;padding-bottom:8px;margin-bottom:10px;">
-            <h1 style="margin:0;font-size:18px;color:#064e3b;">प्रजापति डेयरी फॉर्म — A to Z संपूर्ण मास्टर रिपोर्ट</h1>
-            <p style="margin:2px 0 0;color:#475569;">अवधि: ${scope==='all'?'पूरे समय (All Time)':'महीना '+monthVal} • जनरेट दिनांक: ${today}</p>
-            <p style="margin:2px 0 0;color:#334155;"><b>बैंक / UPI:</b> ${esc(paymentSettings.bankName||'-')} | UPI: ${esc(paymentSettings.upiId||'-')} | Phone: ${esc(paymentSettings.upiPhone||'-')}</p>
+          <div style="display:flex;align-items:center;border-bottom:3px solid #064e3b;padding-bottom:8px;margin-bottom:10px;">
+            ${logoHtml}
+            <div>
+              <h1 style="margin:0;font-size:18px;color:#064e3b;">प्रजापति डेयरी फॉर्म — A to Z संपूर्ण मास्टर रिपोर्ट</h1>
+              <p style="margin:2px 0 0;color:#475569;">अवधि: ${scope==='all'?'पूरे समय (All Time)':'महीना '+monthVal} • जनरेट दिनांक: ${today}</p>
+              <p style="margin:2px 0 0;color:#334155;"><b>बैंक / UPI:</b> ${esc(paymentSettings.bankName||'-')} | UPI: ${esc(paymentSettings.upiId||'-')} | Phone: ${esc(paymentSettings.upiPhone||'-')}</p>
+            </div>
           </div>
 
           <p style="background:#f1f5f9;padding:6px 8px;border:1px solid #cbd5e1;margin-bottom:10px;">
             <b>दूध/उत्पाद मात्रा:</b> ${totMilkQty.toFixed(1)} | <b>बिक्री:</b> ₹${totMilkRev} (जमा ₹${totPaidNow}, उधारी ₹${totDueSale}) |
-            <b>ग्राहक जमा:</b> ₹${totCustPay} | <b>खर्च:</b> ₹${totExp} | <b>लागत:</b> ₹${totSetup}
+            <b>ग्राहक जमा:</b> ₹${totCustPay} | <b>खर्च:</b> ₹${totExp} | <b>लागत:</b> ₹${totSetup} | <b>रिकवरी:</b> ₹${recovered} | <b>शेष लागत:</b> ₹${remainingCost}
           </p>
 
-          <h3>१. उत्पाद व दूध बिक्री (${mList.length})</h3>
+          <h3>१. तारीख-वार दूध (भैंस व गाय)</h3>
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:4px;">
+            <tr style="background:#fef3c7;"><th>तारीख</th><th>भैंस का कुल दूध (L)</th><th>गाय का कुल दूध (L)</th></tr>
+            ${dateKeys.map(dt=>`<tr><td>${esc(dt)}</td><td>${dateMilkMap[dt].buffalo.toFixed(1)} L</td><td>${dateMilkMap[dt].cow.toFixed(1)} L</td></tr>`).join('') || '<tr><td colspan="3">कोई रिकॉर्ड नहीं</td></tr>'}
+          </table>
+          <p style="background:#ecfdf5;padding:5px 8px;border:1px solid #6ee7b7;margin:0 0 10px 0;">
+            <b>दोनों मिलाकर कुल दूध:</b> ${combinedMilkTotal.toFixed(1)} L (भैंस: ${totalBuffaloMilk.toFixed(1)} L + गाय: ${totalCowMilk.toFixed(1)} L)
+          </p>
+
+          <h3>२. उत्पाद व दूध बिक्री (${mList.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
             <tr style="background:#ecfdf5;"><th>तारीख</th><th>ग्राहक</th><th>फोन</th><th>उत्पाद</th><th>मात्रा</th><th>रेट</th><th>कुल</th><th>जमा</th><th>उधारी</th></tr>
             ${mList.map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.customer)}</td><td>${esc(m.customerPhone||'-')}</td><td>${esc(m.itemName||'')}</td><td>${m.qty}</td><td>₹${m.rate}</td><td>₹${m.total}</td><td>₹${m.paidAmount||0}</td><td>₹${m.dueAmount||0}</td></tr>`).join('') || '<tr><td colspan="9">कोई रिकॉर्ड नहीं</td></tr>'}
           </table>
 
-          <h3>२. खर्च / खरीद (${eList.length})</h3>
+          <h3>३. खर्च / खरीद (${eList.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
             <tr style="background:#f3e8ff;"><th>तारीख</th><th>श्रेणी</th><th>नाम</th><th>फोन</th><th>विवरण</th><th>कुल</th><th>दिया</th><th>उधारी</th></tr>
             ${eList.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.vendorName||'-')}</td><td>${esc(e.vendorPhone||'-')}</td><td>${esc(e.detail)}</td><td>₹${e.amount}</td><td>₹${e.paidAmount||0}</td><td>₹${e.dueAmount||0}</td></tr>`).join('') || '<tr><td colspan="8">कोई रिकॉर्ड नहीं</td></tr>'}
           </table>
 
-          <h3>३. ग्राहक जमा / बहीखाता भुगतान (${pList.length})</h3>
+          <h3>४. ग्राहक जमा / बहीखाता भुगतान (${pList.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
             <tr style="background:#e0e7ff;"><th>तारीख</th><th>ग्राहक</th><th>माध्यम</th><th>जमा रकम</th></tr>
             ${pList.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.name)}</td><td>${esc(p.mode||'UPI/Cash')}</td><td>₹${p.amount}</td></tr>`).join('') || '<tr><td colspan="4">कोई रिकॉर्ड नहीं</td></tr>'}
           </table>
 
-          <h3>४. पशु व बछड़े (${cattleData.length} पशु + ${calfData.length} बच्चे)</h3>
+          <h3>५. पशु व बछड़े (${cattleData.length} पशु + ${calfData.length} बच्चे)</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
             <tr style="background:#fef3c7;"><th>टैग</th><th>वर्ग</th><th>नस्ल/लिंग</th><th>दूध</th><th>स्थिति</th><th>सेलर</th></tr>
             ${cattleData.map(c=>`<tr><td>#${esc(c.tag)}</td><td>${esc(c.categoryType)}</td><td>${esc(c.breed||'-')}</td><td>${c.milk||0} L</td><td>${esc(c.status||'')}</td><td>${esc(c.sellerName||'-')}</td></tr>`).join('')}
             ${calfData.map(c=>`<tr><td>👶 #${esc(c.tag)}</td><td>${esc(c.categoryType)}</td><td>${esc(c.gender||'-')}</td><td>-</td><td>माता #${esc(c.motherTag||'-')}</td><td>${esc(c.birthDate||'-')}</td></tr>`).join('')}
           </table>
 
-          <h3>५. पशु बिक्री व बेचे गए पशु (${aList.length + soldList.length})</h3>
+          <h3>६. पशु बिक्री व बेचे गए पशु (${aList.length + soldList.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
             <tr style="background:#dcfce7;"><th>तारीख</th><th>टैग</th><th>खरीदार</th><th>फोन</th><th>कुल</th><th>प्राप्त</th><th>बकाया</th></tr>
             ${[...aList, ...soldList].map(a=>`<tr><td>${esc(a.date)}</td><td>#${esc(a.tag||'-')}</td><td>${esc(a.buyer||'-')}</td><td>${esc(a.buyerPhone||'-')}</td><td>₹${a.amount||0}</td><td>₹${a.paid||a.paidAmount||0}</td><td>₹${a.due||a.dueAmount||0}</td></tr>`).join('') || '<tr><td colspan="7">कोई रिकॉर्ड नहीं</td></tr>'}
           </table>
 
-          <h3>६. मजदूर व हिस्ट्री (${labourProfiles.length})</h3>
+          <h3>७. मजदूर व हिस्ट्री (${labourProfiles.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
             <tr style="background:#cffafe;"><th>नाम</th><th>फोन</th><th>मासिक वेतन</th><th>जॉइनिंग</th><th>खर्च/हिस्ट्री योग</th></tr>
             ${labourProfiles.map(l=>{const hSum=expenseData.filter(e=>cleanKey(e.vendorName)===cleanKey(l.name)).reduce((s,e)=>s+(parseFloat(e.amount)||0),0);return `<tr><td>${esc(l.name)}</td><td>${esc(l.phone||'-')}</td><td>₹${l.salary}</td><td>${esc(l.joinDate||'-')}</td><td>₹${hSum}</td></tr>`;}).join('') || '<tr><td colspan="5">कोई रिकॉर्ड नहीं</td></tr>'}
           </table>
 
-          <h3>७. चारा स्टॉक (${stockData.length})</h3>
+          <h3>८. चारा स्टॉक (${stockData.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
             <tr style="background:#fef9c3;"><th>नाम</th><th>मात्रा</th><th>इकाई</th><th>दैनिक खपत</th></tr>
             ${stockData.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.qty}</td><td>${esc(s.unit||'')}</td><td>${s.dailyUse||0}</td></tr>`).join('') || '<tr><td colspan="4">कोई रिकॉर्ड नहीं</td></tr>'}
           </table>
 
-          <h3>८. लागत हिसाब (${setupCostData.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
+          <h3>९. लागत हिसाब व रिकवरी (${setupCostData.length})</h3>
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:4px;">
             <tr style="background:#e2e8f0;"><th>मद / सामान</th><th>रकम</th></tr>
             ${setupCostData.map(s=>`<tr><td>${esc(s.name)}</td><td>₹${s.amount}</td></tr>`).join('') || '<tr><td colspan="2">कोई रिकॉर्ड नहीं</td></tr>'}
           </table>
-
-          <h3>९. सुबह/शाम लॉग व बचा दूध (${sList.length} + ${lList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:10px;">
-            <tr style="background:#f8fafc;"><th>तारीख</th><th>प्रकार</th><th>विवरण</th><th>मात्रा</th></tr>
-            ${sList.map(s=>`<tr><td>${s.date}</td><td>शिफ्ट</td><td>#${esc(s.tag)} (${esc(s.shift||'')})</td><td>${s.qty} L</td></tr>`).join('')}
-            ${lList.map(l=>`<tr><td>${l.date}</td><td>बचा/फ्री</td><td>${esc(l.purpose||'')} ${esc(l.labourName||l.note||'')}</td><td>${l.qty} L</td></tr>`).join('')}
-          </table>
+          <p style="background:#fffbeb;padding:5px 8px;border:1px solid #fcd34d;margin:0 0 10px 0;">
+            <b>कुल लागत:</b> ₹${totSetup} | <b>रिकवरी:</b> ₹${recovered} | <b>शेष लागत:</b> ₹${remainingCost}
+          </p>
 
           <h3>१०. डॉक्टर संपर्क (${vetDoctors.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;">
@@ -688,6 +743,7 @@
     function savePaymentSettings(e){e.preventDefault();paymentSettings={bankName:settingBankName.value,upiId:settingUpiId.value,upiPhone:settingUpiPhone.value};db.ref('cloud_payment_settings').set(paymentSettings).then(()=>closePaymentSettingsModal());}
     function sendDailyWhatsAppReportToAdmin(){const p=(paymentSettings.upiPhone||'').replace(/\D/g,'');window.open(`https://wa.me/${p?'91'+p:''}?text=${encodeURIComponent(`*दैनिक रिपोर्ट (${today})*\nबिक्री: ${dispTodaySaleRevenue.innerText}\nउधारी: ${dispTodayDueSum.innerText}`)}`,'_blank');}
 
+    db.ref('farm_logo_url').on('value',s=>{currentLogoUrl=s.val()||'';applyLogoToUI(currentLogoUrl);});
     db.ref('milk_records').on('value',s=>{milkData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
     db.ref('expense_records').on('value',s=>{expenseData=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
     db.ref('labour_profiles').on('value',s=>{labourProfiles=s.val()?Object.keys(s.val()).map(k=>({id:k,...s.val()[k]})):[];renderAll();});
