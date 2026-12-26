@@ -349,7 +349,6 @@
         </span>
       </div>
 
-      <!-- Single Shift Milk Card (AM/PM dropdown inside modal) + Leftover Milk Card -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div role="button" tabindex="0" onclick="openShiftAnimalMilkModal('सुबह (Morning)')" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-900 text-white p-4 rounded-2xl border-2 border-amber-200 shadow-md cursor-pointer flex items-center justify-between transition active:scale-[0.99]">
           <div class="flex items-center gap-3 min-w-0">
@@ -427,7 +426,11 @@
             <span class="font-black text-purple-950 text-xs sm:text-sm" data-i18n="expenseList">खर्च सूची</span>
             <span class="text-xs bg-purple-800 text-white font-bold px-2.5 py-0.5 rounded-full" id="expRecordCount">0</span>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs flex-1 sm:flex-initial justify-end">
+            <div class="relative min-w-[190px] flex-1 sm:flex-initial">
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="expenseSearchInput" oninput="renderExpense()" placeholder="हिंदी / Hinglish / English खोजें..." class="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-purple-300 bg-white text-slate-800 font-semibold text-xs outline-none focus:border-purple-600" />
+            </div>
             <button type="button" onclick="setQuickFilter('expense', 'all')" id="expFilterAllBtn" class="px-2.5 py-1.5 rounded-xl font-extrabold bg-purple-900 text-white border border-purple-400">All</button>
             <button type="button" onclick="setQuickFilter('expense', 'today')" id="expFilterTodayBtn" class="px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltToday">आज</button>
             <button type="button" onclick="setQuickFilter('expense', 'month')" id="expFilterMonthBtn" class="px-2.5 py-1.5 rounded-xl font-bold bg-white text-slate-700 border border-slate-300" data-i18n="fltMonth">महीना</button>
@@ -456,9 +459,15 @@
       </div>
 
       <div class="bg-gradient-to-br from-white via-cyan-50/50 to-sky-50/50 rounded-3xl shadow-md border-2 border-cyan-200 overflow-hidden">
-        <div class="p-3.5 bg-gradient-to-r from-cyan-100/90 via-sky-50 to-indigo-100/70 border-b border-cyan-200 flex justify-between items-center">
-          <span class="font-black text-cyan-950 text-xs sm:text-sm" data-i18n="registeredLabour">पंजीकृत मजदूर</span>
-          <span class="text-xs bg-cyan-800 text-white font-bold px-2.5 py-0.5 rounded-full" id="labourRecordCount">0</span>
+        <div class="p-3.5 bg-gradient-to-r from-cyan-100/90 via-sky-50 to-indigo-100/70 border-b border-cyan-200 flex flex-wrap justify-between items-center gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-cyan-950 text-xs sm:text-sm" data-i18n="registeredLabour">पंजीकृत मजदूर</span>
+            <span class="text-xs bg-cyan-800 text-white font-bold px-2.5 py-0.5 rounded-full" id="labourRecordCount">0</span>
+          </div>
+          <div class="relative min-w-[200px] flex-1 sm:flex-initial">
+            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="labourSearchInput" oninput="renderLabour()" placeholder="हिंदी / Hinglish / English खोजें..." class="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-cyan-300 bg-white text-slate-800 font-semibold text-xs outline-none focus:border-cyan-600" />
+          </div>
         </div>
         <div id="labourHeadingList" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -481,9 +490,15 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2">
-        <button onclick="openSoldAnimalsFolderModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-folder-closed text-amber-700"></i> <span>बेचे गए पशु</span></button>
-        <button onclick="openVetDoctorModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-400 shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-user-doctor text-rose-700"></i> <span data-i18n="vetDirectoryBtn">डॉक्टर संपर्क</span></button>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button onclick="openSoldAnimalsFolderModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-folder-closed text-amber-700"></i> <span>बेचे गए पशु</span></button>
+          <button onclick="openVetDoctorModal()" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-400 shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-user-doctor text-rose-700"></i> <span data-i18n="vetDirectoryBtn">डॉक्टर संपर्क</span></button>
+        </div>
+        <div class="relative min-w-[200px] flex-1 sm:flex-initial">
+          <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="cattleSearchInput" oninput="renderCattleLists()" placeholder="टैग / नस्ल / सेलर खोजें..." class="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-amber-400 bg-white text-slate-800 font-semibold text-xs outline-none focus:border-amber-600" />
+        </div>
       </div>
 
       <div class="bg-gradient-to-br from-white via-amber-50/50 to-emerald-50/50 rounded-3xl shadow-md border-2 border-amber-200 overflow-hidden p-4 space-y-4">
@@ -523,9 +538,15 @@
             <span class="font-black text-yellow-950 text-xs sm:text-sm">चारा व दाना स्टॉक</span>
             <span class="text-xs bg-yellow-800 text-white font-bold px-2.5 py-0.5 rounded-full" id="stockRecordCount">0</span>
           </div>
-          <button type="button" onclick="runFeedAutoDeduction(true)" class="px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-black text-xs border border-emerald-400">
-            <i class="fa-solid fa-rotate mr-1"></i> आज की कटौती जांचें/लागू करें
-          </button>
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <div class="relative min-w-[180px] flex-1 sm:flex-initial">
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="stockSearchInput" oninput="renderStock()" placeholder="हिंदी / Hinglish / English खोजें..." class="w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-yellow-400 bg-white text-slate-800 font-semibold text-xs outline-none focus:border-yellow-600" />
+            </div>
+            <button type="button" onclick="runFeedAutoDeduction(true)" class="px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-black text-xs border border-emerald-400">
+              <i class="fa-solid fa-rotate mr-1"></i> आज की कटौती जांचें/लागू करें
+            </button>
+          </div>
         </div>
         <div id="stockHeadingList" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -543,6 +564,13 @@
         <div role="button" tabindex="0" onclick="openCustomerPaymentModal()" class="bg-gradient-to-r from-indigo-900 to-blue-900 text-white p-3.5 rounded-2xl border-2 border-indigo-300 shadow-sm cursor-pointer flex items-center gap-3"><div class="w-11 h-11 bg-amber-400 text-indigo-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0"><i class="fa-solid fa-hand-holding-dollar"></i></div><div class="truncate"><h4 class="text-xs sm:text-sm font-black text-amber-200">+ ग्राहक जमा दर्ज करें</h4><p class="text-[10px] text-indigo-100/85 truncate">पॉपअप में खोलें</p></div></div>
         <div role="button" tabindex="0" onclick="openVendorPaymentModal()" class="bg-gradient-to-r from-rose-900 to-pink-900 text-white p-3.5 rounded-2xl border-2 border-rose-300 shadow-sm cursor-pointer flex items-center gap-3"><div class="w-11 h-11 bg-amber-400 text-rose-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0"><i class="fa-solid fa-money-bill-transfer"></i></div><div class="truncate"><h4 class="text-xs sm:text-sm font-black text-amber-200">+ दुकानदार उधारी चुकाई दर्ज</h4><p class="text-[10px] text-rose-100/85 truncate">पॉपअप में खोलें</p></div></div>
         <div role="button" tabindex="0" onclick="openSettledKhataModal()" class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white p-3.5 rounded-2xl border-2 border-emerald-300 shadow-sm cursor-pointer flex items-center gap-3"><div class="w-11 h-11 bg-emerald-400 text-slate-950 rounded-xl flex items-center justify-center text-lg font-black shrink-0"><i class="fa-solid fa-circle-check"></i></div><div class="truncate"><h4 class="text-xs sm:text-sm font-black text-amber-200">चुकता खाते (Settled)</h4><p class="text-[10px] text-emerald-100/85 truncate">पॉपअप में खोलें</p></div></div>
+      </div>
+
+      <div class="bg-white/90 rounded-2xl border-2 border-indigo-200 p-3 flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="khataSearchInput" oninput="renderKhata()" placeholder="ग्राहक / दुकानदार नाम या फोन (हिंदी / Hinglish / English) खोजें..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-indigo-300 bg-white text-slate-800 font-semibold text-xs sm:text-sm outline-none focus:border-indigo-600" />
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -615,7 +643,7 @@
               <option value="शाम (Evening)">🌙 शाम (Evening)</option>
             </select>
           </div>
-          <button type="button" onclick="saveAllShiftTagLines()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm border border-emerald-300">
+          <button type="button" id="saveAllShiftBtn" onclick="saveAllShiftTagLines()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm border border-emerald-300">
             <i class="fa-solid fa-check-double mr-1"></i> सभी भरे हुए OK करें
           </button>
         </div>
@@ -708,7 +736,7 @@
     </div>
   </div>
 
-  <!-- 4. CATTLE MODAL (NO DAILY MILK FIELD) -->
+  <!-- 4. CATTLE MODAL -->
   <div id="cattleEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-amber-600 flex flex-col max-h-[96vh]">
       <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b"><h3 id="cattleModalHeaderTitle" class="font-black text-amber-300 text-base sm:text-lg">नया पशु प्रोफाइल जोड़ें</h3><button onclick="closeCattleModal()" class="w-10 h-10 rounded-full bg-rose-600 text-white font-black border border-rose-300">✕</button></div>
@@ -745,7 +773,7 @@
     </div>
   </div>
 
-  <!-- 10. GENDER-AWARE PROMOTE CALF MODAL (NO DAILY MILK FIELD) -->
+  <!-- 10. GENDER-AWARE PROMOTE CALF MODAL -->
   <div id="promoteCalfModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden border-4 border-amber-500">
       <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between"><div><h3 class="font-black text-amber-300 text-base sm:text-lg">बच्चा प्रमोट करें</h3><p class="text-xs text-slate-400" id="promoteCalfSubtitle"></p></div><button onclick="closePromoteCalfModal()" class="w-10 h-10 rounded-full bg-rose-600 text-white font-black">✕</button></div>
@@ -788,7 +816,7 @@
     </div>
   </div>
 
-  <!-- SETUP COST MODAL (DUAL RECOVERY: TOTAL SALES & NET PROFIT) -->
+  <!-- SETUP COST MODAL -->
   <div id="setupCostModal" class="fixed inset-0 bg-slate-950/80 z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-2xl border-4 border-amber-400 overflow-hidden">
       <div class="bg-slate-900 text-white p-4 flex justify-between items-center"><h3 class="font-black text-amber-300">लागत हिसाब (Dual Recovery)</h3><button onclick="closeSetupCostModal()" class="w-9 h-9 rounded-full bg-rose-600 text-white font-black">✕</button></div>
@@ -798,7 +826,6 @@
           <div class="bg-indigo-950 text-white p-3 rounded-xl"><span class="block text-indigo-200">कुल बिक्री (Milk + Animal)</span><b id="dispTotalSalesRev" class="text-base text-amber-300">₹0</b></div>
         </div>
 
-        <!-- 1. Overall / Net Profit Recovery -->
         <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2">
           <div class="flex justify-between items-center text-xs">
             <span class="font-black text-emerald-950">1. ओवरऑल / नेट बचत रिकवरी (बिक्री − खर्च)</span>
@@ -811,7 +838,6 @@
           <div class="w-full bg-emerald-200 rounded-full h-3 overflow-hidden"><div id="recoveryNetProgressBar" class="bg-emerald-600 h-full transition-all duration-300" style="width:0%"></div></div>
         </div>
 
-        <!-- 2. Sales-Only Recovery -->
         <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-300 space-y-2">
           <div class="flex justify-between items-center text-xs">
             <span class="font-black text-sky-950">2. कुल बिक्री के हिसाब से रिकवरी (Direct Sales)</span>
@@ -868,6 +894,7 @@
     let currentLang = localStorage.getItem('prajapati_current_lang') || 'hi';
     let recordFilterState = { milk: { mode: 'all', value: '' }, expense: { mode: 'all', value: '' } };
     let feedDeductionRunning = false;
+    let isSavingShiftBatch = false;
 
     const translations = {
       hi: { appTitle: "प्रजापति डेयरी फॉर्म", appSubtitle: "लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम", dailyReport: "दैनिक रिपोर्ट", setupCost: "लागत हिसाब", masterPdf: "संपूर्ण PDF", totalSummary: "कुल हिसाब", currentStatus: "वर्तमान स्थिति", csvBackup: "Excel / CSV बैकअप", jsonBackup: "JSON बैकअप डाउनलोड", bankUpi: "बैंक व UPI सेटिंग्स", changePin: "पासवर्ड बदलें", factoryReset: "फैक्ट्री रीसेट", logoModalTitle: "प्रजापति डेयरी फॉर्म लोगो", logoAdminOnlyHint: "केवल एडमिन ही लोगो बदल या हटा सकते हैं", btnNewLogo: "नया लोगो", btnDeleteLogo: "लोगो हटाएं", breedingAlertTitle: "पशु प्रजनन व गाभिन जांच अलर्ट", salaryAlertTitle: "मजदूर वेतन भुगतान चेतावनी", stockAlertTitle: "चारा खत्म होने की चेतावनी", snooze3h: "OK (3 घंटे बंद)", showcaseBadge: "शुद्धता • ताज़गी • विश्वसनीयता", showcaseDesc: "ताज़ा और शुद्ध दूध, देशी घी, पनीर, खोया/मावा व अन्य डेयरी उत्पादों के लिए आपका भरोसेमंद फार्म।", showcasePromise: "शुद्ध व स्वच्छ डेयरी उत्पाद", adminLoginBtn: "एडमिन लॉगिन करें", tabMilk: "उत्पाद व दूध बिक्री", tabExpense: "खर्च / खरीद", tabLabour: "मजदूर", tabCattle: "पशु व बछड़ा", tabStock: "चारा स्टॉक", tabKhata: "उधारी बहीखाता", statTodayProduced: "आज दूध निकला", statTodaySold: "आज बिका दूध", statTodayBalance: "बचा / उपयोग", buffaloMilkLabel: "🐃 भैंस का दूध (Buffalo)", cowMilkLabel: "🐄 गाय का दूध (Cow)", prodShort: "उत्पादन", soldShort: "बिक्री", remShort: "शेष", statTodaySaleAmt: "चुनी तिथि बिक्री:", statTodayCashDue: "जमा:", lblDueAmount: "उधारी ₹:", addMilkCardTitle: "+ नया दूध व डेयरी उत्पाद बिक्री दर्ज करें", addMilkCardSub: "पूरी पट्टी पर कहीं भी क्लिक करें — उपलब्ध दूध की सीमा के भीतर बिल बनेगा", openForm: "पॉपअप खोलें", shiftMilkBtn: "☀️🌙 पशुवार दूध लॉग (AM / PM)", leftoverMilkBtn: "🫗 बचा दूध (घर/फ्री)", leftoverMilkSub: "घर, मजदूर या जान-पहचान", leftoverLogHeading: "🫗 बचा हुआ दूध उपयोग / फ्री वितरण लॉग", shiftMilkSub: "पॉपअप में सुबह/शाम चुनें • सभी टैग लाइन से", salesRecords: "बिक्री रिकॉर्ड्स", fltToday: "आज", fltMonth: "महीना", addExpenseCardTitle: "+ नया फार्म खरीद व दैनिक खर्च दर्ज करें", expenseList: "खर्च सूची", addLabourCardTitle: "+ नया मजदूर / कर्मचारी प्रोफाइल जोड़ें", registeredLabour: "पंजीकृत मजदूर", btnCattleAdd: "+ नया पशु जोड़ें", btnCalfAdd: "+ बच्चा जन्म दर्ज करें", btnSellAnimal: "+ पशु बेचें", vetDirectoryBtn: "डॉक्टर संपर्क", lblReportPeriod: "रिपोर्ट अवधि चुनें", optAllTime: "पूरे समय की रिपोर्ट (All Time)", optSpecificMonth: "किसी खास महीने की रिपोर्ट (Specific Month)", btnCancel: "रद्द", btnPrintPdf: "PDF प्रिंट / सेव करें" },
@@ -926,9 +953,22 @@
       expAmount.value = salary || '';
     }
 
-    function normalizeSearchText(str) { let s = (str||'').toString().toLowerCase().trim(); const map = { 'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ए':'e','ऐ':'ai','ओ':'o','औ':'au','क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th','ड':'d','ढ':'dh','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ा':'a','ि':'i','ी':'ee','ु':'u','ू':'oo','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n' }; let lat = ''; for (const ch of s) lat += map[ch]||ch; return s + ' ' + lat.replace(/[^a-z0-9]/g, ''); }
-    const cleanKey = s => (s||'').toString().trim().toLowerCase();
-    const escAttr = s => String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
+    // Shared Hindi + Hinglish + English search logic
+    function normalizeSearchText(str) {
+      let s = (str || '').toString().toLowerCase().trim();
+      const map = { 'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ए':'e','ऐ':'ai','ओ':'o','औ':'au','क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th','ड':'d','ढ':'dh','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ा':'a','ि':'i','ी':'ee','ु':'u','ू':'oo','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n' };
+      let lat = '';
+      for (const ch of s) lat += map[ch] || ch;
+      return s + ' ' + lat.replace(/[^a-z0-9]/g, '');
+    }
+    const cleanKey = s => (s || '').toString().trim().toLowerCase();
+    const escAttr = s => String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
+
+    function matchesSearchQuery(rawQuery, fields) {
+      const q = normalizeSearchText(rawQuery || '').split(' ')[0];
+      if (!q) return true;
+      return fields.some(f => normalizeSearchText(f || '').includes(q) || cleanKey(f || '').includes(q));
+    }
 
     function onSelectOtherToggle(selectId, boxId) { const sel = document.getElementById(selectId), box = document.getElementById(boxId); if (sel && box) box.classList.toggle('hidden', sel.value !== '__custom__'); }
     function sendWhatsAppReceipt(phone, text) { const digits = (phone||'').replace(/\D/g,''); window.open(digits ? `https://wa.me/91${digits}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, '_blank'); }
@@ -995,7 +1035,7 @@
       }
     }
 
-    // ==================== SHIFT-WISE TAG-LINE MILK ENTRY ====================
+    // ==================== SHIFT-WISE TAG-LINE MILK ENTRY (BUG-FREE) ====================
     function openShiftAnimalMilkModal(shiftName) {
       if (!isAdmin) return alert("Admin only!");
       const chosenShift = shiftName || 'सुबह (Morning)';
@@ -1008,7 +1048,29 @@
     }
     function closeShiftAnimalMilkModal() { shiftAnimalMilkModal.classList.add('hidden'); }
 
+    function findExistingShiftLog(dateStr, shiftVal, animal) {
+      return shiftMilkLogs.find(l =>
+        l.date === dateStr &&
+        l.shift === shiftVal &&
+        ((animal.id && l.animalId === animal.id) || (animal.tag && cleanKey(l.tag) === cleanKey(animal.tag)))
+      );
+    }
+
+    function buildShiftLogPayload(dateStr, shiftVal, animal, qty, note) {
+      return {
+        date: dateStr,
+        shift: shiftVal,
+        animalId: animal.id,
+        tag: animal.tag || '-',
+        animalType: (animal.categoryType || '').includes('भैंस') ? 'buffalo' : 'cow',
+        qty,
+        note: (note || '').trim(),
+        timestamp: Date.now()
+      };
+    }
+
     function renderShiftTagLines() {
+      if (isSavingShiftBatch) return;
       const dateStr = shiftMilkDate.value || today;
       const shiftVal = shiftMilkShift.value || 'सुबह (Morning)';
       const activeCattle = cattleData.filter(c => !c.status || !c.status.includes('ड्राई'));
@@ -1021,7 +1083,7 @@
 
       shiftAnimalTagRows.innerHTML = list.map(c => {
         const isBuf = (c.categoryType || '').includes('भैंस');
-        const existing = shiftMilkLogs.find(l => l.date === dateStr && l.shift === shiftVal && (l.animalId === c.id || (l.tag && l.tag === c.tag)));
+        const existing = findExistingShiftLog(dateStr, shiftVal, c);
         const existingQty = existing ? existing.qty : '';
         const existingNote = existing ? (existing.note || '') : '';
         return `
@@ -1052,35 +1114,26 @@
       if (isNaN(qty) || qty < 0) return alert("कृपया सही दूध मात्रा (L) लिखें।");
       const dateStr = shiftMilkDate.value || today;
       const shiftVal = shiftMilkShift.value || 'सुबह (Morning)';
-      const animalType = (animal.categoryType || '').includes('भैंस') ? 'buffalo' : 'cow';
-      const existing = shiftMilkLogs.find(l => l.date === dateStr && l.shift === shiftVal && (l.animalId === animal.id || (l.tag && l.tag === animal.tag)));
-
-      const payload = {
-        date: dateStr,
-        shift: shiftVal,
-        animalId: animal.id,
-        tag: animal.tag || '-',
-        animalType,
-        qty,
-        note: (noteEl?.value || '').trim(),
-        timestamp: Date.now()
-      };
+      const existing = findExistingShiftLog(dateStr, shiftVal, animal);
+      const payload = buildShiftLogPayload(dateStr, shiftVal, animal, qty, noteEl?.value || '');
 
       const req = existing ? db.ref('daily_animal_milk_logs/' + existing.id).update(payload) : db.ref('daily_animal_milk_logs').push(payload);
       req.then(() => {
         renderShiftTagLines();
         renderShiftMilkHistory();
         renderMilkSummaryStats();
-      });
+      }).catch(err => alert("Save error: " + err.message));
     }
 
     async function saveAllShiftTagLines() {
+      if (isSavingShiftBatch) return;
+      const btn = document.getElementById('saveAllShiftBtn');
       const dateStr = shiftMilkDate.value || today;
       const shiftVal = shiftMilkShift.value || 'सुबह (Morning)';
       const activeCattle = cattleData.filter(c => !c.status || !c.status.includes('ड्राई'));
       const list = activeCattle.length ? activeCattle : cattleData;
-      let savedCount = 0;
 
+      const updates = [];
       for (const animal of list) {
         const qtyEl = document.getElementById('tagMilkQty_' + animal.id);
         const noteEl = document.getElementById('tagMilkNote_' + animal.id);
@@ -1088,26 +1141,27 @@
         if (raw === '') continue;
         const qty = parseFloat(raw);
         if (isNaN(qty) || qty < 0) continue;
-        const animalType = (animal.categoryType || '').includes('भैंस') ? 'buffalo' : 'cow';
-        const existing = shiftMilkLogs.find(l => l.date === dateStr && l.shift === shiftVal && (l.animalId === animal.id || (l.tag && l.tag === animal.tag)));
-        const payload = {
-          date: dateStr,
-          shift: shiftVal,
-          animalId: animal.id,
-          tag: animal.tag || '-',
-          animalType,
-          qty,
-          note: (noteEl?.value || '').trim(),
-          timestamp: Date.now()
-        };
-        if (existing) await db.ref('daily_animal_milk_logs/' + existing.id).update(payload);
-        else await db.ref('daily_animal_milk_logs').push(payload);
-        savedCount++;
+        const existing = findExistingShiftLog(dateStr, shiftVal, animal);
+        const payload = buildShiftLogPayload(dateStr, shiftVal, animal, qty, noteEl?.value || '');
+        updates.push(existing ? db.ref('daily_animal_milk_logs/' + existing.id).update(payload) : db.ref('daily_animal_milk_logs').push(payload));
       }
-      renderShiftTagLines();
-      renderShiftMilkHistory();
-      renderMilkSummaryStats();
-      alert(savedCount > 0 ? `${savedCount} पशुओं का दूध लॉग सेव हो गया!` : "कृपया कम से कम एक पशु की मात्रा भरें।");
+
+      if (!updates.length) return alert("कृपया कम से कम एक पशु की मात्रा भरें।");
+
+      isSavingShiftBatch = true;
+      if (btn) { btn.disabled = true; btn.innerText = 'सेव हो रहा है...'; }
+      try {
+        await Promise.all(updates);
+        alert(`${updates.length} पशुओं का दूध लॉग सेव हो गया!`);
+      } catch (err) {
+        alert("कुछ एंट्री सेव नहीं हो सकीं: " + err.message);
+      } finally {
+        isSavingShiftBatch = false;
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-check-double mr-1"></i> सभी भरे हुए OK करें'; }
+        renderShiftTagLines();
+        renderShiftMilkHistory();
+        renderMilkSummaryStats();
+      }
     }
 
     function deleteShiftMilkLog(id){if(!isAdmin)return;if(confirm("Delete?"))db.ref('daily_animal_milk_logs/'+id).remove();}
@@ -1259,12 +1313,17 @@
 
     function renderMilkSummaryStats(){const selDate=milkDate?.value||today,av=getMilkAvailabilityForDate(selDate);let saleRev=0,paidSum=0,dueSum=0,bufAmt=0,cowAmt=0;milkData.forEach(m=>{if(m.date===selDate){const name=m.itemName||'',amt=parseFloat(m.total)||0;if(name.includes('भैंस'))bufAmt+=amt;else if(name.includes('गाय'))cowAmt+=amt;saleRev+=amt;paidSum+=parseFloat(m.paidAmount)||0;dueSum+=parseFloat(m.dueAmount!=null?m.dueAmount:m.total)||0;}});const totalProd=av.bufProd+av.cowProd,totalSold=av.bufSold+av.cowSold,totalLeft=av.bufLeft+av.cowLeft;dispTodayProduced.innerText=totalProd.toFixed(1)+' L';dispTodaySold.innerText=totalSold.toFixed(1)+' L';dispTodayBalance.innerText=Math.max(0,totalProd-totalSold-totalLeft).toFixed(1)+' L';dispBuffaloProd.innerText=av.bufProd.toFixed(1)+' L';dispBuffaloSold.innerText=av.bufSold.toFixed(1)+' L';dispBuffaloRem.innerText=av.bufAvail.toFixed(1)+' L';dispBuffaloAmt.innerText='₹'+bufAmt.toLocaleString('en-IN');dispCowProd.innerText=av.cowProd.toFixed(1)+' L';dispCowSold.innerText=av.cowSold.toFixed(1)+' L';dispCowRem.innerText=av.cowAvail.toFixed(1)+' L';dispCowAmt.innerText='₹'+cowAmt.toLocaleString('en-IN');dispTodaySaleRevenue.innerText='₹'+saleRev.toLocaleString('en-IN');dispTodayPaidSum.innerText='₹'+paidSum.toLocaleString('en-IN');dispTodayDueSum.innerText='₹'+dueSum.toLocaleString('en-IN');leftoverMilkCount.innerText=leftoverMilkLogs.length;leftoverMilkList.innerHTML=leftoverMilkLogs.slice().reverse().slice(0,9).map(l=>`<div class="entry-shiny-card p-3 bg-white rounded-2xl flex justify-between items-center gap-2"><div><b>${escAttr(l.purpose)}</b><p class="text-[11px] text-slate-500">${l.date} • ${escAttr(l.labourName||l.note||l.milkType)}</p></div><div class="flex items-center gap-1.5"><b class="text-teal-800">${l.qty} L</b><button type="button" onclick="deleteLeftoverMilk('${l.id}')" class="w-7 h-7 rounded-lg bg-rose-100 text-rose-800 border border-rose-300"><i class="fa-solid fa-trash text-[10px]"></i></button></div></div>`).join('')||'<div class="col-span-full text-center text-slate-400 py-3">No records</div>';}
 
-    function filterRecordsByState(list,section){const st=recordFilterState[section];let out=list;if(st&&st.mode!=='all'&&st.value)out=(st.mode==='today'||st.mode==='customDate')?out.filter(i=>i.date===st.value):out.filter(i=>(i.date||'').startsWith(st.value));if(section==='milk'){const q=normalizeSearchText(milkSearchInput?.value||'').split(' ')[0];if(q)out=out.filter(m=>normalizeSearchText(m.customer).includes(q)||cleanKey(m.customerPhone||lookupSavedPhoneByName(m.customer)).includes(q)||normalizeSearchText(m.itemName).includes(q));}return out;}
+    function filterRecordsByState(list,section){const st=recordFilterState[section];let out=list;if(st&&st.mode!=='all'&&st.value)out=(st.mode==='today'||st.mode==='customDate')?out.filter(i=>i.date===st.value):out.filter(i=>(i.date||'').startsWith(st.value));if(section==='milk'){const q=milkSearchInput?.value||'';if(q.trim())out=out.filter(m=>matchesSearchQuery(q,[m.customer,m.customerPhone||lookupSavedPhoneByName(m.customer),m.itemName,m.shift]));}return out;}
+
     function renderMilk(){if(!isAdmin)return;const list=filterRecordsByState(milkData,'milk');milkHeadingList.innerHTML=list.length?list.map(x=>{const due=parseFloat(x.dueAmount)||0;return `<div onclick="openEntryDetail('milk','${x.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer space-y-2"><div class="flex justify-between items-start gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(x.customer)} ${x.proofPic?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(x.itemName||'दूध')} • ${x.qty} × ₹${x.rate}</p></div><div class="text-right shrink-0"><span class="font-black text-slate-950 text-base block">₹${x.total}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${due>0?'bg-rose-100 text-rose-800':'bg-emerald-200 text-emerald-950'}">${due>0?'Due ₹'+due:'Paid ✓'}</span></div></div><div class="pt-2 border-t border-amber-200/80 flex justify-between items-center text-[11px] text-slate-600"><span>${x.date}</span><span>›</span></div></div>`;}).join(''):'<div class="col-span-full text-center text-xs text-slate-500 py-6">No records</div>';milkRecordCount.innerText=`${list.length}/${milkData.length}`;renderMilkSummaryStats();}
-    function renderExpense(){if(!isAdmin)return;const list=filterRecordsByState(expenseData,'expense');expenseHeadingList.innerHTML=list.length?list.map(x=>{const due=parseFloat(x.dueAmount)||0;return `<div onclick="openEntryDetail('expense','${x.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer space-y-2"><div class="flex justify-between items-start gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(x.detail)} ${x.proofPic?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(x.vendorName||x.category)}</p></div><div class="text-right shrink-0"><span class="font-black text-purple-950 text-base block">₹${x.amount}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${due>0?'bg-rose-100 text-rose-800':'bg-emerald-200 text-emerald-950'}">${due>0?'Due ₹'+due:'Paid ✓'}</span></div></div><div class="pt-2 border-t border-amber-200/80 flex justify-between items-center text-[11px] text-slate-600"><span>${x.date}</span><span>›</span></div></div>`;}).join(''):'<div class="col-span-full text-center text-xs text-slate-500 py-6">No records</div>';expRecordCount.innerText=`${list.length}/${expenseData.length}`;}
-    function renderLabour(){if(!isAdmin)return;labourHeadingList.innerHTML=labourProfiles.map(l=>{const avatar=l.photo?`<img src="${escAttr(l.photo)}" onclick="event.stopPropagation(); openProofImageModal('${escAttr(l.photo)}','${escAttr(l.name)}')" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shrink-0 cursor-pointer shadow" />`:`<div class="w-14 h-14 rounded-2xl bg-cyan-200 text-cyan-950 font-black flex items-center justify-center text-xl border-2 border-amber-400 shrink-0"><i class="fa-solid fa-user"></i></div>`;const hist=getLabourHistory(l);return `<div onclick="openEntryDetail('labour','${l.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${avatar}<div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(l.name)}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(l.phone)} • ${hist.length}</p><span class="inline-block mt-1 text-xs font-black bg-emerald-700 text-white px-2.5 py-0.5 rounded-full">₹${l.salary}</span></div></div><span>›</span></div>`;}).join('');labourRecordCount.innerText=labourProfiles.length;}
-    function renderCattleLists(){if(!isAdmin)return;buffaloHeadingList.innerHTML='';cowHeadingList.innerHTML='';cattleData.forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const lifeCount=getAnimalLifeHistory(c).length;target.innerHTML+=`<div onclick="openEntryDetail('cattle','${c.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900">#${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(c.breed)} • ${escAttr(c.status||'')} • ${lifeCount}</p>${c.sellerName?`<p class="text-[11px] text-amber-900 font-bold truncate">${escAttr(c.sellerName)} ${c.sellerPhone?'('+escAttr(c.sellerPhone)+')':''}</p>`:''}</div><span>›</span></div>`;});calfData.forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const g=(c.gender||'').toLowerCase(),isMale=g.includes('male')||g.includes('कटड़ा')||g.includes('बछड़ा');target.innerHTML+=`<div onclick="openEntryDetail('calf','${c.id}')" class="entry-shiny-card bg-blue-50/60 p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div><h4 class="font-black text-blue-950">👶 #${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-blue-800 font-semibold">${escAttr(c.gender)} • #${escAttr(c.motherTag||'-')}</p></div><button type="button" onclick="event.stopPropagation(); openPromoteCalfModal('${c.id}')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1.5 rounded-xl border border-amber-500 shrink-0">${isMale?'🐂 Male':'🐄'}</button></div>`;});populateExpenseTagDropdown();populateSellDropdown();}
-    function renderStock(){if(!isAdmin)return;stockHeadingList.innerHTML=stockData.map(s=>{const qty=parseFloat(s.qty)||0,daily=parseFloat(s.dailyUse)||0;const daysLeft=daily>0?Math.floor(qty/daily):null;const badge=daysLeft!==null?`<span class="text-[10px] font-black px-2 py-0.5 rounded-full ${daysLeft<=3?'bg-rose-100 text-rose-800':'bg-emerald-100 text-emerald-900'}">${daysLeft}d left</span>`:'';return `<div onclick="openEntryDetail('stock','${s.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl flex justify-between items-center cursor-pointer gap-2"><div class="min-w-0"><b>${escAttr(s.name)} ${s.photo?'📸':''}</b><p class="text-xs text-slate-500">खपत: ${daily}/दिन • ${badge}</p><p class="text-[10px] text-slate-400">अंतिम कटौती: ${escAttr(s.lastAutoDeductDate||'-')}</p></div><b class="text-sm text-slate-950 shrink-0">${qty} ${escAttr(s.unit)}</b></div>`;}).join('')||'<div class="col-span-full text-center text-xs text-slate-400 py-5">कोई स्टॉक नहीं</div>';stockRecordCount.innerText=stockData.length;}
+
+    function renderExpense(){if(!isAdmin)return;const q=expenseSearchInput?.value||'';const list=filterRecordsByState(expenseData,'expense').filter(x=>matchesSearchQuery(q,[x.detail,x.vendorName,x.vendorPhone,x.category,x.animalTag,x.paymentMode]));expenseHeadingList.innerHTML=list.length?list.map(x=>{const due=parseFloat(x.dueAmount)||0;return `<div onclick="openEntryDetail('expense','${x.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer space-y-2"><div class="flex justify-between items-start gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(x.detail)} ${x.proofPic?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(x.vendorName||x.category)}</p></div><div class="text-right shrink-0"><span class="font-black text-purple-950 text-base block">₹${x.amount}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${due>0?'bg-rose-100 text-rose-800':'bg-emerald-200 text-emerald-950'}">${due>0?'Due ₹'+due:'Paid ✓'}</span></div></div><div class="pt-2 border-t border-amber-200/80 flex justify-between items-center text-[11px] text-slate-600"><span>${x.date}</span><span>›</span></div></div>`;}).join(''):'<div class="col-span-full text-center text-xs text-slate-500 py-6">No records</div>';expRecordCount.innerText=`${list.length}/${expenseData.length}`;}
+
+    function renderLabour(){if(!isAdmin)return;const q=labourSearchInput?.value||'';const list=labourProfiles.filter(l=>matchesSearchQuery(q,[l.name,l.phone,l.salary]));labourHeadingList.innerHTML=list.length?list.map(l=>{const avatar=l.photo?`<img src="${escAttr(l.photo)}" onclick="event.stopPropagation(); openProofImageModal('${escAttr(l.photo)}','${escAttr(l.name)}')" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shrink-0 cursor-pointer shadow" />`:`<div class="w-14 h-14 rounded-2xl bg-cyan-200 text-cyan-950 font-black flex items-center justify-center text-xl border-2 border-amber-400 shrink-0"><i class="fa-solid fa-user"></i></div>`;const hist=getLabourHistory(l);return `<div onclick="openEntryDetail('labour','${l.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${avatar}<div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(l.name)}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(l.phone)} • ${hist.length}</p><span class="inline-block mt-1 text-xs font-black bg-emerald-700 text-white px-2.5 py-0.5 rounded-full">₹${l.salary}</span></div></div><span>›</span></div>`;}).join(''):'<div class="col-span-full text-center text-xs text-slate-400 py-5">कोई मजदूर नहीं</div>';labourRecordCount.innerText=`${list.length}/${labourProfiles.length}`;}
+
+    function renderCattleLists(){if(!isAdmin)return;const q=cattleSearchInput?.value||'';buffaloHeadingList.innerHTML='';cowHeadingList.innerHTML='';cattleData.filter(c=>matchesSearchQuery(q,[c.tag,c.breed,c.categoryType,c.status,c.pregStatus,c.sellerName,c.sellerPhone])).forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const lifeCount=getAnimalLifeHistory(c).length;target.innerHTML+=`<div onclick="openEntryDetail('cattle','${c.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900">#${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(c.breed)} • ${escAttr(c.status||'')} • ${lifeCount}</p>${c.sellerName?`<p class="text-[11px] text-amber-900 font-bold truncate">${escAttr(c.sellerName)} ${c.sellerPhone?'('+escAttr(c.sellerPhone)+')':''}</p>`:''}</div><span>›</span></div>`;});calfData.filter(c=>matchesSearchQuery(q,[c.tag,c.gender,c.categoryType,c.motherTag])).forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const g=(c.gender||'').toLowerCase(),isMale=g.includes('male')||g.includes('कटड़ा')||g.includes('बछड़ा');target.innerHTML+=`<div onclick="openEntryDetail('calf','${c.id}')" class="entry-shiny-card bg-blue-50/60 p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div><h4 class="font-black text-blue-950">👶 #${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-blue-800 font-semibold">${escAttr(c.gender)} • #${escAttr(c.motherTag||'-')}</p></div><button type="button" onclick="event.stopPropagation(); openPromoteCalfModal('${c.id}')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1.5 rounded-xl border border-amber-500 shrink-0">${isMale?'🐂 Male':'🐄'}</button></div>`;});populateExpenseTagDropdown();populateSellDropdown();}
+
+    function renderStock(){if(!isAdmin)return;const q=stockSearchInput?.value||'';const list=stockData.filter(s=>matchesSearchQuery(q,[s.name,s.unit,s.dailyUse]));stockHeadingList.innerHTML=list.map(s=>{const qty=parseFloat(s.qty)||0,daily=parseFloat(s.dailyUse)||0;const daysLeft=daily>0?Math.floor(qty/daily):null;const badge=daysLeft!==null?`<span class="text-[10px] font-black px-2 py-0.5 rounded-full ${daysLeft<=3?'bg-rose-100 text-rose-800':'bg-emerald-100 text-emerald-900'}">${daysLeft}d left</span>`:'';return `<div onclick="openEntryDetail('stock','${s.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl flex justify-between items-center cursor-pointer gap-2"><div class="min-w-0"><b>${escAttr(s.name)} ${s.photo?'📸':''}</b><p class="text-xs text-slate-500">खपत: ${daily}/दिन • ${badge}</p><p class="text-[10px] text-slate-400">अंतिम कटौती: ${escAttr(s.lastAutoDeductDate||'-')}</p></div><b class="text-sm text-slate-950 shrink-0">${qty} ${escAttr(s.unit)}</b></div>`;}).join('')||'<div class="col-span-full text-center text-xs text-slate-400 py-5">कोई स्टॉक नहीं</div>';stockRecordCount.innerText=`${list.length}/${stockData.length}`;}
 
     function openPromoteCalfModal(calfId){const calf=calfData.find(c=>c.id===calfId);if(!calf)return;const g=(calf.gender||'').toLowerCase(),isMale=g.includes('male')||g.includes('कटड़ा')||g.includes('बछड़ा'),isBuf=(calf.categoryType||'').includes('भैंस');promoteCalfId.value=calfId;promoteCalfIsMale.value=String(isMale);promoteNewTag.value=calf.tag||'';promoteCalfSubtitle.innerText=`${calf.gender} • #${calf.motherTag||'-'}`;if(isMale){promoteNewCategoryType.innerHTML=isBuf?'<option value="भैंस (प्रजनन सांड / Bull)">भैंस (Bull)</option><option value="भैंस (कामकाजी / अन्य)">भैंस (Other)</option>':'<option value="गाय (बैल / Bullock)">गाय (Bullock)</option><option value="गाय (प्रजनन सांड / Bull)">गाय (Bull)</option>';promoteFemaleFields.classList.add('hidden');promoteMaleFields.classList.remove('hidden');}else{promoteNewCategoryType.innerHTML='<option value="भैंस (Buffalo)">भैंस (Buffalo)</option><option value="गाय (Cow)">गाय (Cow)</option>';promoteNewCategoryType.value=isBuf?'भैंस (Buffalo)':'गाय (Cow)';promoteFemaleFields.classList.remove('hidden');promoteMaleFields.classList.add('hidden');}adjustPromoteBreedOptions();promoteCalfModal.classList.remove('hidden');}
     function closePromoteCalfModal(){promoteCalfModal.classList.add('hidden');}
@@ -1297,7 +1356,7 @@
     function addVendorPaymentSettlement(e){e.preventDefault();const mode=vendorPayMode.value==='__custom__'?(vendorCustomPayName.value.trim()||'Other'):vendorPayMode.value;db.ref('expense_records').push({date:vendorPayDate.value||today,category:'दुकानदार उधारी चुकाई (Vendor Paid)',vendorName:vendorPayName.value.trim(),detail:'उधारी चुकाई',amount:parseFloat(vendorPayAmount.value)||0,paidAmount:parseFloat(vendorPayAmount.value)||0,dueAmount:0,paymentMode:mode,isVendorSettlement:true,timestamp:Date.now()}).then(()=>{closeVendorPaymentModal();alert("Saved!");});}
 
     function computeKhataMaps(){const custMap={},origCust={},vendMap={},origVend={};milkData.forEach(m=>{const k=cleanKey(m.customer);if(!k)return;origCust[k]=m.customer;custMap[k]=(custMap[k]||0)+(parseFloat(m.dueAmount!=null?m.dueAmount:m.total)||0);});customerPayments.forEach(p=>{const k=cleanKey(p.name);if(!k)return;custMap[k]=(custMap[k]||0)-(parseFloat(p.amount)||0);});expenseData.forEach(e=>{const v=e.vendorName||'अन्य';const k=cleanKey(v);origVend[k]=v;const isP=e.isVendorSettlement||e.category?.includes('चुकाई');if(isP)vendMap[k]=(vendMap[k]||0)-(parseFloat(e.amount)||0);else vendMap[k]=(vendMap[k]||0)+(parseFloat(e.dueAmount)||0);});return{custMap,origCust,vendMap,origVend};}
-    function renderKhata(){const{custMap,origCust,vendMap,origVend}=computeKhataMaps();let rec=0,pay=0;const cKeys=Object.keys(custMap).filter(k=>custMap[k]>0);cKeys.forEach(k=>rec+=custMap[k]);const vKeys=Object.keys(vendMap).filter(k=>vendMap[k]>0);vKeys.forEach(k=>pay+=vendMap[k]);khataTotalReceivable.innerText='₹'+rec;khataTotalPayable.innerText='₹'+pay;khataNetBalance.innerText=(rec-pay>=0?'+₹':'-₹')+Math.abs(rec-pay);khataCustomerCount.innerText=cKeys.length;khataVendorCount.innerText=vKeys.length;khataCustomerList.innerHTML=cKeys.map(k=>{const ph=lookupSavedPhoneByName(origCust[k]);const msg=`*🥛 प्रजापति डेयरी फॉर्म*\nग्राहक: ${origCust[k]}\nशेष बकाया: ₹${custMap[k]}`;return `<div data-name="${escAttr(origCust[k])}" data-bal="${custMap[k]}" data-phone="${escAttr(ph)}" data-msg="${escAttr(msg)}" onclick="openKhataFromEl(this)" class="entry-shiny-card p-3.5 bg-white rounded-2xl flex justify-between items-center cursor-pointer"><div><b class="text-base">${escAttr(origCust[k])}</b><p class="text-xs text-slate-500">${escAttr(ph||'No Phone')}</p></div><span class="font-black text-rose-700 text-base">₹${custMap[k]}</span></div>`;}).join('')||'<div class="text-xs text-slate-400 text-center py-3">None</div>';khataVendorList.innerHTML=vKeys.map(k=>{const ph=lookupSavedPhoneByName(origVend[k]);const msg=`*🏪 प्रजापति डेयरी फॉर्म*\nदुकानदार: ${origVend[k]}\nदेना शेष: ₹${vendMap[k]}`;return `<div data-name="${escAttr(origVend[k])}" data-bal="${vendMap[k]}" data-phone="${escAttr(ph)}" data-msg="${escAttr(msg)}" onclick="openKhataFromEl(this)" class="entry-shiny-card p-3.5 bg-white rounded-2xl flex justify-between items-center cursor-pointer"><div><b class="text-base">${escAttr(origVend[k])}</b><p class="text-xs text-slate-500">${escAttr(ph||'No Phone')}</p></div><span class="font-black text-rose-700 text-base">₹${vendMap[k]}</span></div>`;}).join('')||'<div class="text-xs text-slate-400 text-center py-3">None</div>';}
+    function renderKhata(){const q=khataSearchInput?.value||'';const{custMap,origCust,vendMap,origVend}=computeKhataMaps();let rec=0,pay=0;const allC=Object.keys(custMap).filter(k=>custMap[k]>0);allC.forEach(k=>rec+=custMap[k]);const allV=Object.keys(vendMap).filter(k=>vendMap[k]>0);allV.forEach(k=>pay+=vendMap[k]);const cKeys=allC.filter(k=>matchesSearchQuery(q,[origCust[k],lookupSavedPhoneByName(origCust[k])]));const vKeys=allV.filter(k=>matchesSearchQuery(q,[origVend[k],lookupSavedPhoneByName(origVend[k])]));khataTotalReceivable.innerText='₹'+rec;khataTotalPayable.innerText='₹'+pay;khataNetBalance.innerText=(rec-pay>=0?'+₹':'-₹')+Math.abs(rec-pay);khataCustomerCount.innerText=`${cKeys.length}/${allC.length}`;khataVendorCount.innerText=`${vKeys.length}/${allV.length}`;khataCustomerList.innerHTML=cKeys.map(k=>{const ph=lookupSavedPhoneByName(origCust[k]);const msg=`*🥛 प्रजापति डेयरी फॉर्म*\nग्राहक: ${origCust[k]}\nशेष बकाया: ₹${custMap[k]}`;return `<div data-name="${escAttr(origCust[k])}" data-bal="${custMap[k]}" data-phone="${escAttr(ph)}" data-msg="${escAttr(msg)}" onclick="openKhataFromEl(this)" class="entry-shiny-card p-3.5 bg-white rounded-2xl flex justify-between items-center cursor-pointer"><div><b class="text-base">${escAttr(origCust[k])}</b><p class="text-xs text-slate-500">${escAttr(ph||'No Phone')}</p></div><span class="font-black text-rose-700 text-base">₹${custMap[k]}</span></div>`;}).join('')||'<div class="text-xs text-slate-400 text-center py-3">None</div>';khataVendorList.innerHTML=vKeys.map(k=>{const ph=lookupSavedPhoneByName(origVend[k]);const msg=`*🏪 प्रजापति डेयरी फॉर्म*\nदुकानदार: ${origVend[k]}\nदेना शेष: ₹${vendMap[k]}`;return `<div data-name="${escAttr(origVend[k])}" data-bal="${vendMap[k]}" data-phone="${escAttr(ph)}" data-msg="${escAttr(msg)}" onclick="openKhataFromEl(this)" class="entry-shiny-card p-3.5 bg-white rounded-2xl flex justify-between items-center cursor-pointer"><div><b class="text-base">${escAttr(origVend[k])}</b><p class="text-xs text-slate-500">${escAttr(ph||'No Phone')}</p></div><span class="font-black text-rose-700 text-base">₹${vendMap[k]}</span></div>`;}).join('')||'<div class="text-xs text-slate-400 text-center py-3">None</div>';}
     function openKhataFromEl(el){universalModalTitle.innerText=el.getAttribute('data-name');universalModalSub.innerText='Khata';universalModalContent.innerHTML=buildDetailModalHtml({rows:[{label:'Name',value:el.getAttribute('data-name')},{label:'Phone',value:el.getAttribute('data-phone')||'-'},{label:'Balance',value:'₹'+el.getAttribute('data-bal')}],phone:el.getAttribute('data-phone'),receiptText:el.getAttribute('data-msg')});universalDetailModal.classList.remove('hidden');}
 
     function calcMilkTotal(){milkTotal.value='₹ '+((parseFloat(milkQty.value)||0)*(parseFloat(milkRate.value)||0)).toFixed(2);calcDueOnSale();}
@@ -1318,7 +1377,6 @@
     function openProofImageModal(src,title){proofModalImg.src=src;proofModalTitle.innerText=title;proofImageModal.classList.remove('hidden');}
     function closeProofImageModal(){proofImageModal.classList.add('hidden');}
 
-    // ==================== COMPLETE MASTER PDF ====================
     function openPdfReportModal(){if(!isAdmin)return alert("Admin only!");pdfScopeSelect.value='all';pdfMonthInput.value=currentMonthPrefix;togglePdfMonthInput();pdfReportModal.classList.remove('hidden');}
     function closePdfReportModal(){pdfReportModal.classList.add('hidden');}
     function togglePdfMonthInput(){pdfMonthBox.classList.toggle('hidden',pdfScopeSelect.value!=='month');}
@@ -1347,68 +1405,26 @@
           <p style="background:#f8fafc;padding:6px 8px;border:1px solid #cbd5e1;">
             <b>दूध बिक्री:</b> ${totM.toFixed(1)} L | <b>बिक्री आमदनी:</b> ₹${totR.toFixed(0)} | <b>खर्च:</b> ₹${totE.toFixed(0)} | <b>बचत:</b> ₹${(totR-totE).toFixed(0)} | <b>सेटअप लागत:</b> ₹${setupTotal.toFixed(0)}
           </p>
-
           <h3>१. बिक्री (${mList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>तारीख</th><th>ग्राहक</th><th>उत्पाद</th><th>मात्रा</th><th>कुल</th><th>उधारी</th></tr>
-            ${mList.map(m=>`<tr><td>${m.date}</td><td>${escAttr(m.customer)}</td><td>${escAttr(m.itemName||'')}</td><td>${m.qty}</td><td>₹${m.total}</td><td>₹${m.dueAmount||0}</td></tr>`).join('')||'<tr><td colspan="6">-</td></tr>'}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>तारीख</th><th>ग्राहक</th><th>उत्पाद</th><th>मात्रा</th><th>कुल</th><th>उधारी</th></tr>${mList.map(m=>`<tr><td>${m.date}</td><td>${escAttr(m.customer)}</td><td>${escAttr(m.itemName||'')}</td><td>${m.qty}</td><td>₹${m.total}</td><td>₹${m.dueAmount||0}</td></tr>`).join('')||'<tr><td colspan="6">-</td></tr>'}</table>
           <h3>२. खर्च (${eList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>तारीख</th><th>श्रेणी</th><th>नाम</th><th>विवरण</th><th>रकम</th></tr>
-            ${eList.map(e=>`<tr><td>${e.date}</td><td>${escAttr(e.category)}</td><td>${escAttr(e.vendorName||'-')}</td><td>${escAttr(e.detail)}</td><td>₹${e.amount}</td></tr>`).join('')||'<tr><td colspan="5">-</td></tr>'}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>तारीख</th><th>श्रेणी</th><th>नाम</th><th>विवरण</th><th>रकम</th></tr>${eList.map(e=>`<tr><td>${e.date}</td><td>${escAttr(e.category)}</td><td>${escAttr(e.vendorName||'-')}</td><td>${escAttr(e.detail)}</td><td>₹${e.amount}</td></tr>`).join('')||'<tr><td colspan="5">-</td></tr>'}</table>
           <h3>३. पशुवार दूध लॉग (${sList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>तारीख</th><th>शिफ्ट</th><th>टैग</th><th>मात्रा</th><th>नोट</th></tr>
-            ${sList.map(s=>`<tr><td>${s.date}</td><td>${escAttr(s.shift)}</td><td>#${escAttr(s.tag)}</td><td>${s.qty} L</td><td>${escAttr(s.note||'')}</td></tr>`).join('')||'<tr><td colspan="5">-</td></tr>'}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>तारीख</th><th>शिफ्ट</th><th>टैग</th><th>मात्रा</th><th>नोट</th></tr>${sList.map(s=>`<tr><td>${s.date}</td><td>${escAttr(s.shift)}</td><td>#${escAttr(s.tag)}</td><td>${s.qty} L</td><td>${escAttr(s.note||'')}</td></tr>`).join('')||'<tr><td colspan="5">-</td></tr>'}</table>
           <h3>४. बचा/फ्री दूध (${lList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>तारीख</th><th>उपयोग</th><th>नाम</th><th>मात्रा</th></tr>
-            ${lList.map(l=>`<tr><td>${l.date}</td><td>${escAttr(l.purpose)}</td><td>${escAttr(l.labourName||l.note||'-')}</td><td>${l.qty} L</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>तारीख</th><th>उपयोग</th><th>नाम</th><th>मात्रा</th></tr>${lList.map(l=>`<tr><td>${l.date}</td><td>${escAttr(l.purpose)}</td><td>${escAttr(l.labourName||l.note||'-')}</td><td>${l.qty} L</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}</table>
           <h3>५. ग्राहक जमा (${pList.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>तारीख</th><th>ग्राहक</th><th>माध्यम</th><th>रकम</th></tr>
-            ${pList.map(p=>`<tr><td>${p.date}</td><td>${escAttr(p.name)}</td><td>${escAttr(p.mode)}</td><td>₹${p.amount}</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>तारीख</th><th>ग्राहक</th><th>माध्यम</th><th>रकम</th></tr>${pList.map(p=>`<tr><td>${p.date}</td><td>${escAttr(p.name)}</td><td>${escAttr(p.mode)}</td><td>₹${p.amount}</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}</table>
           <h3>६. पशु सूची (${cattleData.length}) व बछड़ा (${calfData.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>वर्ग</th><th>टैग</th><th>नस्ल</th><th>स्थिति</th><th>गर्भ</th><th>सेलर</th></tr>
-            ${cattleData.map(c=>`<tr><td>${escAttr(c.categoryType)}</td><td>#${escAttr(c.tag)}</td><td>${escAttr(c.breed||'')}</td><td>${escAttr(c.status||'')}</td><td>${escAttr(c.pregStatus||'')}</td><td>${escAttr(c.sellerName||'-')}</td></tr>`).join('')}
-            ${calfData.map(c=>`<tr><td>बच्चा</td><td>👶 #${escAttr(c.tag)}</td><td>${escAttr(c.gender||'')}</td><td>माता #${escAttr(c.motherTag||'-')}</td><td>${c.birthDate||'-'}</td><td>-</td></tr>`).join('')}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>वर्ग</th><th>टैग</th><th>नस्ल</th><th>स्थिति</th><th>गर्भ</th><th>सेलर</th></tr>${cattleData.map(c=>`<tr><td>${escAttr(c.categoryType)}</td><td>#${escAttr(c.tag)}</td><td>${escAttr(c.breed||'')}</td><td>${escAttr(c.status||'')}</td><td>${escAttr(c.pregStatus||'')}</td><td>${escAttr(c.sellerName||'-')}</td></tr>`).join('')}${calfData.map(c=>`<tr><td>बच्चा</td><td>👶 #${escAttr(c.tag)}</td><td>${escAttr(c.gender||'')}</td><td>माता #${escAttr(c.motherTag||'-')}</td><td>${c.birthDate||'-'}</td><td>-</td></tr>`).join('')}</table>
           <h3>७. मजदूर प्रोफाइल (${labourProfiles.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>नाम</th><th>फोन</th><th>वेतन</th><th>जॉइनिंग</th></tr>
-            ${labourProfiles.map(l=>`<tr><td>${escAttr(l.name)}</td><td>${escAttr(l.phone||'')}</td><td>₹${l.salary}</td><td>${l.joinDate||'-'}</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>नाम</th><th>फोन</th><th>वेतन</th><th>जॉइनिंग</th></tr>${labourProfiles.map(l=>`<tr><td>${escAttr(l.name)}</td><td>${escAttr(l.phone||'')}</td><td>₹${l.salary}</td><td>${l.joinDate||'-'}</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}</table>
           <h3>८. चारा व दाना स्टॉक (${stockData.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>नाम</th><th>मात्रा</th><th>दैनिक खपत</th><th>अंतिम कटौती</th></tr>
-            ${stockData.map(s=>`<tr><td>${escAttr(s.name)}</td><td>${s.qty} ${escAttr(s.unit)}</td><td>${s.dailyUse}/दिन</td><td>${s.lastAutoDeductDate||'-'}</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>नाम</th><th>मात्रा</th><th>दैनिक खपत</th><th>अंतिम कटौती</th></tr>${stockData.map(s=>`<tr><td>${escAttr(s.name)}</td><td>${s.qty} ${escAttr(s.unit)}</td><td>${s.dailyUse}/दिन</td><td>${s.lastAutoDeductDate||'-'}</td></tr>`).join('')||'<tr><td colspan="4">-</td></tr>'}</table>
           <h3>९. उधारी बहीखाता (ग्राहक: ${cKeys.length} | दुकानदार: ${vKeys.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>प्रकार</th><th>नाम</th><th>बकाया ₹</th></tr>
-            ${cKeys.map(k=>`<tr><td>ग्राहक (लेना है)</td><td>${escAttr(origCust[k])}</td><td>₹${custMap[k]}</td></tr>`).join('')}
-            ${vKeys.map(k=>`<tr><td>दुकानदार (देना है)</td><td>${escAttr(origVend[k])}</td><td>₹${vendMap[k]}</td></tr>`).join('')}
-          </table>
-
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;"><tr style="background:#f1f5f9;"><th>प्रकार</th><th>नाम</th><th>बकाया ₹</th></tr>${cKeys.map(k=>`<tr><td>ग्राहक (लेना है)</td><td>${escAttr(origCust[k])}</td><td>₹${custMap[k]}</td></tr>`).join('')}${vKeys.map(k=>`<tr><td>दुकानदार (देना है)</td><td>${escAttr(origVend[k])}</td><td>₹${vendMap[k]}</td></tr>`).join('')}</table>
           <h3>१०. बेचे गए पशु (${aSaleList.length}) व डॉक्टर (${vetDoctors.length})</h3>
-          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;">
-            <tr style="background:#f1f5f9;"><th>तारीख</th><th>खरीदार</th><th>रकम</th><th>प्राप्त</th><th>बकाया</th></tr>
-            ${aSaleList.map(a=>`<tr><td>${a.date}</td><td>${escAttr(a.buyer||'')}</td><td>₹${a.amount||0}</td><td>₹${a.paid||0}</td><td>₹${a.due||0}</td></tr>`).join('')||'<tr><td colspan="5">-</td></tr>'}
-          </table>
+          <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;"><tr style="background:#f1f5f9;"><th>तारीख</th><th>खरीदार</th><th>रकम</th><th>प्राप्त</th><th>बकाया</th></tr>${aSaleList.map(a=>`<tr><td>${a.date}</td><td>${escAttr(a.buyer||'')}</td><td>₹${a.amount||0}</td><td>₹${a.paid||0}</td><td>₹${a.due||0}</td></tr>`).join('')||'<tr><td colspan="5">-</td></tr>'}</table>
           <p style="margin-top:6px;"><b>डॉक्टर संपर्क:</b> ${vetDoctors.map(d=>`${escAttr(d.name)} (${escAttr(d.phone||'')})`).join(', ')||'-'}</p>
         </div>
       `;
