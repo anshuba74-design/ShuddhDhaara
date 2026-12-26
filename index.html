@@ -25,7 +25,6 @@
     button,
     a.rounded-lg,
     label.cursor-pointer {
-      border-width: 1.5px !important;
       box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
       transition: all 0.18s ease;
     }
@@ -269,24 +268,24 @@
 
   <!-- ADMIN DASHBOARD -->
   <main id="adminDashboardMain" class="max-w-6xl mx-auto px-3 sm:px-5 mt-3 hidden no-print relative z-10">
-    <!-- SQUARE SHAPE TABS -->
-    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pb-2">
-      <button onclick="switchTab('milk')" id="tabMilkBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border text-center px-2">
+    <!-- 6 THICK & COLOURFUL BORDER TABS -->
+    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 pb-2">
+      <button onclick="switchTab('milk')" id="tabMilkBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border-[3px] text-center px-2">
         <i class="fa-solid fa-bottle-droplet text-lg sm:text-xl"></i><span data-i18n="tabMilk" class="leading-tight">उत्पाद व दूध बिक्री</span>
       </button>
-      <button onclick="switchTab('expense')" id="tabExpenseBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border text-center px-2">
+      <button onclick="switchTab('expense')" id="tabExpenseBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border-[3px] text-center px-2">
         <i class="fa-solid fa-wallet text-lg sm:text-xl"></i><span data-i18n="tabExpense" class="leading-tight">खर्च / खरीद</span>
       </button>
-      <button onclick="switchTab('labour')" id="tabLabourBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border text-center px-2">
+      <button onclick="switchTab('labour')" id="tabLabourBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border-[3px] text-center px-2">
         <i class="fa-solid fa-user-group text-lg sm:text-xl"></i><span data-i18n="tabLabour" class="leading-tight">मजदूर</span>
       </button>
-      <button onclick="switchTab('cattle')" id="tabCattleBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border text-center px-2">
+      <button onclick="switchTab('cattle')" id="tabCattleBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border-[3px] text-center px-2">
         <i class="fa-solid fa-cow text-lg sm:text-xl"></i><span data-i18n="tabCattle" class="leading-tight">पशु व बछड़ा</span>
       </button>
-      <button onclick="switchTab('stock')" id="tabStockBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border text-center px-2">
+      <button onclick="switchTab('stock')" id="tabStockBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border-[3px] text-center px-2">
         <i class="fa-solid fa-wheat-awn text-lg sm:text-xl"></i><span data-i18n="tabStock" class="leading-tight">चारा स्टॉक</span>
       </button>
-      <button onclick="switchTab('khata')" id="tabKhataBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border text-center px-2">
+      <button onclick="switchTab('khata')" id="tabKhataBtn" class="h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border-[3px] text-center px-2">
         <i class="fa-solid fa-book-bookmark text-lg sm:text-xl"></i><span data-i18n="tabKhata" class="leading-tight">उधारी बहीखाता</span>
       </button>
     </div>
@@ -350,27 +349,26 @@
         </span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div role="button" tabindex="0" onclick="openShiftAnimalMilkModal('सुबह (Morning)')" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 p-4 rounded-2xl border-2 border-amber-200 shadow-md cursor-pointer flex items-center justify-between transition active:scale-[0.99]">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-slate-950 text-amber-300 flex items-center justify-center text-base font-black shrink-0"><i class="fa-solid fa-sun"></i></div>
-            <div class="truncate"><h4 class="text-xs sm:text-sm font-black truncate" data-i18n="morningMilkBtn">☀️ सुबह का दूध (AM)</h4><p class="text-[10px] font-bold truncate" data-i18n="shiftMilkSub">सभी टैग लाइन से • सीधा OK</p></div>
+      <!-- Single Shift Milk Card (AM/PM dropdown inside modal) + Leftover Milk Card -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div role="button" tabindex="0" onclick="openShiftAnimalMilkModal('सुबह (Morning)')" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-900 text-white p-4 rounded-2xl border-2 border-amber-200 shadow-md cursor-pointer flex items-center justify-between transition active:scale-[0.99]">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-slate-950 text-amber-300 flex items-center justify-center text-base font-black shrink-0"><i class="fa-solid fa-clock"></i></div>
+            <div class="truncate">
+              <h4 class="text-sm font-black text-amber-200 truncate" data-i18n="shiftMilkBtn">☀️🌙 पशुवार दूध लॉग (AM / PM)</h4>
+              <p class="text-[11px] font-semibold text-amber-50/90 truncate" data-i18n="shiftMilkSub">पॉपअप में सुबह/शाम चुनें • सभी टैग लाइन से</p>
+            </div>
           </div>
-          <i class="fa-solid fa-chevron-right font-black"></i>
-        </div>
-
-        <div role="button" tabindex="0" onclick="openShiftAnimalMilkModal('शाम (Evening)')" class="w-full bg-gradient-to-r from-indigo-900 via-violet-900 to-slate-900 text-white p-4 rounded-2xl border-2 border-indigo-300/80 shadow-md cursor-pointer flex items-center justify-between transition active:scale-[0.99]">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-amber-400 text-indigo-950 flex items-center justify-center text-base font-black shrink-0"><i class="fa-solid fa-moon"></i></div>
-            <div class="truncate"><h4 class="text-xs sm:text-sm font-black text-amber-300 truncate" data-i18n="eveningMilkBtn">🌙 शाम का दूध (PM)</h4><p class="text-[10px] font-semibold truncate" data-i18n="shiftMilkSub">सभी टैग लाइन से • सीधा OK</p></div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-amber-300 font-black"></i>
+          <i class="fa-solid fa-chevron-right text-amber-200 font-black"></i>
         </div>
 
         <div role="button" tabindex="0" onclick="openLeftoverMilkModal()" class="w-full bg-gradient-to-r from-teal-800 via-emerald-800 to-cyan-900 text-white p-4 rounded-2xl border-2 border-emerald-300/80 shadow-md cursor-pointer flex items-center justify-between transition active:scale-[0.99]">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-amber-300 text-teal-950 flex items-center justify-center text-base font-black shrink-0"><i class="fa-solid fa-hand-holding-heart"></i></div>
-            <div class="truncate"><h4 class="text-xs sm:text-sm font-black text-amber-200 truncate" data-i18n="leftoverMilkBtn">🫗 बचा दूध (घर/फ्री)</h4><p class="text-[10px] font-semibold truncate" data-i18n="leftoverMilkSub">घर, मजदूर या जान-पहचान</p></div>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-amber-300 text-teal-950 flex items-center justify-center text-base font-black shrink-0"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <div class="truncate">
+              <h4 class="text-sm font-black text-amber-200 truncate" data-i18n="leftoverMilkBtn">🫗 बचा दूध (घर/फ्री)</h4>
+              <p class="text-[11px] font-semibold text-emerald-100 truncate" data-i18n="leftoverMilkSub">घर, मजदूर या जान-पहचान</p>
+            </div>
           </div>
           <i class="fa-solid fa-chevron-right text-amber-200 font-black"></i>
         </div>
@@ -471,7 +469,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div role="button" tabindex="0" onclick="openCattleModal()" class="bg-gradient-to-r from-amber-900 to-orange-900 hover:from-amber-800 text-white p-3.5 rounded-2xl border-2 border-amber-300 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg font-black shrink-0"><i class="fa-solid fa-cow"></i></div>
-          <div class="truncate"><h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnCattleAdd">+ नया पशु जोड़ें</h4><p class="text-[10px] text-amber-100/85 truncate">सेलर नाम/नंबर, AI व दूध क्षमता</p></div>
+          <div class="truncate"><h4 class="text-xs sm:text-sm font-black text-amber-200" data-i18n="btnCattleAdd">+ नया पशु जोड़ें</h4><p class="text-[10px] text-amber-100/85 truncate">सेलर नाम/नंबर, AI व स्थिति</p></div>
         </div>
         <div role="button" tabindex="0" onclick="openCalfModal()" class="bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 text-white p-3.5 rounded-2xl border-2 border-blue-300 shadow-sm cursor-pointer flex items-center gap-3 transition active:scale-[0.98]">
           <div class="w-11 h-11 rounded-xl bg-blue-300 text-blue-950 flex items-center justify-center text-lg font-black shrink-0"><i class="fa-solid fa-baby"></i></div>
@@ -594,7 +592,7 @@
     </div>
   </div>
 
-  <!-- SHIFT-WISE TAG-LINE QUICK MILK ENTRY MODAL (NO DROPDOWN FORM!) -->
+  <!-- SHIFT-WISE TAG-LINE QUICK MILK ENTRY MODAL -->
   <div id="shiftAnimalMilkModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-amber-400 flex flex-col max-h-[96vh]">
       <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b">
@@ -611,10 +609,10 @@
             <input type="date" id="shiftMilkDate" onchange="renderShiftTagLines(); renderShiftMilkHistory();" class="w-full text-sm border-2 rounded-xl p-2 font-bold bg-white" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">शिफ्ट</label>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">शिफ्ट चुनें</label>
             <select id="shiftMilkShift" onchange="shiftMilkModalTitle.innerText = this.value; renderShiftTagLines();" class="w-full text-sm border-2 rounded-xl p-2 font-bold bg-white">
-              <option value="सुबह (Morning)">सुबह (Morning)</option>
-              <option value="शाम (Evening)">शाम (Evening)</option>
+              <option value="सुबह (Morning)">☀️ सुबह (Morning)</option>
+              <option value="शाम (Evening)">🌙 शाम (Evening)</option>
             </select>
           </div>
           <button type="button" onclick="saveAllShiftTagLines()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm border border-emerald-300">
@@ -622,12 +620,10 @@
           </button>
         </div>
 
-        <!-- Tag-wise rows -->
         <div id="shiftAnimalTagRows" class="space-y-2"></div>
 
-        <!-- Recent Logs -->
         <div class="pt-3 border-t">
-          <h4 class="text-xs font-black text-slate-800 uppercase mb-2">हालिया लॉग (Edit / Delete)</h4>
+          <h4 class="text-xs font-black text-slate-800 uppercase mb-2">हालिया लॉग (Delete)</h4>
           <div id="shiftMilkHistoryList" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
         </div>
       </div>
@@ -712,19 +708,18 @@
     </div>
   </div>
 
-  <!-- 4. CATTLE MODAL -->
+  <!-- 4. CATTLE MODAL (NO DAILY MILK FIELD) -->
   <div id="cattleEntryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden border-4 border-amber-600 flex flex-col max-h-[96vh]">
       <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between border-b"><h3 id="cattleModalHeaderTitle" class="font-black text-amber-300 text-base sm:text-lg">नया पशु प्रोफाइल जोड़ें</h3><button onclick="closeCattleModal()" class="w-10 h-10 rounded-full bg-rose-600 text-white font-black border border-rose-300">✕</button></div>
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="editCatRecordId" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div><label class="block text-xs font-bold uppercase mb-1">पशु वर्ग</label><select id="catCategoryType" onchange="adjustBreedOptions(); onSelectOtherToggle('catCategoryType','catCustomTypeBox')" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold bg-amber-50"><option value="भैंस (Buffalo)">भैंस (Buffalo)</option><option value="गाय (Cow)">गाय (Cow)</option><option value="__custom__">अन्य (Any Other)</option></select></div>
           <div><label class="block text-xs font-bold uppercase mb-1">टैग संख्या</label><input type="text" id="catTag" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold" /></div>
           <div><label class="block text-xs font-bold uppercase mb-1">नस्ल</label><select id="catBreed" onchange="onSelectOtherToggle('catBreed','catCustomBreedBox')" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold bg-white"></select></div>
           <div><label class="block text-xs font-bold uppercase mb-1">दूध स्थिति</label><select id="catLactationStatus" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold bg-white"><option value="दूध दे रही है">दूध दे रही है</option><option value="ड्राई">ड्राई</option></select></div>
           <div><label class="block text-xs font-bold uppercase mb-1">गर्भ स्थिति</label><select id="catPregStatus" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold bg-white"><option value="खाली">खाली</option><option value="गाभिन">गाभिन</option><option value="सीमन हुआ है">सीमन हुआ है</option></select></div>
-          <div><label class="block text-xs font-bold uppercase mb-1">दैनिक दूध (L)</label><input type="number" step="0.5" id="catDailyMilk" class="w-full text-sm border-2 rounded-xl p-2.5 font-black" /></div>
           <div><label class="block text-xs font-bold uppercase mb-1">AI तारीख</label><input type="date" id="catAiDate" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold" /></div>
           <div><label class="block text-xs font-bold uppercase mb-1">खरीद मूल्य ₹</label><input type="number" id="catBuyCost" class="w-full text-sm border-2 rounded-xl p-2.5 font-bold" /></div>
         </div>
@@ -750,7 +745,7 @@
     </div>
   </div>
 
-  <!-- 10. GENDER-AWARE PROMOTE CALF MODAL -->
+  <!-- 10. GENDER-AWARE PROMOTE CALF MODAL (NO DAILY MILK FIELD) -->
   <div id="promoteCalfModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden border-4 border-amber-500">
       <div class="bg-slate-950 text-white p-4 sm:p-5 flex items-center justify-between"><div><h3 class="font-black text-amber-300 text-base sm:text-lg">बच्चा प्रमोट करें</h3><p class="text-xs text-slate-400" id="promoteCalfSubtitle"></p></div><button onclick="closePromoteCalfModal()" class="w-10 h-10 rounded-full bg-rose-600 text-white font-black">✕</button></div>
@@ -758,7 +753,7 @@
         <input type="hidden" id="promoteCalfId" value="" /><input type="hidden" id="promoteCalfIsMale" value="false" />
         <div><label class="block text-xs font-bold uppercase mb-1">प्रमोट श्रेणी</label><select id="promoteNewCategoryType" onchange="adjustPromoteBreedOptions()" class="w-full text-sm font-bold border-2 border-amber-300 bg-amber-50 rounded-xl p-2.5"></select></div>
         <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold uppercase mb-1">टैग संख्या</label><input type="text" id="promoteNewTag" required class="w-full text-sm font-black border-2 rounded-xl p-2.5" /></div><div><label class="block text-xs font-bold uppercase mb-1">नस्ल / प्रकार</label><select id="promoteNewBreed" class="w-full text-sm font-semibold border-2 rounded-xl p-2.5 bg-white"></select></div></div>
-        <div id="promoteFemaleFields" class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold uppercase mb-1">दूध स्थिति</label><select id="promoteNewStatus" class="w-full text-sm font-bold border-2 rounded-xl p-2.5 bg-white"><option value="दूध दे रही है">दूध दे रही है</option><option value="ड्राई">ड्राई</option></select></div><div><label class="block text-xs font-bold uppercase mb-1">दैनिक दूध (L)</label><input type="number" step="0.5" id="promoteNewMilk" value="12" class="w-full text-sm font-black border-2 border-emerald-300 rounded-xl p-2.5" /></div></div>
+        <div id="promoteFemaleFields"><label class="block text-xs font-bold uppercase mb-1">दूध स्थिति</label><select id="promoteNewStatus" class="w-full text-sm font-bold border-2 rounded-xl p-2.5 bg-white"><option value="दूध दे रही है">दूध दे रही है</option><option value="ड्राई">ड्राई</option></select></div>
         <div id="promoteMaleFields" class="hidden grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold uppercase mb-1">कार्य / स्थिति</label><select id="promoteMaleRole" class="w-full text-sm font-bold border-2 rounded-xl p-2.5 bg-white"><option value="प्रजनन हेतु तैयार">प्रजनन हेतु तैयार</option><option value="कार्यशील / प्रशिक्षण">कार्यशील / प्रशिक्षण</option><option value="बिक्री हेतु">बिक्री हेतु</option></select></div><div><label class="block text-xs font-bold uppercase mb-1">अनुमानित मूल्य ₹</label><input type="number" id="promoteMaleValue" value="0" class="w-full text-sm font-black border-2 rounded-xl p-2.5" /></div></div>
         <div class="flex justify-end gap-2"><button type="button" onclick="closePromoteCalfModal()" class="px-5 py-2.5 bg-slate-200 rounded-xl text-xs sm:text-sm font-bold">रद्द</button><button type="submit" id="promoteSubmitBtn" class="px-6 py-2.5 bg-amber-500 text-slate-950 font-black rounded-xl text-xs sm:text-sm">अपग्रेड करें</button></div>
       </form>
@@ -793,16 +788,44 @@
     </div>
   </div>
 
-  <!-- SETUP COST MODAL -->
+  <!-- SETUP COST MODAL (DUAL RECOVERY: TOTAL SALES & NET PROFIT) -->
   <div id="setupCostModal" class="fixed inset-0 bg-slate-950/80 z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-3xl w-full max-w-2xl border-4 border-amber-400 overflow-hidden">
-      <div class="bg-slate-900 text-white p-4 flex justify-between items-center"><h3 class="font-black text-amber-300">लागत हिसाब</h3><button onclick="closeSetupCostModal()" class="w-9 h-9 rounded-full bg-rose-600 text-white font-black">✕</button></div>
-      <div class="p-5 space-y-3">
-        <div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="bg-slate-900 text-white p-3 rounded-xl"><span class="block text-slate-400">कुल लागत</span><b id="dispTotalSetupCost" class="text-base text-amber-300">₹0</b></div><div class="bg-emerald-950 text-white p-3 rounded-xl"><span class="block text-emerald-300">कुल रिकवरी</span><b id="dispNetRecovered" class="text-base text-emerald-300">₹0</b></div><div class="bg-rose-950 text-white p-3 rounded-xl"><span class="block text-rose-300">शेष लागत</span><b id="dispRemainingCost" class="text-base text-rose-200">₹0</b></div></div>
-        <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden"><div id="recoveryProgressBar" class="bg-emerald-600 h-full transition-all duration-300" style="width:0%"></div></div>
-        <div id="recoveryPercentText" class="text-xs font-bold text-right">0%</div>
+      <div class="bg-slate-900 text-white p-4 flex justify-between items-center"><h3 class="font-black text-amber-300">लागत हिसाब (Dual Recovery)</h3><button onclick="closeSetupCostModal()" class="w-9 h-9 rounded-full bg-rose-600 text-white font-black">✕</button></div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-2 text-center text-xs">
+          <div class="bg-slate-900 text-white p-3 rounded-xl"><span class="block text-slate-400">कुल सेटअप लागत</span><b id="dispTotalSetupCost" class="text-base text-amber-300">₹0</b></div>
+          <div class="bg-indigo-950 text-white p-3 rounded-xl"><span class="block text-indigo-200">कुल बिक्री (Milk + Animal)</span><b id="dispTotalSalesRev" class="text-base text-amber-300">₹0</b></div>
+        </div>
+
+        <!-- 1. Overall / Net Profit Recovery -->
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-black text-emerald-950">1. ओवरऑल / नेट बचत रिकवरी (बिक्री − खर्च)</span>
+            <span class="font-black text-emerald-800" id="recoveryNetPercentText">0%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-white p-2.5 rounded-xl border border-emerald-200"><span class="text-slate-500 block">नेट रिकवरी</span><b id="dispNetRecovered" class="text-sm text-emerald-800">₹0</b></div>
+            <div class="bg-white p-2.5 rounded-xl border border-rose-200"><span class="text-slate-500 block">शेष लागत</span><b id="dispNetRemainingCost" class="text-sm text-rose-700">₹0</b></div>
+          </div>
+          <div class="w-full bg-emerald-200 rounded-full h-3 overflow-hidden"><div id="recoveryNetProgressBar" class="bg-emerald-600 h-full transition-all duration-300" style="width:0%"></div></div>
+        </div>
+
+        <!-- 2. Sales-Only Recovery -->
+        <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-300 space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-black text-sky-950">2. कुल बिक्री के हिसाब से रिकवरी (Direct Sales)</span>
+            <span class="font-black text-sky-800" id="recoverySalesPercentText">0%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-white p-2.5 rounded-xl border border-sky-200"><span class="text-slate-500 block">बिक्री रिकवरी</span><b id="dispSalesRecovered" class="text-sm text-sky-800">₹0</b></div>
+            <div class="bg-white p-2.5 rounded-xl border border-amber-200"><span class="text-slate-500 block">शेष लागत</span><b id="dispSalesRemainingCost" class="text-sm text-amber-800">₹0</b></div>
+          </div>
+          <div class="w-full bg-sky-200 rounded-full h-3 overflow-hidden"><div id="recoverySalesProgressBar" class="bg-sky-600 h-full transition-all duration-300" style="width:0%"></div></div>
+        </div>
+
         <div id="setupCostAdminForm" class="hidden"><form onsubmit="addSetupCostItem(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input type="text" id="setupItemName" required placeholder="मद / सामान का नाम" class="border-2 rounded-xl p-2 text-xs font-bold" /><input type="number" id="setupItemAmount" required placeholder="रकम ₹" class="border-2 rounded-xl p-2 text-xs font-bold" /><button type="submit" class="bg-emerald-800 text-white rounded-xl text-xs font-bold py-2">+ लागत जोड़ें</button></form></div>
-        <div id="setupCostListContainer" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
+        <div id="setupCostListContainer" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
       </div>
     </div>
   </div>
@@ -847,8 +870,8 @@
     let feedDeductionRunning = false;
 
     const translations = {
-      hi: { appTitle: "प्रजापति डेयरी फॉर्म", appSubtitle: "लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम", dailyReport: "दैनिक रिपोर्ट", setupCost: "लागत हिसाब", masterPdf: "संपूर्ण PDF", totalSummary: "कुल हिसाब", currentStatus: "वर्तमान स्थिति", csvBackup: "Excel / CSV बैकअप", jsonBackup: "JSON बैकअप डाउनलोड", bankUpi: "बैंक व UPI सेटिंग्स", changePin: "पासवर्ड बदलें", factoryReset: "फैक्ट्री रीसेट", logoModalTitle: "प्रजापति डेयरी फॉर्म लोगो", logoAdminOnlyHint: "केवल एडमिन ही लोगो बदल या हटा सकते हैं", btnNewLogo: "नया लोगो", btnDeleteLogo: "लोगो हटाएं", breedingAlertTitle: "पशु प्रजनन व गाभिन जांच अलर्ट", salaryAlertTitle: "मजदूर वेतन भुगतान चेतावनी", stockAlertTitle: "चारा खत्म होने की चेतावनी", snooze3h: "OK (3 घंटे बंद)", showcaseBadge: "शुद्धता • ताज़गी • विश्वसनीयता", showcaseDesc: "ताज़ा और शुद्ध दूध, देशी घी, पनीर, खोया/मावा व अन्य डेयरी उत्पादों के लिए आपका भरोसेमंद फार्म।", showcasePromise: "शुद्ध व स्वच्छ डेयरी उत्पाद", adminLoginBtn: "एडमिन लॉगिन करें", tabMilk: "उत्पाद व दूध बिक्री", tabExpense: "खर्च / खरीद", tabLabour: "मजदूर", tabCattle: "पशु व बछड़ा", tabStock: "चारा स्टॉक", tabKhata: "उधारी बहीखाता", statTodayProduced: "आज दूध निकला", statTodaySold: "आज बिका दूध", statTodayBalance: "बचा / उपयोग", buffaloMilkLabel: "🐃 भैंस का दूध (Buffalo)", cowMilkLabel: "🐄 गाय का दूध (Cow)", prodShort: "उत्पादन", soldShort: "बिक्री", remShort: "शेष", statTodaySaleAmt: "चुनी तिथि बिक्री:", statTodayCashDue: "जमा:", lblDueAmount: "उधारी ₹:", addMilkCardTitle: "+ नया दूध व डेयरी उत्पाद बिक्री दर्ज करें", addMilkCardSub: "पूरी पट्टी पर कहीं भी क्लिक करें — उपलब्ध दूध की सीमा के भीतर बिल बनेगा", openForm: "पॉपअप खोलें", morningMilkBtn: "☀️ सुबह का दूध (AM)", eveningMilkBtn: "🌙 शाम का दूध (PM)", leftoverMilkBtn: "🫗 बचा दूध (घर/फ्री)", leftoverMilkSub: "घर, मजदूर या जान-पहचान", leftoverLogHeading: "🫗 बचा हुआ दूध उपयोग / फ्री वितरण लॉग", shiftMilkSub: "सभी टैग लाइन से • सीधा OK", salesRecords: "बिक्री रिकॉर्ड्स", fltToday: "आज", fltMonth: "महीना", addExpenseCardTitle: "+ नया फार्म खरीद व दैनिक खर्च दर्ज करें", expenseList: "खर्च सूची", addLabourCardTitle: "+ नया मजदूर / कर्मचारी प्रोफाइल जोड़ें", registeredLabour: "पंजीकृत मजदूर", btnCattleAdd: "+ नया पशु जोड़ें", btnCalfAdd: "+ बच्चा जन्म दर्ज करें", btnSellAnimal: "+ पशु बेचें", vetDirectoryBtn: "डॉक्टर संपर्क", lblReportPeriod: "रिपोर्ट अवधि चुनें", optAllTime: "पूरे समय की रिपोर्ट (All Time)", optSpecificMonth: "किसी खास महीने की रिपोर्ट (Specific Month)", btnCancel: "रद्द", btnPrintPdf: "PDF प्रिंट / सेव करें" },
-      en: { appTitle: "Prajapati Dairy Farm", appSubtitle: "Live Cloud Sync • Automation System", dailyReport: "Daily Report", setupCost: "Cost Setup", masterPdf: "Master PDF", totalSummary: "Financials", currentStatus: "CURRENT STATUS", csvBackup: "Excel / CSV Backup", jsonBackup: "JSON Cloud Export", bankUpi: "Bank & UPI Settings", changePin: "Change PIN", factoryReset: "Factory Reset", logoModalTitle: "Prajapati Dairy Farm Logo", logoAdminOnlyHint: "Only Admin can update or delete logo", btnNewLogo: "New Logo", btnDeleteLogo: "Delete Logo", breedingAlertTitle: "Breeding Alerts", salaryAlertTitle: "Salary Due Alert", stockAlertTitle: "Feed Low Alert", snooze3h: "OK (Snooze 3h)", showcaseBadge: "Purity • Freshness • Trust", showcaseDesc: "Your trusted farm for fresh milk, desi ghee, paneer and dairy products.", showcasePromise: "Pure & Hygienic Dairy Products", adminLoginBtn: "Admin Login", tabMilk: "Milk & Sales", tabExpense: "Expenses", tabLabour: "Labour", tabCattle: "Cattle", tabStock: "Feed Stock", tabKhata: "Khata", statTodayProduced: "Produced", statTodaySold: "Sold", statTodayBalance: "Left / Use", buffaloMilkLabel: "🐃 Buffalo Milk", cowMilkLabel: "🐄 Cow Milk", prodShort: "Prod", soldShort: "Sold", remShort: "Left", statTodaySaleAmt: "Sales:", statTodayCashDue: "Paid:", lblDueAmount: "Due ₹:", addMilkCardTitle: "+ Record Milk & Product Sale", addMilkCardSub: "Tap anywhere — limited by available milk", openForm: "Open Popup", morningMilkBtn: "☀️ Morning Milk (AM)", eveningMilkBtn: "🌙 Evening Milk (PM)", leftoverMilkBtn: "🫗 Leftover / Free", leftoverMilkSub: "Home, staff or free", leftoverLogHeading: "🫗 Leftover / Free Milk Log", shiftMilkSub: "Tag-wise • Direct OK", salesRecords: "Sales Records", fltToday: "Today", fltMonth: "Month", addExpenseCardTitle: "+ Record Farm Expense", expenseList: "Expense List", addLabourCardTitle: "+ Add Labour Profile", registeredLabour: "Registered Labour", btnCattleAdd: "+ Add Cattle", btnCalfAdd: "+ Calf Birth", btnSellAnimal: "+ Sell Cattle", vetDirectoryBtn: "Vet Doctors", lblReportPeriod: "Select Report Period", optAllTime: "All Time Report", optSpecificMonth: "Specific Month Report", btnCancel: "Cancel", btnPrintPdf: "Print / Save PDF" }
+      hi: { appTitle: "प्रजापति डेयरी फॉर्म", appSubtitle: "लाइव क्लाउड सिंक • ऑटोमेशन सिस्टम", dailyReport: "दैनिक रिपोर्ट", setupCost: "लागत हिसाब", masterPdf: "संपूर्ण PDF", totalSummary: "कुल हिसाब", currentStatus: "वर्तमान स्थिति", csvBackup: "Excel / CSV बैकअप", jsonBackup: "JSON बैकअप डाउनलोड", bankUpi: "बैंक व UPI सेटिंग्स", changePin: "पासवर्ड बदलें", factoryReset: "फैक्ट्री रीसेट", logoModalTitle: "प्रजापति डेयरी फॉर्म लोगो", logoAdminOnlyHint: "केवल एडमिन ही लोगो बदल या हटा सकते हैं", btnNewLogo: "नया लोगो", btnDeleteLogo: "लोगो हटाएं", breedingAlertTitle: "पशु प्रजनन व गाभिन जांच अलर्ट", salaryAlertTitle: "मजदूर वेतन भुगतान चेतावनी", stockAlertTitle: "चारा खत्म होने की चेतावनी", snooze3h: "OK (3 घंटे बंद)", showcaseBadge: "शुद्धता • ताज़गी • विश्वसनीयता", showcaseDesc: "ताज़ा और शुद्ध दूध, देशी घी, पनीर, खोया/मावा व अन्य डेयरी उत्पादों के लिए आपका भरोसेमंद फार्म।", showcasePromise: "शुद्ध व स्वच्छ डेयरी उत्पाद", adminLoginBtn: "एडमिन लॉगिन करें", tabMilk: "उत्पाद व दूध बिक्री", tabExpense: "खर्च / खरीद", tabLabour: "मजदूर", tabCattle: "पशु व बछड़ा", tabStock: "चारा स्टॉक", tabKhata: "उधारी बहीखाता", statTodayProduced: "आज दूध निकला", statTodaySold: "आज बिका दूध", statTodayBalance: "बचा / उपयोग", buffaloMilkLabel: "🐃 भैंस का दूध (Buffalo)", cowMilkLabel: "🐄 गाय का दूध (Cow)", prodShort: "उत्पादन", soldShort: "बिक्री", remShort: "शेष", statTodaySaleAmt: "चुनी तिथि बिक्री:", statTodayCashDue: "जमा:", lblDueAmount: "उधारी ₹:", addMilkCardTitle: "+ नया दूध व डेयरी उत्पाद बिक्री दर्ज करें", addMilkCardSub: "पूरी पट्टी पर कहीं भी क्लिक करें — उपलब्ध दूध की सीमा के भीतर बिल बनेगा", openForm: "पॉपअप खोलें", shiftMilkBtn: "☀️🌙 पशुवार दूध लॉग (AM / PM)", leftoverMilkBtn: "🫗 बचा दूध (घर/फ्री)", leftoverMilkSub: "घर, मजदूर या जान-पहचान", leftoverLogHeading: "🫗 बचा हुआ दूध उपयोग / फ्री वितरण लॉग", shiftMilkSub: "पॉपअप में सुबह/शाम चुनें • सभी टैग लाइन से", salesRecords: "बिक्री रिकॉर्ड्स", fltToday: "आज", fltMonth: "महीना", addExpenseCardTitle: "+ नया फार्म खरीद व दैनिक खर्च दर्ज करें", expenseList: "खर्च सूची", addLabourCardTitle: "+ नया मजदूर / कर्मचारी प्रोफाइल जोड़ें", registeredLabour: "पंजीकृत मजदूर", btnCattleAdd: "+ नया पशु जोड़ें", btnCalfAdd: "+ बच्चा जन्म दर्ज करें", btnSellAnimal: "+ पशु बेचें", vetDirectoryBtn: "डॉक्टर संपर्क", lblReportPeriod: "रिपोर्ट अवधि चुनें", optAllTime: "पूरे समय की रिपोर्ट (All Time)", optSpecificMonth: "किसी खास महीने की रिपोर्ट (Specific Month)", btnCancel: "रद्द", btnPrintPdf: "PDF प्रिंट / सेव करें" },
+      en: { appTitle: "Prajapati Dairy Farm", appSubtitle: "Live Cloud Sync • Automation System", dailyReport: "Daily Report", setupCost: "Cost Setup", masterPdf: "Master PDF", totalSummary: "Financials", currentStatus: "CURRENT STATUS", csvBackup: "Excel / CSV Backup", jsonBackup: "JSON Cloud Export", bankUpi: "Bank & UPI Settings", changePin: "Change PIN", factoryReset: "Factory Reset", logoModalTitle: "Prajapati Dairy Farm Logo", logoAdminOnlyHint: "Only Admin can update or delete logo", btnNewLogo: "New Logo", btnDeleteLogo: "Delete Logo", breedingAlertTitle: "Breeding Alerts", salaryAlertTitle: "Salary Due Alert", stockAlertTitle: "Feed Low Alert", snooze3h: "OK (Snooze 3h)", showcaseBadge: "Purity • Freshness • Trust", showcaseDesc: "Your trusted farm for fresh milk, desi ghee, paneer and dairy products.", showcasePromise: "Pure & Hygienic Dairy Products", adminLoginBtn: "Admin Login", tabMilk: "Milk & Sales", tabExpense: "Expenses", tabLabour: "Labour", tabCattle: "Cattle", tabStock: "Feed Stock", tabKhata: "Khata", statTodayProduced: "Produced", statTodaySold: "Sold", statTodayBalance: "Left / Use", buffaloMilkLabel: "🐃 Buffalo Milk", cowMilkLabel: "🐄 Cow Milk", prodShort: "Prod", soldShort: "Sold", remShort: "Left", statTodaySaleAmt: "Sales:", statTodayCashDue: "Paid:", lblDueAmount: "Due ₹:", addMilkCardTitle: "+ Record Milk & Product Sale", addMilkCardSub: "Tap anywhere — limited by available milk", openForm: "Open Popup", shiftMilkBtn: "☀️🌙 Animal Milk Log (AM / PM)", leftoverMilkBtn: "🫗 Leftover / Free", leftoverMilkSub: "Home, staff or free", leftoverLogHeading: "🫗 Leftover / Free Milk Log", shiftMilkSub: "Select AM/PM in popup • Tag-wise", salesRecords: "Sales Records", fltToday: "Today", fltMonth: "Month", addExpenseCardTitle: "+ Record Farm Expense", expenseList: "Expense List", addLabourCardTitle: "+ Add Labour Profile", registeredLabour: "Registered Labour", btnCattleAdd: "+ Add Cattle", btnCalfAdd: "+ Calf Birth", btnSellAnimal: "+ Sell Cattle", vetDirectoryBtn: "Vet Doctors", lblReportPeriod: "Select Report Period", optAllTime: "All Time Report", optSpecificMonth: "Specific Month Report", btnCancel: "Cancel", btnPrintPdf: "Print / Save PDF" }
     };
 
     function getLocalToday() {
@@ -975,8 +998,9 @@
     // ==================== SHIFT-WISE TAG-LINE MILK ENTRY ====================
     function openShiftAnimalMilkModal(shiftName) {
       if (!isAdmin) return alert("Admin only!");
-      shiftMilkModalTitle.innerText = shiftName;
-      shiftMilkShift.value = shiftName;
+      const chosenShift = shiftName || 'सुबह (Morning)';
+      shiftMilkShift.value = chosenShift;
+      shiftMilkModalTitle.innerText = chosenShift;
       shiftMilkDate.value = today;
       renderShiftTagLines();
       renderShiftMilkHistory();
@@ -1006,7 +1030,7 @@
               <span class="w-9 h-9 rounded-xl ${isBuf ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300'} border font-black flex items-center justify-center shrink-0">${isBuf ? '🐃' : '🐄'}</span>
               <div class="min-w-0">
                 <div class="font-black text-slate-950 text-sm truncate">#${escAttr(c.tag)} <span class="text-xs font-bold text-slate-500">(${escAttr(c.breed || '')})</span></div>
-                <div class="text-[11px] text-slate-500">${existing ? `<span class="text-emerald-700 font-bold">✓ दर्ज: ${existing.qty} L</span>` : `औसत: ${c.milk || 0} L`}</div>
+                <div class="text-[11px] text-slate-500">${existing ? `<span class="text-emerald-700 font-bold">✓ दर्ज: ${existing.qty} L</span>` : `तैयार`}</div>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -1152,7 +1176,7 @@
           return `<div class="p-2.5 bg-white rounded-xl border flex justify-between items-center gap-2 text-sm"><div><b>${h.title}</b> <span class="text-xs text-slate-500">${h.date}</span>${h.sub?`<p class="text-xs text-slate-600">${h.sub}</p>`:''}</div><div class="flex items-center gap-1.5 shrink-0">${h.amountText?`<b class="text-purple-900">${h.amountText}</b>`:''}<button type="button" onclick="${editAct}" class="w-7 h-7 rounded-lg bg-amber-100 text-amber-900 border border-amber-300"><i class="fa-solid fa-pen text-[10px]"></i></button><button type="button" onclick="${delAct}" class="w-7 h-7 rounded-lg bg-rose-100 text-rose-800 border border-rose-300"><i class="fa-solid fa-trash text-[10px]"></i></button></div></div>`;
         }).join('')||'<div class="text-xs text-slate-400">No entries</div>'}</div></div>`;
         universalModalTitle.innerText=`#${c.tag}`; universalModalSub.innerText=`${c.categoryType} • ${c.breed||''}`;
-        universalModalContent.innerHTML = buildDetailModalHtml({ rows:[{label:'Tag',value:`#${c.tag}`},{label:'Breed',value:c.breed||'-'},{label:'Milk',value:`${c.milk||0} L`},{label:'Seller',value:c.sellerName||'-'},{label:'Seller Phone',value:c.sellerPhone||'-'}], phone:c.sellerPhone, receiptText:`#${c.tag} - ${c.milk||0}L`, photo:c.photo, photoTitle:`#${c.tag}`, extraHtml:lifeHtml, onEditFn:`editCattleProfile('${c.id}')`, onDeleteFn:`deleteCattleRecord('${c.id}')` });
+        universalModalContent.innerHTML = buildDetailModalHtml({ rows:[{label:'Tag',value:`#${c.tag}`},{label:'Breed',value:c.breed||'-'},{label:'Status',value:c.status||'-'},{label:'Seller',value:c.sellerName||'-'},{label:'Seller Phone',value:c.sellerPhone||'-'}], phone:c.sellerPhone, receiptText:`#${c.tag} - ${c.status||''}`, photo:c.photo, photoTitle:`#${c.tag}`, extraHtml:lifeHtml, onEditFn:`editCattleProfile('${c.id}')`, onDeleteFn:`deleteCattleRecord('${c.id}')` });
       } else if (type==='calf') {
         const c = calfData.find(a=>a.id===id); if (!c) return;
         universalModalTitle.innerText=`👶 #${c.tag}`; universalModalSub.innerText=c.gender||'';
@@ -1181,11 +1205,28 @@
       milkData.forEach(m=>{if(!m.isAnimalSaleSync)milkRev+=parseFloat(m.total)||0;});
       animalSaleData.forEach(a=>{animRev+=parseFloat(a.amount)||0;});
       expenseData.forEach(e=>{if(!e.isVendorSettlement)expOut+=parseFloat(e.amount)||0;});
-      const recovered = Math.max(0, (milkRev + animRev) - expOut);
-      const remaining = Math.max(0, totalCost - recovered);
-      const pct = totalCost>0 ? Math.min(100,(recovered/totalCost)*100) : (recovered>0?100:0);
-      dispTotalSetupCost.innerText='₹'+totalCost.toLocaleString('en-IN'); dispNetRecovered.innerText='₹'+recovered.toLocaleString('en-IN'); dispRemainingCost.innerText='₹'+remaining.toLocaleString('en-IN');
-      recoveryProgressBar.style.width=pct.toFixed(1)+'%'; recoveryPercentText.innerText=pct.toFixed(1)+'%';
+
+      const totalSales = milkRev + animRev;
+      const netRecovered = Math.max(0, totalSales - expOut);
+      const netRemaining = Math.max(0, totalCost - netRecovered);
+      const netPct = totalCost>0 ? Math.min(100,(netRecovered/totalCost)*100) : (netRecovered>0?100:0);
+
+      const salesRecovered = Math.max(0, totalSales);
+      const salesRemaining = Math.max(0, totalCost - salesRecovered);
+      const salesPct = totalCost>0 ? Math.min(100,(salesRecovered/totalCost)*100) : (salesRecovered>0?100:0);
+
+      dispTotalSetupCost.innerText='₹'+totalCost.toLocaleString('en-IN');
+      dispTotalSalesRev.innerText='₹'+totalSales.toLocaleString('en-IN');
+
+      dispNetRecovered.innerText='₹'+netRecovered.toLocaleString('en-IN');
+      dispNetRemainingCost.innerText='₹'+netRemaining.toLocaleString('en-IN');
+      recoveryNetProgressBar.style.width=netPct.toFixed(1)+'%';
+      recoveryNetPercentText.innerText=netPct.toFixed(1)+'%';
+
+      dispSalesRecovered.innerText='₹'+salesRecovered.toLocaleString('en-IN');
+      dispSalesRemainingCost.innerText='₹'+salesRemaining.toLocaleString('en-IN');
+      recoverySalesProgressBar.style.width=salesPct.toFixed(1)+'%';
+      recoverySalesPercentText.innerText=salesPct.toFixed(1)+'%';
     }
 
     function checkAllAlerts() {
@@ -1200,7 +1241,13 @@
       if (low.length && !isAlertSnoozed('stock')) { stockNotificationList.innerText=low.join(' • '); stockNotificationBanner.classList.remove('hidden'); } else stockNotificationBanner.classList.add('hidden');
     }
 
-    function getMilkAvailabilityForDate(dateStr, excludeMilkId='') { let bufProd=0,cowProd=0,bufSold=0,cowSold=0,bufLeft=0,cowLeft=0; cattleData.forEach(c=>{if(!c.status||c.status.includes('दूध दे रही')){const m=parseFloat(c.milk)||0;if((c.categoryType||'').includes('भैंस'))bufProd+=m;else cowProd+=m;}}); shiftMilkLogs.forEach(l=>{if(l.date===dateStr){const q=parseFloat(l.qty)||0;if(l.animalType==='buffalo')bufProd+=q;else cowProd+=q;}}); milkData.forEach(m=>{if(m.date===dateStr&&m.id!==excludeMilkId){const name=m.itemName||'',q=parseFloat(m.qty)||0;if(name.includes('भैंस'))bufSold+=q;else if(name.includes('गाय'))cowSold+=q;else if(name.includes('दूध')){const takeBuf=Math.min(bufSold+q,bufProd)-bufSold;bufSold+=Math.max(0,takeBuf);cowSold+=Math.max(0,q-Math.max(0,takeBuf));}}}); leftoverMilkLogs.forEach(l=>{if(l.date===dateStr){const q=parseFloat(l.qty)||0;if(l.milkType==='buffalo')bufLeft+=q;else cowLeft+=q;}}); return{bufAvail:Math.max(0,bufProd-bufSold-bufLeft),cowAvail:Math.max(0,cowProd-cowSold-cowLeft),bufProd,cowProd,bufSold,cowSold,bufLeft,cowLeft}; }
+    function getMilkAvailabilityForDate(dateStr, excludeMilkId='') {
+      let bufProd=0,cowProd=0,bufSold=0,cowSold=0,bufLeft=0,cowLeft=0;
+      shiftMilkLogs.forEach(l=>{if(l.date===dateStr){const q=parseFloat(l.qty)||0;if(l.animalType==='buffalo')bufProd+=q;else cowProd+=q;}});
+      milkData.forEach(m=>{if(m.date===dateStr&&m.id!==excludeMilkId){const name=m.itemName||'',q=parseFloat(m.qty)||0;if(name.includes('भैंस'))bufSold+=q;else if(name.includes('गाय'))cowSold+=q;else if(name.includes('दूध')){const takeBuf=Math.min(bufSold+q,bufProd)-bufSold;bufSold+=Math.max(0,takeBuf);cowSold+=Math.max(0,q-Math.max(0,takeBuf));}}});
+      leftoverMilkLogs.forEach(l=>{if(l.date===dateStr){const q=parseFloat(l.qty)||0;if(l.milkType==='buffalo')bufLeft+=q;else cowLeft+=q;}});
+      return{bufAvail:Math.max(0,bufProd-bufSold-bufLeft),cowAvail:Math.max(0,cowProd-cowSold-cowLeft),bufProd,cowProd,bufSold,cowSold,bufLeft,cowLeft};
+    }
 
     function openLogoModal(){sideMenuDropdown.classList.add('hidden');syncLargeLogoModalPreview();farmLogoModal.classList.remove('hidden');}
     function closeLogoModal(){farmLogoModal.classList.add('hidden');}
@@ -1216,16 +1263,16 @@
     function renderMilk(){if(!isAdmin)return;const list=filterRecordsByState(milkData,'milk');milkHeadingList.innerHTML=list.length?list.map(x=>{const due=parseFloat(x.dueAmount)||0;return `<div onclick="openEntryDetail('milk','${x.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer space-y-2"><div class="flex justify-between items-start gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(x.customer)} ${x.proofPic?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(x.itemName||'दूध')} • ${x.qty} × ₹${x.rate}</p></div><div class="text-right shrink-0"><span class="font-black text-slate-950 text-base block">₹${x.total}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${due>0?'bg-rose-100 text-rose-800':'bg-emerald-200 text-emerald-950'}">${due>0?'Due ₹'+due:'Paid ✓'}</span></div></div><div class="pt-2 border-t border-amber-200/80 flex justify-between items-center text-[11px] text-slate-600"><span>${x.date}</span><span>›</span></div></div>`;}).join(''):'<div class="col-span-full text-center text-xs text-slate-500 py-6">No records</div>';milkRecordCount.innerText=`${list.length}/${milkData.length}`;renderMilkSummaryStats();}
     function renderExpense(){if(!isAdmin)return;const list=filterRecordsByState(expenseData,'expense');expenseHeadingList.innerHTML=list.length?list.map(x=>{const due=parseFloat(x.dueAmount)||0;return `<div onclick="openEntryDetail('expense','${x.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer space-y-2"><div class="flex justify-between items-start gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(x.detail)} ${x.proofPic?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(x.vendorName||x.category)}</p></div><div class="text-right shrink-0"><span class="font-black text-purple-950 text-base block">₹${x.amount}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${due>0?'bg-rose-100 text-rose-800':'bg-emerald-200 text-emerald-950'}">${due>0?'Due ₹'+due:'Paid ✓'}</span></div></div><div class="pt-2 border-t border-amber-200/80 flex justify-between items-center text-[11px] text-slate-600"><span>${x.date}</span><span>›</span></div></div>`;}).join(''):'<div class="col-span-full text-center text-xs text-slate-500 py-6">No records</div>';expRecordCount.innerText=`${list.length}/${expenseData.length}`;}
     function renderLabour(){if(!isAdmin)return;labourHeadingList.innerHTML=labourProfiles.map(l=>{const avatar=l.photo?`<img src="${escAttr(l.photo)}" onclick="event.stopPropagation(); openProofImageModal('${escAttr(l.photo)}','${escAttr(l.name)}')" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shrink-0 cursor-pointer shadow" />`:`<div class="w-14 h-14 rounded-2xl bg-cyan-200 text-cyan-950 font-black flex items-center justify-center text-xl border-2 border-amber-400 shrink-0"><i class="fa-solid fa-user"></i></div>`;const hist=getLabourHistory(l);return `<div onclick="openEntryDetail('labour','${l.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm hover:shadow-md cursor-pointer flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${avatar}<div class="min-w-0"><h4 class="font-black text-slate-900 text-sm sm:text-base truncate">${escAttr(l.name)}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(l.phone)} • ${hist.length}</p><span class="inline-block mt-1 text-xs font-black bg-emerald-700 text-white px-2.5 py-0.5 rounded-full">₹${l.salary}</span></div></div><span>›</span></div>`;}).join('');labourRecordCount.innerText=labourProfiles.length;}
-    function renderCattleLists(){if(!isAdmin)return;buffaloHeadingList.innerHTML='';cowHeadingList.innerHTML='';cattleData.forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const lifeCount=getAnimalLifeHistory(c).length;target.innerHTML+=`<div onclick="openEntryDetail('cattle','${c.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900">#${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(c.breed)} • ${c.milk}L • ${lifeCount}</p>${c.sellerName?`<p class="text-[11px] text-amber-900 font-bold truncate">${escAttr(c.sellerName)} ${c.sellerPhone?'('+escAttr(c.sellerPhone)+')':''}</p>`:''}</div><span>›</span></div>`;});calfData.forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const g=(c.gender||'').toLowerCase(),isMale=g.includes('male')||g.includes('कटड़ा')||g.includes('बछड़ा');target.innerHTML+=`<div onclick="openEntryDetail('calf','${c.id}')" class="entry-shiny-card bg-blue-50/60 p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div><h4 class="font-black text-blue-950">👶 #${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-blue-800 font-semibold">${escAttr(c.gender)} • #${escAttr(c.motherTag||'-')}</p></div><button type="button" onclick="event.stopPropagation(); openPromoteCalfModal('${c.id}')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1.5 rounded-xl border border-amber-500 shrink-0">${isMale?'🐂 Male':'🐄'}</button></div>`;});populateExpenseTagDropdown();populateSellDropdown();}
+    function renderCattleLists(){if(!isAdmin)return;buffaloHeadingList.innerHTML='';cowHeadingList.innerHTML='';cattleData.forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const lifeCount=getAnimalLifeHistory(c).length;target.innerHTML+=`<div onclick="openEntryDetail('cattle','${c.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div class="min-w-0"><h4 class="font-black text-slate-900">#${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-slate-600 font-semibold truncate">${escAttr(c.breed)} • ${escAttr(c.status||'')} • ${lifeCount}</p>${c.sellerName?`<p class="text-[11px] text-amber-900 font-bold truncate">${escAttr(c.sellerName)} ${c.sellerPhone?'('+escAttr(c.sellerPhone)+')':''}</p>`:''}</div><span>›</span></div>`;});calfData.forEach(c=>{const target=(c.categoryType||'').includes('भैंस')?buffaloHeadingList:cowHeadingList;const g=(c.gender||'').toLowerCase(),isMale=g.includes('male')||g.includes('कटड़ा')||g.includes('बछड़ा');target.innerHTML+=`<div onclick="openEntryDetail('calf','${c.id}')" class="entry-shiny-card bg-blue-50/60 p-3.5 rounded-2xl shadow-sm cursor-pointer flex justify-between items-center gap-2"><div><h4 class="font-black text-blue-950">👶 #${escAttr(c.tag)} ${c.photo?'📸':''}</h4><p class="text-xs text-blue-800 font-semibold">${escAttr(c.gender)} • #${escAttr(c.motherTag||'-')}</p></div><button type="button" onclick="event.stopPropagation(); openPromoteCalfModal('${c.id}')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-2.5 py-1.5 rounded-xl border border-amber-500 shrink-0">${isMale?'🐂 Male':'🐄'}</button></div>`;});populateExpenseTagDropdown();populateSellDropdown();}
     function renderStock(){if(!isAdmin)return;stockHeadingList.innerHTML=stockData.map(s=>{const qty=parseFloat(s.qty)||0,daily=parseFloat(s.dailyUse)||0;const daysLeft=daily>0?Math.floor(qty/daily):null;const badge=daysLeft!==null?`<span class="text-[10px] font-black px-2 py-0.5 rounded-full ${daysLeft<=3?'bg-rose-100 text-rose-800':'bg-emerald-100 text-emerald-900'}">${daysLeft}d left</span>`:'';return `<div onclick="openEntryDetail('stock','${s.id}')" class="entry-shiny-card bg-white p-3.5 rounded-2xl flex justify-between items-center cursor-pointer gap-2"><div class="min-w-0"><b>${escAttr(s.name)} ${s.photo?'📸':''}</b><p class="text-xs text-slate-500">खपत: ${daily}/दिन • ${badge}</p><p class="text-[10px] text-slate-400">अंतिम कटौती: ${escAttr(s.lastAutoDeductDate||'-')}</p></div><b class="text-sm text-slate-950 shrink-0">${qty} ${escAttr(s.unit)}</b></div>`;}).join('')||'<div class="col-span-full text-center text-xs text-slate-400 py-5">कोई स्टॉक नहीं</div>';stockRecordCount.innerText=stockData.length;}
 
     function openPromoteCalfModal(calfId){const calf=calfData.find(c=>c.id===calfId);if(!calf)return;const g=(calf.gender||'').toLowerCase(),isMale=g.includes('male')||g.includes('कटड़ा')||g.includes('बछड़ा'),isBuf=(calf.categoryType||'').includes('भैंस');promoteCalfId.value=calfId;promoteCalfIsMale.value=String(isMale);promoteNewTag.value=calf.tag||'';promoteCalfSubtitle.innerText=`${calf.gender} • #${calf.motherTag||'-'}`;if(isMale){promoteNewCategoryType.innerHTML=isBuf?'<option value="भैंस (प्रजनन सांड / Bull)">भैंस (Bull)</option><option value="भैंस (कामकाजी / अन्य)">भैंस (Other)</option>':'<option value="गाय (बैल / Bullock)">गाय (Bullock)</option><option value="गाय (प्रजनन सांड / Bull)">गाय (Bull)</option>';promoteFemaleFields.classList.add('hidden');promoteMaleFields.classList.remove('hidden');}else{promoteNewCategoryType.innerHTML='<option value="भैंस (Buffalo)">भैंस (Buffalo)</option><option value="गाय (Cow)">गाय (Cow)</option>';promoteNewCategoryType.value=isBuf?'भैंस (Buffalo)':'गाय (Cow)';promoteFemaleFields.classList.remove('hidden');promoteMaleFields.classList.add('hidden');}adjustPromoteBreedOptions();promoteCalfModal.classList.remove('hidden');}
     function closePromoteCalfModal(){promoteCalfModal.classList.add('hidden');}
     function adjustPromoteBreedOptions(){const isMale=promoteCalfIsMale.value==='true',type=promoteNewCategoryType.value;promoteNewBreed.innerHTML=isMale?(type.includes('भैंस')?'<option value="मुर्राह सांड">मुर्राह सांड</option><option value="देसी सांड">देसी सांड</option>':'<option value="हाली / कामकाजी बैल">हाली / कामकाजी बैल</option><option value="साहीवाल/गीर सांड">साहीवाल/गीर सांड</option>'):(type.includes('भैंस')?'<option value="मुर्राह भैंस">मुर्राह भैंस</option><option value="नीली रावी">नीली रावी</option>':'<option value="साहीवाल गाय">साहीवाल गाय</option><option value="HF/जर्सी क्रॉस">HF/जर्सी क्रॉस</option>');}
-    function handlePromoteCalfSubmit(e){e.preventDefault();const calf=calfData.find(c=>c.id===promoteCalfId.value);if(!calf)return;const isMale=promoteCalfIsMale.value==='true';const payload=isMale?{categoryType:promoteNewCategoryType.value,tag:promoteNewTag.value.trim(),breed:promoteNewBreed.value,status:promoteMaleRole.value,buyCost:parseFloat(promoteMaleValue.value)||0,milk:0,pregStatus:'नर (Male)',photo:calf.photo||null,promotedFromCalfTag:calf.tag,promotedDate:today,timestamp:Date.now()}:{categoryType:promoteNewCategoryType.value,tag:promoteNewTag.value.trim(),breed:promoteNewBreed.value,status:promoteNewStatus.value,milk:parseFloat(promoteNewMilk.value)||0,pregStatus:'खाली',buyCost:0,photo:calf.photo||null,promotedFromCalfTag:calf.tag,promotedDate:today,timestamp:Date.now()};db.ref('cattle_records').push(payload).then(()=>db.ref('calf_records/'+calf.id).remove()).then(()=>{closePromoteCalfModal();alert("Done!");});}
+    function handlePromoteCalfSubmit(e){e.preventDefault();const calf=calfData.find(c=>c.id===promoteCalfId.value);if(!calf)return;const isMale=promoteCalfIsMale.value==='true';const payload=isMale?{categoryType:promoteNewCategoryType.value,tag:promoteNewTag.value.trim(),breed:promoteNewBreed.value,status:promoteMaleRole.value,buyCost:parseFloat(promoteMaleValue.value)||0,pregStatus:'नर (Male)',photo:calf.photo||null,promotedFromCalfTag:calf.tag,promotedDate:today,timestamp:Date.now()}:{categoryType:promoteNewCategoryType.value,tag:promoteNewTag.value.trim(),breed:promoteNewBreed.value,status:promoteNewStatus.value,pregStatus:'खाली',buyCost:0,photo:calf.photo||null,promotedFromCalfTag:calf.tag,promotedDate:today,timestamp:Date.now()};db.ref('cattle_records').push(payload).then(()=>db.ref('calf_records/'+calf.id).remove()).then(()=>{closePromoteCalfModal();alert("Done!");});}
 
-    function saveDirectCattle(){const editId=editCatRecordId.value,tag=catTag.value.trim();if(!tag)return alert("Tag required!");const catType=catCategoryType.value==='__custom__'?(catCustomTypeName.value.trim()||'Other'):catCategoryType.value;const breed=catBreed.value==='__custom__'?(catCustomBreedName.value.trim()||'Other'):catBreed.value;const payload={categoryType:catType,tag,breed,status:catLactationStatus.value,pregStatus:catPregStatus.value,milk:parseFloat(catDailyMilk.value)||0,aiDate:catAiDate.value||'',buyCost:parseFloat(catBuyCost.value)||0,sellerName:catSellerName.value.trim(),sellerPhone:catSellerPhone.value.trim(),timestamp:Date.now()};(editId?db.ref('cattle_records/'+editId).update(payload):db.ref('cattle_records').push(payload)).then(()=>{closeCattleModal();alert("Saved!");});}
-    function editCattleProfile(id){const c=cattleData.find(x=>x.id===id);if(!c)return;editCatRecordId.value=id;catCategoryType.value=c.categoryType||'भैंस (Buffalo)';adjustBreedOptions();catTag.value=c.tag||'';catBreed.value=c.breed||'';catLactationStatus.value=c.status||'दूध दे रही है';catPregStatus.value=c.pregStatus||'खाली';catDailyMilk.value=c.milk||0;catAiDate.value=c.aiDate||'';catBuyCost.value=c.buyCost||0;catSellerName.value=c.sellerName||'';catSellerPhone.value=c.sellerPhone||'';cattleEntryModal.classList.remove('hidden');}
+    function saveDirectCattle(){const editId=editCatRecordId.value,tag=catTag.value.trim();if(!tag)return alert("Tag required!");const catType=catCategoryType.value==='__custom__'?(catCustomTypeName.value.trim()||'Other'):catCategoryType.value;const breed=catBreed.value==='__custom__'?(catCustomBreedName.value.trim()||'Other'):catBreed.value;const payload={categoryType:catType,tag,breed,status:catLactationStatus.value,pregStatus:catPregStatus.value,aiDate:catAiDate.value||'',buyCost:parseFloat(catBuyCost.value)||0,sellerName:catSellerName.value.trim(),sellerPhone:catSellerPhone.value.trim(),timestamp:Date.now()};(editId?db.ref('cattle_records/'+editId).update(payload):db.ref('cattle_records').push(payload)).then(()=>{closeCattleModal();alert("Saved!");});}
+    function editCattleProfile(id){const c=cattleData.find(x=>x.id===id);if(!c)return;editCatRecordId.value=id;catCategoryType.value=c.categoryType||'भैंस (Buffalo)';adjustBreedOptions();catTag.value=c.tag||'';catBreed.value=c.breed||'';catLactationStatus.value=c.status||'दूध दे रही है';catPregStatus.value=c.pregStatus||'खाली';catAiDate.value=c.aiDate||'';catBuyCost.value=c.buyCost||0;catSellerName.value=c.sellerName||'';catSellerPhone.value=c.sellerPhone||'';cattleEntryModal.classList.remove('hidden');}
     function deleteCattleRecord(id){if(confirm("Delete?"))db.ref('cattle_records/'+id).remove();}
     function deleteCalfRecord(id){if(confirm("Delete?"))db.ref('calf_records/'+id).remove();}
     function saveDirectCalf(){const tag=calfTag.value.trim();if(!tag)return alert("Tag required!");db.ref('calf_records').push({categoryType:calfCategoryType.value,tag,motherTag:calfMotherTagSelect.value,gender:calfGender.value,birthDate:calfBirthDate.value||today,timestamp:Date.now()}).then(()=>{closeCalfModal();alert("Saved!");});}
@@ -1333,8 +1380,8 @@
 
           <h3>६. पशु सूची (${cattleData.length}) व बछड़ा (${calfData.length})</h3>
           <table border="1" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:8px;">
-            <tr style="background:#f1f5f9;"><th>वर्ग</th><th>टैग</th><th>नस्ल</th><th>दूध/स्थिति</th><th>गर्भ</th><th>सेलर</th></tr>
-            ${cattleData.map(c=>`<tr><td>${escAttr(c.categoryType)}</td><td>#${escAttr(c.tag)}</td><td>${escAttr(c.breed||'')}</td><td>${c.milk||0} L / ${escAttr(c.status||'')}</td><td>${escAttr(c.pregStatus||'')}</td><td>${escAttr(c.sellerName||'-')}</td></tr>`).join('')}
+            <tr style="background:#f1f5f9;"><th>वर्ग</th><th>टैग</th><th>नस्ल</th><th>स्थिति</th><th>गर्भ</th><th>सेलर</th></tr>
+            ${cattleData.map(c=>`<tr><td>${escAttr(c.categoryType)}</td><td>#${escAttr(c.tag)}</td><td>${escAttr(c.breed||'')}</td><td>${escAttr(c.status||'')}</td><td>${escAttr(c.pregStatus||'')}</td><td>${escAttr(c.sellerName||'-')}</td></tr>`).join('')}
             ${calfData.map(c=>`<tr><td>बच्चा</td><td>👶 #${escAttr(c.tag)}</td><td>${escAttr(c.gender||'')}</td><td>माता #${escAttr(c.motherTag||'-')}</td><td>${c.birthDate||'-'}</td><td>-</td></tr>`).join('')}
           </table>
 
@@ -1431,8 +1478,23 @@
     function triggerFactoryReset(){if(prompt("PIN:")!==currentAdminPass)return;if(confirm("Reset all?"))Promise.all(['milk_records','expense_records','labour_profiles','cattle_records','calf_records','stock_records','customer_payments','daily_animal_milk_logs','leftover_milk_logs','vet_doctors','feed_auto_deduction_log'].map(p=>db.ref(p).remove())).then(()=>location.reload());}
     function sendDailyWhatsAppReportToAdmin(){const targetPhone=(paymentSettings.upiPhone||'').replace(/\D/g,'');const msg=`*📊 प्रजापति डेयरी दैनिक रिपोर्ट (${today})*\nउत्पादन: ${dispTodayProduced.innerText}\nबिक्री: ${dispTodaySold.innerText}\nआमदनी: ${dispTodaySaleRevenue.innerText}\nजमा: ${dispTodayPaidSum.innerText} | उधारी: ${dispTodayDueSum.innerText}`;sendWhatsAppReceipt(targetPhone,msg);}
 
-    const tabColors={milk:'bg-emerald-900 text-amber-300 border-emerald-400',expense:'bg-purple-900 text-amber-300 border-purple-400',labour:'bg-cyan-900 text-cyan-200 border-cyan-400',cattle:'bg-amber-900 text-amber-200 border-amber-400',stock:'bg-yellow-900 text-yellow-200 border-yellow-400',khata:'bg-indigo-900 text-indigo-200 border-indigo-400'};
-    function switchTab(t){['milk','expense','labour','cattle','stock','khata'].forEach(k=>{document.getElementById('tab'+k[0].toUpperCase()+k.slice(1))?.classList.toggle('hidden',k!==t);const b=document.getElementById('tab'+k[0].toUpperCase()+k.slice(1)+'Btn');if(b)b.className=`h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border text-center px-2 ${k===t?tabColors[k]:'bg-white text-slate-800 border-slate-300'}`;});localStorage.setItem('prajapati_active_tab',t);}
+    const tabColors = {
+      milk: 'bg-emerald-900 text-amber-300 border-emerald-400 ring-2 ring-emerald-300/80',
+      expense: 'bg-purple-900 text-amber-300 border-fuchsia-400 ring-2 ring-fuchsia-300/80',
+      labour: 'bg-cyan-900 text-cyan-200 border-sky-400 ring-2 ring-sky-300/80',
+      cattle: 'bg-amber-900 text-amber-200 border-orange-400 ring-2 ring-orange-300/80',
+      stock: 'bg-yellow-900 text-yellow-200 border-lime-400 ring-2 ring-lime-300/80',
+      khata: 'bg-indigo-900 text-indigo-200 border-rose-400 ring-2 ring-rose-300/80'
+    };
+    const tabIdleColors = {
+      milk: 'bg-emerald-50 text-emerald-950 border-emerald-500 hover:bg-emerald-100',
+      expense: 'bg-purple-50 text-purple-950 border-fuchsia-500 hover:bg-purple-100',
+      labour: 'bg-cyan-50 text-cyan-950 border-sky-500 hover:bg-cyan-100',
+      cattle: 'bg-amber-50 text-amber-950 border-orange-500 hover:bg-amber-100',
+      stock: 'bg-yellow-50 text-yellow-950 border-lime-600 hover:bg-yellow-100',
+      khata: 'bg-indigo-50 text-indigo-950 border-rose-500 hover:bg-indigo-100'
+    };
+    function switchTab(t){['milk','expense','labour','cattle','stock','khata'].forEach(k=>{document.getElementById('tab'+k[0].toUpperCase()+k.slice(1))?.classList.toggle('hidden',k!==t);const b=document.getElementById('tab'+k[0].toUpperCase()+k.slice(1)+'Btn');if(b)b.className=`h-20 sm:h-24 rounded-2xl font-black flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm border-[3px] text-center px-2 ${k===t?tabColors[k]:tabIdleColors[k]}`;});localStorage.setItem('prajapati_active_tab',t);}
 
     function renderAll(){if(!isAdmin)return;renderMilk();renderExpense();renderLabour();renderCattleLists();renderStock();renderKhata();renderShiftMilkHistory();renderVetDoctors();renderSetupCost();checkAllAlerts();}
 
